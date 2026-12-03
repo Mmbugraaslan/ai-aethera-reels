@@ -1,0 +1,11 @@
+{
+  "name": "ai-aethera-reels",
+  "private": true,
+  "description": "Aethera AI reel factory: coded 1080x1920 reels rendered with Playwright + ffmpeg",
+  "scripts": { "render": "node render-all.js" },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/space-grotesk": "^5.2.10",
+    "playwright": "1.63.0"
+  }
+}
