@@ -69,5 +69,67 @@ module.exports = {
       { type: 'statement', from: 11.95, lines: [{ t: 'Gradimo stranice' }, { t: 'na kojima se ostaje.', g: 1 }], sub: 'Brzo. Moderno. Od nule.' },
       CTA(15.0)
     ]
+  }),
+  r05_kafic_sarajevo: build({
+    seed: 53, vo: 'vo/r05.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/03453057f91b4981a8bb0efebdc1cb09/content_generation/If97SWpZAL7KqCR1EGZw/TiEzSoAi7BLJpuimAYiD/content.mp3?Expires=1796504400&KeyName=assets-cdn-key-1&Signature=394vRb82Bks4U31eH0fZRtfwmaM=', voLen: 19.23, tempo: 1.1,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Za kafiće u Sarajevu', lines: [{ t: 'Najbolja kafa' }, { t: 'u gradu?', g: 1 }], sub: 'Super. Ali ko to zna?' },
+      { type: 'chips', from: 4.2, at: [5.6, 6.64, 7.84, 8.88], lines: [{ t: 'Gosti vas' }, { t: 'traže na:' }],
+        chips: ['Instagramu', 'Google mapama', 'TikToku', 'Vašoj web stranici'] },
+      { type: 'statement', from: 10.5, lines: [{ t: 'Mi se brinemo' }, { t: 'da vas pronađu.', g: 1 }], sub: 'Reels, web meni i online rezervacije.' },
+      CTA(15.62)
+    ]
+  }),
+  r06_instagram_ne_prodaje: build({
+    seed: 59, vo: 'vo/r06.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/03453057f91b4981a8bb0efebdc1cb09/content_generation/ECn8os9Te6VFPtwHsbXt/6mvQ88qNvb6A1wVHwhuI/content.mp3?Expires=1796504400&KeyName=assets-cdn-key-1&Signature=SxCB1yvY8-SuyKM5y8uJgMddo4A=', voLen: 22.36, tempo: 1.15,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Instagram provjera', lines: [{ t: 'Zašto vaš' }, { t: 'Instagram' }, { t: 'ne prodaje?', g: 1 }] },
+      { type: 'chips', from: 2.3, at: [4.08, 5.68, 7.04, 8.4, 10.08], lines: [{ t: 'Najčešći razlozi:' }],
+        chips: ['Nasumične objave', 'Nema strategije', 'Slabi vizuali', 'Nema poziva na akciju', 'Spori odgovori na DM'] },
+      { type: 'statement', from: 11.9, lines: [{ t: 'Pratioci' }, { t: 'nisu cilj.' }, { t: 'Kupci jesu.', g: 1 }], sub: 'Strategija, sadržaj i AI video po mjeri.' },
+      CTA(18.7)
+    ]
+  }),
+  // r07: vo/r07.mp3 is the voUrl take with every pause >0.24 s shortened to 0.24 s (keeps the reel under 22 s).
+  r07_prije_poslije: build({
+    seed: 61, vo: 'vo/r07.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/03453057f91b4981a8bb0efebdc1cb09/content_generation/7re4NH12E3bMgNKt7dJv/GEtoM0lPbguvEf4WScsf/content.mp3?Expires=1796504400&KeyName=assets-cdn-key-1&Signature=X6PL5mLX0O-Jhi3gFzSusvV4t2o=', voLen: 22.99, tempo: 1.15,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Prije / poslije', lines: [{ t: 'Ista firma.' }, { t: 'Nova stranica.', g: 1 }], sub: 'Evo šta se promijeni.' },
+      { type: 'versus', from: 3.4, left: 'PRIJE', right: 'POSLIJE', at: [3.55, 5.85, 8.1, 10.12, 12.4, 14.15],
+        rows: [['8 s učitavanja', 'Ispod 1 sekunde'], ['Tekst svuda', 'Jedna jasna poruka'], ['Kontakt nigdje', 'Jedan klik do upita']] },
+      { type: 'statement', from: 16.2, lines: [{ t: 'Ne krpimo' }, { t: 'stare stranice.' }, { t: 'Gradimo nove.', g: 1 }] },
+      CTA(19.2)
+    ]
+  }),
+  r08_berbernica: build({
+    seed: 67, vo: 'vo/r08.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/03453057f91b4981a8bb0efebdc1cb09/content_generation/2cgO2aAThUU0gp8SB4v9/3AXsSWkKN5hy1ofyedaY/content.mp3?Expires=1796504400&KeyName=assets-cdn-key-1&Signature=Lqvo8UM6es6u-UF9NinE3RlpmrU=', voLen: 16.77, tempo: 1.1,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Sarajevo · Berbernica', lines: [{ t: 'Prazna' }, { t: 'stolica?' }, { t: 'Riješeno.', g: 1 }], sub: 'Primjer kampanje za berbernicu.' },
+      { type: 'steps', from: 4.3, at: [5.36, 6.64, 7.76, 8.8], lines: [{ t: 'Šta gradimo?' }],
+        steps: [['Online termini', 'Rezervacija u dva klika'], ['Reels kampanja', 'Vaši rezovi, u pokretu'], ['Google profil', 'Da vas nađu u blizini'], ['Podsjetnici', 'Klijent se vraća sam']] },
+      { type: 'statement', from: 10.4, lines: [{ t: 'Vi šišate.' }, { t: 'Mi punimo' }, { t: 'kalendar.', g: 1 }] },
+      CTA(13.05)
+    ]
+  }),
+  r09_ideja_aplikacija: build({
+    seed: 71, vo: 'vo/r09.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/03453057f91b4981a8bb0efebdc1cb09/content_generation/faEPuqDG3aYy310JdSNd/tHO7MXhz570Cg873c956/content.mp3?Expires=1796504400&KeyName=assets-cdn-key-1&Signature=qrILIJF4d2GCBJhoIYh0gzcQA_s=', voLen: 16.27, tempo: 1.1,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Od ideje do aplikacije', lines: [{ t: 'Imate' }, { t: 'ideju za' }, { t: 'aplikaciju?', g: 1 }], sub: 'Evo kako postaje proizvod.' },
+      { type: 'steps', from: 3.95, at: [5.44, 6.32, 7.24, 8.08], lines: [{ t: 'Put do lansiranja' }],
+        steps: [['Ideja', 'Cilj i korisnici, jasno'], ['Prototip', 'Klikabilan dizajn prije koda'], ['Razvoj', 'iOS, Android i web'], ['Lansiranje', 'App Store, Google Play i rast']] },
+      { type: 'statement', from: 9.1, lines: [{ t: 'Bez šablona.' }, { t: 'Vaša ideja,' }, { t: 'vaš proizvod.', g: 1 }] },
+      CTA(12.65)
+    ]
+  }),
+  r10_bez_cjenovnika: build({
+    seed: 73, vo: 'vo/r10.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/03453057f91b4981a8bb0efebdc1cb09/content_generation/z4UFCpVwLfO3WxNhghfM/Rt6Xiwq94jFvuXO66X1J/content.mp3?Expires=1796504400&KeyName=assets-cdn-key-1&Signature=--5HGIiXwmDE8PdAiauVH3W0WFQ=', voLen: 19.15, tempo: 1.1,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Aethera manifest', lines: [{ t: 'Zašto nemamo' }, { t: 'cjenovnik?', g: 1 }] },
+      { type: 'statement', from: 2.0, lines: [{ t: 'Vaš biznis' }, { t: 'nije paket.', g: 1 }] },
+      { type: 'chips', from: 4.7, at: [6.0, 7.44, 9.04, 10.24], lines: [{ t: 'Prvo pitamo:' }],
+        chips: ['Ko su vaši kupci?', 'Šta želite postići?', 'Gdje ste sada?', 'Šta vas koči?'] },
+      { type: 'statement', from: 11.5, lines: [{ t: 'Tek onda' }, { t: 'gradimo.', g: 1 }], sub: 'Od nule. Samo za vas.' },
+      CTA(15.45)
+    ]
   })
 };
