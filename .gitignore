@@ -2,3 +2,7 @@ node_modules/
 out/
 vo/
 *.wav
+pro_real/renders/
+pro_real/out/
+pro_real/vo/
+__pycache__/

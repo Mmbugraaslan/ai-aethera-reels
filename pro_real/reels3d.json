@@ -1,0 +1,92 @@
+{
+ "r11_kafic_3d": {
+  "variant": "kafic",
+  "vo": "vo/r11.mp3",
+  "cuts": [
+   2.42,
+   9.79,
+   11.85
+  ],
+  "seed": 11,
+  "light": "ulična lampa + topli izlog",
+  "hook": [
+   "Ovaj kafić",
+   "ne postoji."
+  ]
+ },
+ "r12_berbernica_3d": {
+  "variant": "berbernica",
+  "vo": "vo/r12.mp3",
+  "cuts": [
+   2.98,
+   7.48,
+   9.64
+  ],
+  "seed": 12,
+  "light": "lampa + hladni izlog + stup",
+  "hook": [
+   "Ova berbernica",
+   "ne postoji. Još."
+  ]
+ },
+ "r13_klinika_3d": {
+  "variant": "klinika",
+  "vo": "vo/r13.mp3",
+  "cuts": [
+   2.0,
+   7.72,
+   10.44
+  ],
+  "seed": 13,
+  "light": "lampa + zeleni križ",
+  "hook": [
+   "Ova ordinacija",
+   "ne postoji."
+  ]
+ },
+ "r14_cevabdzinica_3d": {
+  "variant": "cevabdzinica",
+  "vo": "vo/r14.mp3",
+  "cuts": [
+   2.88,
+   7.63,
+   10.09
+  ],
+  "seed": 14,
+  "light": "lampa + žar iz lokala",
+  "hook": [
+   "Ova ćevabdžinica",
+   "ne postoji."
+  ]
+ },
+ "r15_pekara_3d": {
+  "variant": "pekara",
+  "vo": "vo/r15.mp3",
+  "cuts": [
+   1.88,
+   6.28,
+   8.68
+  ],
+  "seed": 15,
+  "light": "lampa + topli izlog s hljebom",
+  "hook": [
+   "Ova pekara",
+   "ne postoji."
+  ]
+ },
+ "r16_aethera_studio_3d": {
+  "variant": "aethera",
+  "vo": "vo/r16.mp3",
+  "cuts": [
+   2.44,
+   7.6,
+   10.29
+  ],
+  "seed": 16,
+  "light": "lampa + plavi studio + LED",
+  "hook": [
+   "Ovako bi izgledao",
+   "Aethera studio."
+  ]
+ }
+}
