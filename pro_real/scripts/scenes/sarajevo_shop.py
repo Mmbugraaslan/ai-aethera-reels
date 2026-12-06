@@ -85,7 +85,7 @@ VARIANTS = {
     "aethera": dict(
         facade=dict(kind="paint", color="#1d1f24", toy="#3a3f4a"),
         upper=dict(kind="concrete", color="#5c5d60", toy="#a7adb8"),
-        sign_band="#0b0c0f", sign="Æ AETHERA", sign_sub="AI STUDIO · WEB · APPS · VIDEO",
+        sign_band="#0b0c0f", sign="Æ AETHERA", sign_sub="WEB · APPS · VIDEO · SOCIAL",
         neon="#7ee7ff", interior_k=None, interior_rgb="#5a6dff", interior_power=520,
         awning=None, props="studio", left="#8f8577", right="#b3aa9a",
         camera=dict(loc=(1.84, -9.4, 1.6), at=(-0.3, 0.0, 3.9)),
