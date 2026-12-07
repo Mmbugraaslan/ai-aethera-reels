@@ -58,6 +58,12 @@ def shadow_text(d, xy, s, font, fill=(255, 255, 255, 255), anchor="mm", stroke=0
            stroke_fill=(0, 0, 0, a))
 
 
+def fit(F, kind, size, s, maxw):
+    f = F(kind, size)
+    w = f.getlength(s)
+    return f if w <= maxw else F(kind, size * maxw / w)
+
+
 def typed(s, lt, cps=28):
     n = max(0, int(lt * cps))
     return s[:n]
@@ -99,10 +105,12 @@ def overlay(seg, lt, seg_dur, F, ep, t):
         shadow_text(d, (W / 2, H * 0.30), "AETHERA DOSJE", F("mono", 40 * u),
                     fill=(*AMBER, a), sh=3)
         d.line((W * 0.3, H * 0.325, W * 0.7, H * 0.325), fill=(*AMBER, int(a * 0.7)), width=3)
-        shadow_text(d, (W / 2, H * 0.37), typed(f"SLUČAJ #{ep['no']}", lt - 0.4, 18),
-                    F("title", 104 * u), fill=(255, 255, 255, a), sh=6)
-        shadow_text(d, (W / 2, H * 0.43), typed(ep["title"], lt - 0.9, 24), F("mono", 48 * u),
-                    fill=(230, 230, 230, a), sh=3)
+        for i, line in enumerate(ep["hook"]):
+            aa = int(255 * ease((lt - 0.25 - i * 0.45) / 0.3))
+            if aa > 0:
+                shadow_text(d, (W / 2, H * (0.375 + i * 0.062)), line,
+                            fit(F, "title", 84 * u, line, W * 0.88),
+                            fill=(255, 255, 255, aa) if i == 0 else (*AMBER, aa), sh=6)
     elif seg == "clues" and ep["clues"]:
         shadow_text(d, (W * 0.09, H * 0.62), "TRAGOVI", F("mono", 34 * u),
                     fill=(*AMBER, 230), anchor="lm", sh=2)
@@ -180,11 +188,37 @@ def overlay(seg, lt, seg_dur, F, ep, t):
         if aa > 0:
             shadow_text(d, (W / 2, H * 0.79), "Æ AETHERA  ·  @ai.aethera", F("mono", 32 * u),
                         fill=(235, 235, 235, aa), sh=2)
-            shadow_text(d, (W / 2, H * 0.835), ep.get("next", "Nastavlja se..."),
-                        F("mono", 30 * u), fill=(*AMBER, aa), sh=2)
     # episode tag (always, small, top-left inside the letterbox safe zone)
-    d.text((W * 0.06, H * 0.075), f"AETHERA DOSJE · S1 E{ep['no']}", font=F("mono", 26 * u),
+    if seg == "cover":
+        return cover_overlay(ov, d, F, ep, u)
+    d.text((W * 0.06, H * 0.075), "AETHERA DOSJE", font=F("mono", 26 * u),
            fill=(255, 255, 255, 150), anchor="lm")
+    return ov
+
+
+def cover_overlay(ov, d, F, ep, u):
+    """Reel cover / end card: big hook headline centred in the 3:4 grid crop."""
+    shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shade)
+    for i in range(H):
+        k = abs(i - H * 0.42) / (H * 0.42)
+        sd.line((0, i, W, i), fill=(0, 0, 0, int(150 * max(0.0, 1 - k) ** 0.6)))
+    ov.alpha_composite(shade)
+    shadow_text(d, (W / 2, H * 0.30), "AETHERA DOSJE", F("mono", 42 * u), fill=(*AMBER, 255), sh=3)
+    d.line((W * 0.3, H * 0.325, W * 0.7, H * 0.325), fill=(*AMBER, 200), width=3)
+    lines = ep.get("cover", ep["hook"])
+    for i, line in enumerate(lines):
+        shadow_text(d, (W / 2, H * (0.39 + i * 0.07)), line,
+                    fit(F, "title", 96 * u, line, W * 0.9),
+                    fill=(255, 255, 255, 255) if i == 0 else (*AMBER, 255), sh=7)
+    st = Image.new("RGBA", (int(560 * u), int(150 * u)), (0, 0, 0, 0))
+    s2 = ImageDraw.Draw(st)
+    s2.rounded_rectangle((6, 6, st.width - 6, st.height - 6), 14 * u, outline=(*RED, 255),
+                         width=int(8 * u))
+    s2.text((st.width / 2, st.height / 2), "SLUČAJ ZATVOREN", font=F("mono", 44 * u),
+            fill=(*RED, 255), anchor="mm")
+    st = st.rotate(-7, expand=True, resample=Image.BICUBIC)
+    ov.alpha_composite(st, (int(W / 2 - st.width / 2), int(H * 0.56)))
     return ov
 
 
@@ -209,9 +243,13 @@ def main():
     vo_len = A.dur(vo) / TEMPO
     OFF = 0.35
     b = [x / TEMPO + OFF for x in ep["bounds"]]          # starts of clues, fix, closed, cta (VO time)
-    total = vo_len + OFF + 1.3
+    end = vo_len + OFF + 1.3
+    COVER = 0.6
+    total = end + COVER
     segs = [("open", 0.0, b[0]), ("clues", b[0], b[1]), ("fix", b[1], b[2]),
-            ("closed", b[2], b[3]), ("cta", b[3], total)]
+            ("closed", b[2], b[3]), ("cta", b[3], end), ("cover", end, total + 1)]
+    json.dump({"cover_ms": int((end + COVER / 2) * 1000), "total": total},
+              open(os.path.join(work, "cover.json"), "w"))
     print(f"[{args.key}] total {total:.2f}s  segs", [(s, round(a, 2)) for s, a, _ in segs])
 
     # audio
@@ -327,9 +365,11 @@ def main():
         frame.alpha_composite(overlay(seg[0], t - seg[1], seg[2] - seg[1], F, ep, t))
         if mlabel:
             dd = ImageDraw.Draw(frame)
-            shadow_text(dd, (W / 2, H * 0.66), "SLUČAJ " + mlabel, F("mono", 44), sh=3)
-            shadow_text(dd, (W / 2, H * 0.71), "ZATVOREN", F("title", 64), fill=(*RED, 255), sh=4)
+            shadow_text(dd, (W / 2, H * 0.66), mlabel, F("mono", 48), sh=3)
+            shadow_text(dd, (W / 2, H * 0.71), "SLUČAJ ZATVOREN", F("title", 58), fill=(*RED, 255), sh=4)
         frame = frame.convert("RGB")
+        if seg[0] == "cover" and not os.path.exists(os.path.join(work, "cover.png")):
+            frame.save(os.path.join(work, "cover.png"))
         if times:
             frame.save(os.path.join(work, f"frame_{t:05.2f}.png"))
         else:

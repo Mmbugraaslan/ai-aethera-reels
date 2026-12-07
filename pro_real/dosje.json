@@ -1,34 +1,292 @@
 {
- "d01_prazni_stolovi": {"no": 1, "scene": "r11_kafic_3d", "vo": "vo/d01.mp3", "seed": 21,
-  "bounds": [3.573, 9.173, 15.52, 18.24], "title": "PRAZNI STOLOVI",
-  "clues": ["nema web stranice", "nema ga na mapama", "Instagram šuti"],
-  "fixes": ["web stranica s menijem", "online rezervacije", "Instagram koji privlači"],
-  "result": "Stolovi puni.", "next": "Nastavlja se...  Slučaj #2"},
- "d02_prazna_stolica": {"no": 2, "scene": "r12_berbernica_3d", "vo": "vo/d02.mp3", "seed": 22,
-  "bounds": [3.92, 11.28, 18.56, 21.28], "title": "PRAZNA STOLICA",
-  "clues": ["termini na papiru", "propušteni pozivi", "klijenti odlaze drugima"],
-  "fixes": ["aplikacija za termine", "automatski podsjetnici", "Reels za svaki rez"],
-  "result": "Kalendar pun.", "next": "Nastavlja se...  Slučaj #3"},
- "d03_nevidljiva_ordinacija": {"no": 3, "scene": "r13_klinika_3d", "vo": "vo/d03.mp3", "seed": 23,
-  "bounds": [4.72, 12.613, 20.187, 23.92], "title": "NEVIDLJIVA ORDINACIJA",
-  "clues": ["stara stranica", "sporo učitavanje", "pacijenti je ne nalaze"],
-  "fixes": ["nova, brza stranica", "online zakazivanje", "profil kojem ljudi vjeruju"],
-  "result": "Telefon stalno zvoni.", "next": "Nastavlja se...  Slučaj #4"},
- "d04_tajna_carsije": {"no": 4, "scene": "r14_cevabdzinica_3d", "vo": "vo/d04.mp3", "seed": 24,
-  "bounds": [4.64, 10.453, 18.507, 21.787], "title": "TAJNA ČARŠIJE",
-  "clues": ["turisti prolaze pored", "nema ga na mapama", "niko ne zna da postoji"],
-  "fixes": ["stranica na tri jezika", "video od kojeg ogladniš", "pravo mjesto na mapi"],
-  "result": "Red ispred vrata.", "next": "Nastavlja se...  Slučaj #5"},
- "d05_hljeb_do_podne": {"no": 5, "scene": "r15_pekara_3d", "vo": "vo/d05.mp3", "seed": 25,
-  "bounds": [3.8, 9.0, 15.8, 18.84], "title": "HLJEB NA POLICAMA",
-  "clues": ["hljeb ostaje na policama", "akcije niko ne vidi", "nema online narudžbi"],
-  "fixes": ["online narudžbe", "aplikacija s ponudom dana", "objave svako jutro"],
-  "result": "Sve prodano do podne.", "next": "Nastavlja se...  Slučaj #6"},
- "d06_ko_stoji_iza_svega": {"no": 6, "scene": "r16_aethera_studio_3d", "vo": "vo/d06.mp3", "seed": 26,
-  "bounds": [2.613, 10.773, 19.653, 22.107], "title": "KO STOJI IZA SVEGA?",
-  "montage": [["r11_kafic_3d", "#1 KAFIĆ"], ["r12_berbernica_3d", "#2 BERBERNICA"],
-              ["r13_klinika_3d", "#3 ORDINACIJA"], ["r14_cevabdzinica_3d", "#4 ĆEVABDŽINICA"],
-              ["r15_pekara_3d", "#5 PEKARA"]],
-  "clues": [], "fixes": ["web stranice · aplikacije", "softver · video", "društvene mreže"],
-  "result": "Svaki slučaj od nule.", "next": "Kraj prve sezone."}
+ "d01_prazni_stolovi": {
+  "no": 1,
+  "scene": "r11_kafic_3d",
+  "vo": "vo/d01.mp3",
+  "seed": 21,
+  "bounds": [
+   3.573,
+   9.173,
+   15.52,
+   18.24
+  ],
+  "title": "PRAZNI STOLOVI",
+  "clues": [
+   "nema web stranice",
+   "nema ga na mapama",
+   "Instagram šuti"
+  ],
+  "fixes": [
+   "web stranica s menijem",
+   "online rezervacije",
+   "Instagram koji privlači"
+  ],
+  "result": "Stolovi puni.",
+  "next": "Nastavlja se...  Slučaj #2"
+ },
+ "d02_prazna_stolica": {
+  "no": 2,
+  "scene": "r12_berbernica_3d",
+  "vo": "vo/d02.mp3",
+  "seed": 22,
+  "bounds": [
+   3.92,
+   11.28,
+   18.56,
+   21.28
+  ],
+  "title": "PRAZNA STOLICA",
+  "clues": [
+   "termini na papiru",
+   "propušteni pozivi",
+   "klijenti odlaze drugima"
+  ],
+  "fixes": [
+   "aplikacija za termine",
+   "automatski podsjetnici",
+   "Reels za svaki rez"
+  ],
+  "result": "Kalendar pun.",
+  "next": "Nastavlja se...  Slučaj #3"
+ },
+ "d03_nevidljiva_ordinacija": {
+  "no": 3,
+  "scene": "r13_klinika_3d",
+  "vo": "vo/d03.mp3",
+  "seed": 23,
+  "bounds": [
+   4.72,
+   12.613,
+   20.187,
+   23.92
+  ],
+  "title": "NEVIDLJIVA ORDINACIJA",
+  "clues": [
+   "stara stranica",
+   "sporo učitavanje",
+   "pacijenti je ne nalaze"
+  ],
+  "fixes": [
+   "nova, brza stranica",
+   "online zakazivanje",
+   "profil kojem ljudi vjeruju"
+  ],
+  "result": "Telefon stalno zvoni.",
+  "next": "Nastavlja se...  Slučaj #4"
+ },
+ "d04_tajna_carsije": {
+  "no": 4,
+  "scene": "r14_cevabdzinica_3d",
+  "vo": "vo/d04.mp3",
+  "seed": 24,
+  "bounds": [
+   4.64,
+   10.453,
+   18.507,
+   21.787
+  ],
+  "title": "TAJNA ČARŠIJE",
+  "clues": [
+   "turisti prolaze pored",
+   "nema ga na mapama",
+   "niko ne zna da postoji"
+  ],
+  "fixes": [
+   "stranica na tri jezika",
+   "video od kojeg ogladniš",
+   "pravo mjesto na mapi"
+  ],
+  "result": "Red ispred vrata.",
+  "next": "Nastavlja se...  Slučaj #5"
+ },
+ "d05_hljeb_do_podne": {
+  "no": 5,
+  "scene": "r15_pekara_3d",
+  "vo": "vo/d05.mp3",
+  "seed": 25,
+  "bounds": [
+   3.8,
+   9.0,
+   15.8,
+   18.84
+  ],
+  "title": "HLJEB NA POLICAMA",
+  "clues": [
+   "hljeb ostaje na policama",
+   "akcije niko ne vidi",
+   "nema online narudžbi"
+  ],
+  "fixes": [
+   "online narudžbe",
+   "aplikacija s ponudom dana",
+   "objave svako jutro"
+  ],
+  "result": "Sve prodano do podne.",
+  "next": "Nastavlja se...  Slučaj #6"
+ },
+ "d06_ko_stoji_iza_svega": {
+  "no": 6,
+  "scene": "r16_aethera_studio_3d",
+  "vo": "vo/d06.mp3",
+  "seed": 26,
+  "bounds": [
+   2.613,
+   10.773,
+   19.653,
+   22.107
+  ],
+  "title": "KO STOJI IZA SVEGA?",
+  "montage": [
+   [
+    "r11_kafic_3d",
+    "#1 KAFIĆ"
+   ],
+   [
+    "r12_berbernica_3d",
+    "#2 BERBERNICA"
+   ],
+   [
+    "r13_klinika_3d",
+    "#3 ORDINACIJA"
+   ],
+   [
+    "r14_cevabdzinica_3d",
+    "#4 ĆEVABDŽINICA"
+   ],
+   [
+    "r15_pekara_3d",
+    "#5 PEKARA"
+   ]
+  ],
+  "clues": [],
+  "fixes": [
+   "web stranice · aplikacije",
+   "softver · video",
+   "društvene mreže"
+  ],
+  "result": "Svaki slučaj od nule.",
+  "next": "Kraj prve sezone."
+ },
+ "h03_cekaonica_prazna": {
+  "scene": "r13_klinika_3d",
+  "vo": "vo/h03.mp3",
+  "seed": 33,
+  "bounds": [
+   4.4,
+   9.573,
+   16.773,
+   20.133
+  ],
+  "clues": [
+   "stara stranica",
+   "sporo učitavanje",
+   "pacijenti odustanu"
+  ],
+  "fixes": [
+   "nova, brza stranica",
+   "online zakazivanje",
+   "profil kojem ljudi vjeruju"
+  ],
+  "result": "Telefon stalno zvoni.",
+  "hook": [
+   "NAJBOLJI DOKTORI.",
+   "PRAZNA ČEKAONICA?"
+  ]
+ },
+ "h04_cevapi_bascarsija": {
+  "scene": "r14_cevabdzinica_3d",
+  "vo": "vo/h04.mp3",
+  "seed": 34,
+  "bounds": [
+   4.533,
+   8.693,
+   16.2,
+   18.96
+  ],
+  "clues": [
+   "turisti prolaze pored",
+   "nema ga na mapama",
+   "niko ne zna da postoji"
+  ],
+  "fixes": [
+   "stranica na tri jezika",
+   "video od kojeg ogladniš",
+   "pravo mjesto na mapi"
+  ],
+  "result": "Red ispred vrata.",
+  "hook": [
+   "NAJBOLJI ĆEVAPI.",
+   "A NIKO IH NE NAĐE."
+  ]
+ },
+ "h05_hljeb_na_policama": {
+  "scene": "r15_pekara_3d",
+  "vo": "vo/h05.mp3",
+  "seed": 35,
+  "bounds": [
+   4.667,
+   8.3,
+   15.0,
+   17.88
+  ],
+  "clues": [
+   "akcije niko ne vidi",
+   "narudžbe samo telefonom",
+   "hljeb ostaje"
+  ],
+  "fixes": [
+   "online narudžbe",
+   "aplikacija s ponudom dana",
+   "objave svako jutro"
+  ],
+  "result": "Sve prodano do podne.",
+  "hook": [
+   "PUNE POLICE.",
+   "PRAZNA KASA?"
+  ]
+ },
+ "h06_sta_ih_spaja": {
+  "scene": "r16_aethera_studio_3d",
+  "vo": "vo/h06.mp3",
+  "seed": 36,
+  "bounds": [
+   4.533,
+   12.267,
+   20.8,
+   23.28
+  ],
+  "montage": [
+   [
+    "r11_kafic_3d",
+    "KAFIĆ"
+   ],
+   [
+    "r12_berbernica_3d",
+    "BERBERNICA"
+   ],
+   [
+    "r13_klinika_3d",
+    "ORDINACIJA"
+   ],
+   [
+    "r14_cevabdzinica_3d",
+    "ĆEVABDŽINICA"
+   ],
+   [
+    "r15_pekara_3d",
+    "PEKARA"
+   ]
+  ],
+  "clues": [],
+  "fixes": [
+   "web stranice · aplikacije",
+   "softver · video",
+   "društvene mreže"
+  ],
+  "result": "Svaki slučaj od nule.",
+  "hook": [
+   "JUČE PRAZNI.",
+   "DANAS PUNI."
+  ]
+ }
 }
