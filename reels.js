@@ -131,5 +131,45 @@ module.exports = {
       { type: 'statement', from: 11.5, lines: [{ t: 'Tek onda' }, { t: 'gradimo.', g: 1 }], sub: 'Od nule. Samo za vas.' },
       CTA(15.45)
     ]
+  }),
+  r17_nekretnine: build({
+    seed: 79, vo: 'vo/r17.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/03453057f91b4981a8bb0efebdc1cb09/content_generation/JNyObel37m3AEPxv2YbQ/xeDow9hhtyVpzi72atqA/content.mp3?Expires=1796763600&KeyName=assets-cdn-key-1&Signature=qvwUZ_H3HizTjBHLhwUiBtSRMW4=', voLen: 19.8, tempo: 1.1,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Sarajevo · Nekretnine', lines: [{ t: 'Tri mutne' }, { t: 'slike.' }, { t: 'Nula poziva.', g: 1 }], sub: 'Ovako se stanovi ne prodaju.' },
+      { type: 'steps', from: 4.7, at: [5.95, 7.33, 9.5, 11.08], lines: [{ t: 'Šta gradimo?' }],
+        steps: [['Video obilazak', 'Stan u pokretu, prije posjete'], ['Stranica za oglas', 'Svaka nekretnina, svoj link'], ['Upit na klik', 'Kupac se javlja odmah'], ['Reels kampanja', 'Do pravih kupaca u gradu']] },
+      { type: 'statement', from: 12.6, lines: [{ t: 'Vi pokazujete.' }, { t: 'Mi dovodimo' }, { t: 'kupce.', g: 1 }] },
+      CTA(16.1)
+    ]
+  }),
+  r18_excel_softver: build({
+    seed: 83, vo: 'vo/r18.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/03453057f91b4981a8bb0efebdc1cb09/content_generation/Q1j3GFpfTNsJjUxwcyyK/1Hoqq88hj6282dyG24Ce/content.mp3?Expires=1796763600&KeyName=assets-cdn-key-1&Signature=NdRKbaQVmtosflSLIG9VZmFhewQ=', voLen: 21.47, tempo: 1.1,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Softver po mjeri', lines: [{ t: 'Još vodite' }, { t: 'firmu u' }, { t: 'Excelu?', g: 1 }], sub: 'Pet tabela. Tri verzije. Nijedna tačna.' },
+      { type: 'versus', from: 5.45, left: 'SADA', right: 'SA NAMA', at: [5.7, 6.72, 8.3, 9.65, 11.9, 13.3],
+        rows: [['Ručni unos', 'Automatski podaci'], ['Mailovi i pozivi', 'Jedan sistem za tim'], ['Izvještaj 7 dana', 'Izvještaj za sekundu']] },
+      { type: 'statement', from: 14.9, lines: [{ t: 'Softver' }, { t: 'napravljen' }, { t: 'samo za vas.', g: 1 }], sub: 'Ne za svakoga. Za vaš način rada.' },
+      CTA(17.5)
+    ]
+  }),
+  r19_hotel_turisti: build({
+    seed: 89, vo: 'vo/r19.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/03453057f91b4981a8bb0efebdc1cb09/content_generation/xVwtPOyqqLHx0fkzz32V/E0BhUXotGZ4Z29ImcBT9/content.mp3?Expires=1796763600&KeyName=assets-cdn-key-1&Signature=nb7JtAcmEvHjxfLP2sZaRSVd0gY=', voLen: 19.88, tempo: 1.1,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Sarajevo · Turizam', lines: [{ t: 'Sarajevo je' }, { t: 'pun turista.' }, { t: 'A vaš hotel?', g: 1 }] },
+      { type: 'chips', from: 3.2, at: [4.78, 6.55, 8.04, 9.95, 11.16], lines: [{ t: 'Šta gosti' }, { t: 'traže?' }],
+        chips: ['Stranicu na 3 jezika', 'Direktnu rezervaciju', 'Video soba i pogleda', 'Brze odgovore', 'Mjesto na mapi'] },
+      { type: 'statement', from: 12.74, lines: [{ t: 'Manje provizija.' }, { t: 'Više direktnih' }, { t: 'gostiju.', g: 1 }], sub: 'Web, rezervacije i AI video za vaš smještaj.' },
+      CTA(15.85)
+    ]
+  }),
+  r20_restoran_oci: build({
+    seed: 97, vo: 'vo/r20.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/03453057f91b4981a8bb0efebdc1cb09/content_generation/FnvkAY67S1YzJYd8eBI1/ztf18SxDGpr7sYTgLkE7/content.mp3?Expires=1796763600&KeyName=assets-cdn-key-1&Signature=MtPHWp6DS1mltJU3CW_at45lhVI=', voLen: 18.99, tempo: 1.1,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Za restorane', lines: [{ t: 'Gosti' }, { t: 'prvo jedu' }, { t: 'očima.', g: 1 }], sub: 'A vaš meni je mutni PDF.' },
+      { type: 'steps', from: 4.8, at: [6.03, 7.94, 9.9, 11.81], lines: [{ t: 'Šta gradimo?' }],
+        steps: [['Digitalni meni', 'QR na stolu, slika svakog jela'], ['AI video jela', 'Reels od kojih se ogladni'], ['Web stranica', 'Meni, lokacija, rezervacija'], ['Instagram plan', 'Objave svake sedmice']] },
+      { type: 'statement', from: 13.1, lines: [{ t: 'Neka ogladne' }, { t: 'prije nego' }, { t: 'što uđu.', g: 1 }] },
+      CTA(15.3)
+    ]
   })
 };
