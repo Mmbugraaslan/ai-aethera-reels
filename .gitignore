@@ -7,3 +7,5 @@ pro_real/out/
 pro_real/vo/
 __pycache__/
 pro_real/*.log
+pro_real/renders_v2/
+pro_real/v2/
