@@ -171,5 +171,46 @@ module.exports = {
       { type: 'statement', from: 13.1, lines: [{ t: 'Neka ogladne' }, { t: 'prije nego' }, { t: 'što uđu.', g: 1 }] },
       CTA(15.3)
     ]
+  }),
+  r21_tri_greske_sajt: build({
+    seed: 101, vo: 'vo/r21.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/uivJXHFGX4uf0MnsjSB0/oaAYq9pu1a8QN7K1guOB/content.mp3?Expires=1797109200&KeyName=assets-cdn-key-1&Signature=TJAqSCj8MSh_0k4wjNOQs_GrfFQ=', voLen: 21.97, tempo: 1.1,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Provjera stranice', lines: [{ t: 'Vaša stranica' }, { t: 'ima 3 greške.', g: 1 }], sub: 'Popravite ih danas.' },
+      { type: 'steps', from: 4.2, at: [4.35, 7.44, 10.44], lines: [{ t: 'Najčešće greške' }],
+        steps: [['Broj se ne može kliknuti', 'Kupac s mobitela odustane'], ['Nema mape ni radnog vremena', 'Ne znaju gdje ste ni kada'], ['Nema jasnog dugmeta', 'Posjetilac ne zna šta dalje']] },
+      { type: 'statement', from: 13.45, lines: [{ t: 'Male greške.' }, { t: 'Veliki' }, { t: 'gubici.', g: 1 }], sub: 'Gradimo stranice bez njih. Od nule.' },
+      CTA(18.3)
+    ]
+  }),
+  r22_stomatolog_strah: build({
+    seed: 103, vo: 'vo/r22.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/8kCVXJdLLjZDpf8Y0Afm/GgiEnFxLTcQc4ChRSKVC/content.mp3?Expires=1797109200&KeyName=assets-cdn-key-1&Signature=04Nrof7HuakRbOtuQOPgkOSMqm0=', voLen: 20.61, tempo: 1.1,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Sarajevo · Stomatolozi', lines: [{ t: 'Strah od' }, { t: 'zubara?', g: 1 }], sub: 'Počinje prije prvog termina.' },
+      { type: 'steps', from: 3.3, at: [5.28, 7.2, 9.44, 11.92], lines: [{ t: 'Šta gradimo?' }],
+        steps: [['Video upoznavanja', 'Doktor i ordinacija, prije posjete'], ['Online termin', 'Bez poziva, bez čekanja'], ['Jasna stranica', 'Usluge, tim i lokacija'], ['Podsjetnik', 'Poruka dan prije termina']] },
+      { type: 'statement', from: 14.1, lines: [{ t: 'Manje straha.' }, { t: 'Više' }, { t: 'pacijenata.', g: 1 }] },
+      CTA(16.75)
+    ]
+  }),
+  // r23: vo/r23.mp3 is the voUrl take with every pause >0.24 s shortened to 0.24 s (keeps the reel under 22 s).
+  r23_ai_video_snimanje: build({
+    seed: 107, vo: 'vo/r23.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/fMunzc4bGdIbc4nVXc09/VYXlM4vuiLvijrZjrCFN/content.mp3?Expires=1797109200&KeyName=assets-cdn-key-1&Signature=Gl8-D05R4pXuWkvih8rJ2KHAgrg=', voLen: 21.94, tempo: 1.1,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'AI video · Iza kulisa', lines: [{ t: 'Reklama' }, { t: 'bez snimanja?', g: 1 }], sub: 'Da. Evo razlike.' },
+      { type: 'versus', from: 3.0, left: 'SNIMANJE', right: 'AI + KOD', at: [3.15, 5.45, 7.2, 9.2, 10.7, 12.65],
+        rows: [['Ekipa i studio', 'Ideja i kod'], ['Dani na setu', 'Bez kamere'], ['Jedan format', 'Verzija za svaku mrežu']] },
+      { type: 'statement', from: 14.9, lines: [{ t: 'Vaša priča.' }, { t: 'Bez kamere.' }, { t: 'Bez granica.', g: 1 }] },
+      CTA(18.2)
+    ]
+  }),
+  r24_kartica_aplikacija: build({
+    seed: 109, vo: 'vo/r24.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/NUKXsW4NmGVu2Ar50cwp/aW5p8ctvLtqktOBthvQh/content.mp3?Expires=1797109200&KeyName=assets-cdn-key-1&Signature=QZ8AAm4N7pdvOOHf9cI_6WcThPg=', voLen: 21.16, tempo: 1.1,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Sarajevo · Kafići', lines: [{ t: 'Kartica s' }, { t: 'pečatima?' }, { t: 'Izgubljena.', g: 1 }], sub: 'Aplikacija se ne gubi.' },
+      { type: 'steps', from: 4.35, at: [6.08, 9.2, 11.04, 13.16], lines: [{ t: 'Vaša aplikacija' }],
+        steps: [['Digitalni pečati', 'Svaka kafa se broji sama'], ['Obavijesti', 'Nova ponuda, ravno u telefon'], ['Narudžba unaprijed', 'Kafa čeka, bez reda'], ['Vaš brend', 'Vaše boje, vaše ime']] },
+      { type: 'statement', from: 15.05, lines: [{ t: 'Gosti se' }, { t: 'vraćaju.' }, { t: 'Sami.', g: 1 }] },
+      CTA(17.5)
+    ]
   })
 };
