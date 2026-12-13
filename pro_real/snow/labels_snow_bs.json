@@ -1,0 +1,14 @@
+{
+  "labels": ["Model", "Boja", "Tekstura", "Materijali", "Nebo", "Svjetla", "Zrak", "Snijeg"],
+  "caps": ["{parts} dijelova · {tris} trouglova", "{materials} materijala",
+           "nacrtano kodom · 0 preuzimanja", "{nodes} shader nodova",
+           "proceduralni oblaci · bez HDRI", "{lights} svjetala · jedno po jedno",
+           "izmaglica · zrake svjetla", "snijeg na svemu što gleda gore"],
+  "tags": ["street.py", "specs()", "pro_real_ext.py", "make_material()", "world_dusk()",
+           "light_practicals()", "fog_volume()", "snowify()"],
+  "title": "Claude + Blender",
+  "cta_q": "Želiš ovaj skill?",
+  "cta": ["Komentariši", "ZAPRATIO SAM"],
+  "claims": ["zaprati @ai.aethera", "paket stiže uskoro"],
+  "end_lines": ["Recite nam šta želite izgraditi.", "Pišite nam u DM →"]
+}
