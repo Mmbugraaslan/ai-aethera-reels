@@ -172,6 +172,9 @@ def gather(renders, W, H):
             shots[name] = Clip(seq_paths(os.path.join(renders, info["dir"])), W, H, 1.0)
         elif info.get("file") and os.path.exists(os.path.join(renders, info["file"])):
             shots[name] = Clip([os.path.join(renders, info["file"])], W, H, 1.14)
+    hook_dir = os.path.join(renders, "shots", "open")
+    if os.path.isdir(hook_dir) and seq_paths(hook_dir):
+        shots["_open"] = Clip(seq_paths(hook_dir), W, H, 1.0)
     return man, defs, steps, Clip([final], W, H, 1.14), shots
 
 
@@ -455,7 +458,8 @@ def render(args):
         lt = t - t0
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         if kind == "hook":
-            img = final.frame(0, zoom=1.02 + 0.05 * lt / dur)
+            img = (shots["_open"].frame(lt / dur) if "_open" in shots
+                   else final.frame(0, zoom=1.02 + 0.05 * lt / dur))
             a = ease_out(lt / 0.4) * (1 - smooth((lt - (dur - 0.25)) / 0.25))
             draw_title(ov, F, W, H, u, T["title"], a)
             draw_handle(ov, F, W, H, u, handle, a)
@@ -463,7 +467,8 @@ def render(args):
             i = ref
             cur = step_frame(i, lt)
             if lt < wd:
-                prev = (final.frame(0, zoom=1.07) if i == 0
+                prev = ((shots["_open"].frame(1.0) if "_open" in shots else final.frame(0, zoom=1.07))
+                        if i == 0
                         else step_frame(i - 1, args.step_dur + lt))
                 img = wipe(prev, cur, lt / wd, W, H, u)
             else:
