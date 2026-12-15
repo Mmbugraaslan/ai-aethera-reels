@@ -212,5 +212,78 @@ module.exports = {
       { type: 'statement', from: 15.05, lines: [{ t: 'Gosti se' }, { t: 'vraćaju.' }, { t: 'Sami.', g: 1 }] },
       CTA(17.5)
     ]
+  }),
+  r25_restoran_dostava: build({
+    seed: 113, vo: 'vo/r25.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/SHgVoe2fd2l4kiABGX11/tJsV3B1LeMb6Lu9u527Y/content.mp3?Expires=1797368400&KeyName=assets-cdn-key-1&Signature=qqw56Jd1klx54Al3dxSO16ZVAns=', voLen: 22.91, tempo: 1.15,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Sarajevo · Restorani', lines: [{ t: 'Dostava' }, { t: 'jede vašu' }, { t: 'zaradu?', g: 1 }], sub: 'Provizija na svaku narudžbu.' },
+      { type: 'steps', from: 4.3, at: [6.24, 8.8, 11.84, 13.65], lines: [{ t: 'Vaša narudžba' }],
+        steps: [['Vlastita stranica', 'Meni i narudžba, bez posrednika'], ['Plaćanje online', 'Ili gotovinom na vratima'], ['Popust za stalne goste', 'Ko se vraća, plaća manje'], ['Obavijest', 'Gost zna kad hrana krene']] },
+      { type: 'statement', from: 15.7, lines: [{ t: 'Vaši gosti.' }, { t: 'Vaša narudžba.' }, { t: 'Vaša zarada.', g: 1 }] },
+      CTA(19.25)
+    ]
+  }),
+  // r26: vo/r26.mp3 is the voUrl take with every pause >0.24 s shortened to 0.24 s (keeps the reel under 22 s).
+  r26_bio_tri_greske: build({
+    seed: 127, vo: 'vo/r26.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/JRx9gR6ilnax6YOdosl0/xGK3SOs16eGxD7v2dTtQ/content.mp3?Expires=1797368400&KeyName=assets-cdn-key-1&Signature=IqBwD7Y_oKPsSz8H3UEhLf2tiMc=', voLen: 23.33, tempo: 1.15,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Instagram provjera', lines: [{ t: 'Vaš bio' }, { t: 'tjera' }, { t: 'kupce.', g: 1 }], sub: 'Tri greške. Popravite ih danas.' },
+      { type: 'steps', from: 4.69, at: [4.8, 8.93, 12.31], lines: [{ t: 'Greške u biju' }],
+        steps: [['Ne kaže šta radite', '„Dobrodošli” nije usluga'], ['Nema grada', 'Kupac ne zna da ste blizu'], ['Nema poziva na akciju', 'Ni link, ni „pišite nam”']] },
+      { type: 'statement', from: 16.29, lines: [{ t: 'Jedna rečenica.' }, { t: 'Jedan grad.' }, { t: 'Jedan poziv.', g: 1 }], sub: 'Tako počinje profil koji prodaje.' },
+      CTA(19.73)
+    ]
+  }),
+  r27_webshop_prije_poslije: build({
+    seed: 131, vo: 'vo/r27.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/BGixbIF7Z5v4HXRsFWFN/EgyhCnBzcIpEHch1RiGV/content.mp3?Expires=1797368400&KeyName=assets-cdn-key-1&Signature=03zYHOyxCPHcGE-mf9reFC4Vi3Q=', voLen: 20.51, tempo: 1.1,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Prije / poslije · Web shop', lines: [{ t: 'Prodajete' }, { t: 'preko DM-a?', g: 1 }], sub: 'Evo šta se promijeni s web shopom.' },
+      { type: 'versus', from: 3.84, left: 'PRIJE', right: 'WEB SHOP', at: [3.9, 5.2, 7.44, 8.8, 10.72, 12.0],
+        rows: [['Pitanja o cijeni', 'Cijena uz svaki artikal'], ['Narudžba u poruci', 'Korpa i plaćanje'], ['Zalihe u glavi', 'Zalihe se broje same']] },
+      { type: 'statement', from: 13.7, lines: [{ t: 'Vi pakujete.' }, { t: 'Shop prodaje' }, { t: 'i noću.', g: 1 }] },
+      CTA(16.75)
+    ]
+  }),
+  // r28: vo/r28.mp3 is the voUrl take with every pause >0.24 s shortened to 0.24 s (keeps the reel under 22 s).
+  r28_slika_u_video: build({
+    seed: 137, vo: 'vo/r28.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/yXGayVzCicPWewmXn8OO/vldvBQlm5Dk1AGwlrFze/content.mp3?Expires=1797368400&KeyName=assets-cdn-key-1&Signature=b234DzWAafZIg_KFBNri6NW3pl8=', voLen: 21.97, tempo: 1.1,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'AI video · Iza kulisa', lines: [{ t: 'Jedna' }, { t: 'fotografija.' }, { t: 'Cijela reklama.', g: 1 }], sub: 'Evo kako to radimo.' },
+      { type: 'steps', from: 3.77, at: [3.85, 7.05, 9.79, 12.45], lines: [{ t: 'Od slike do videa' }],
+        steps: [['Fotografija', 'Vaš proizvod, jedan snimak'], ['Scena', 'AI gradi prostor oko njega'], ['Pokret', 'Kamera, svjetlo i ritam'], ['Verzije', 'Reels, TikTok i Stories']] },
+      { type: 'statement', from: 15.46, lines: [{ t: 'Bez studija.' }, { t: 'Vaš proizvod' }, { t: 'u glavnoj ulozi.', g: 1 }] },
+      CTA(18.56)
+    ]
+  }),
+  r29_isti_sablon: build({
+    seed: 139, vo: 'vo/r29.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/rj5uz9t1EAzQkzuuBte9/5MbWjlyHbmm5LmLqTrKs/content.mp3?Expires=1797368400&KeyName=assets-cdn-key-1&Signature=ZFkbS2dZbSM9SiloZZTQuxbkUQ0=', voLen: 21.32, tempo: 1.1,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Aethera manifest', lines: [{ t: 'Ista tema.' }, { t: 'Isti font.' }, { t: 'Ista slika.', g: 1 }], sub: 'Hiljade stranica izgledaju isto.' },
+      { type: 'statement', from: 6.0, lines: [{ t: 'Šablon vas' }, { t: 'čini' }, { t: 'nevidljivim.', g: 1 }] },
+      { type: 'chips', from: 8.25, at: [10.0, 11.12, 12.48, 13.76], lines: [{ t: 'Zato gradimo' }, { t: 'oko vas:' }],
+        chips: ['Vaše priče', 'Vaših kupaca', 'Vašeg grada', 'Vašeg stila'] },
+      { type: 'statement', from: 15.15, lines: [{ t: 'Od nule.' }, { t: 'Svaki put.', g: 1 }] },
+      CTA(17.5)
+    ]
+  }),
+  r30_prva_verzija: build({
+    seed: 149, vo: 'vo/r30.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/UVQMXyqEt8vRNiLPlM3R/wXagTP2ImLxfPpltmrEo/content.mp3?Expires=1797368400&KeyName=assets-cdn-key-1&Signature=d_oPntNQKbpzmHHzRVCPgiQJgjo=', voLen: 21.47, tempo: 1.1,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Od ideje do aplikacije', lines: [{ t: 'Ne gradite' }, { t: 'sve' }, { t: 'odjednom.', g: 1 }], sub: 'Najčešća greška s novom aplikacijom.' },
+      { type: 'versus', from: 4.9, left: 'SVE ODMAH', right: 'PRVA VERZIJA', at: [4.96, 7.2, 8.56, 10.48, 11.92, 13.6],
+        rows: [['20 funkcija', 'Jedna ključna'], ['Godina razvoja', 'Brzo do korisnika'], ['Nagađanje', 'Mišljenje korisnika']] },
+      { type: 'statement', from: 14.9, lines: [{ t: 'Prvo radi.' }, { t: 'Onda raste.', g: 1 }], sub: 'Od ideje do proizvoda, korak po korak.' },
+      CTA(17.55)
+    ]
+  }),
+  r31_pratioci_poruke: build({
+    seed: 151, vo: 'vo/r31.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/bVuZbIhfbUYPBZrtAK6Q/kkZP6ZwAAFhI1o2NrYVX/content.mp3?Expires=1797368400&KeyName=assets-cdn-key-1&Signature=Lv4IYIjW0lVQcQBT7Wfiz7XgPLI=', voLen: 19.49, tempo: 1.1,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Instagram provjera', lines: [{ t: '1.000' }, { t: 'pratilaca.' }, { t: '0 poruka.', g: 1 }], sub: 'Poznato?' },
+      { type: 'chips', from: 3.93, at: [5.28, 6.8, 8.0, 9.6, 11.04], lines: [{ t: 'Šta nedostaje?' }],
+        chips: ['Jasna ponuda', 'Vaši radovi', 'Lice iza brenda', 'Recenzije kupaca', 'Razlog da pišu'] },
+      { type: 'statement', from: 12.8, lines: [{ t: 'Sadržaj koji' }, { t: 'vodi u DM.', g: 1 }], sub: 'Strategija, AI video i jasna ponuda.' },
+      CTA(15.62)
+    ]
   })
 };
