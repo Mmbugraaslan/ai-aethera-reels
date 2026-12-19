@@ -285,5 +285,67 @@ module.exports = {
       { type: 'statement', from: 12.8, lines: [{ t: 'Sadržaj koji' }, { t: 'vodi u DM.', g: 1 }], sub: 'Strategija, AI video i jasna ponuda.' },
       CTA(15.62)
     ]
+  }),
+  // r32: vo/r32.mp3 is the voUrl take with every pause >0.24 s shortened to 0.24 s (keeps the reel under 22 s).
+  r32_spor_sajt: build({
+    seed: 157, vo: 'vo/r32.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/6D0hNQiaMh8TlVsByCdy/zV3Q9CUkbCA2sfZ6Uimv/content.mp3?Expires=1797879600&KeyName=assets-cdn-key-1&Signature=4ocaFKHn9j0eav6B2icUhSenEgY=', voLen: 23.43, tempo: 1.15,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Provjera stranice', lines: [{ t: 'Vaša stranica' }, { t: 'je spora.', g: 1 }], sub: 'Evo tri razloga.' },
+      { type: 'steps', from: 3.1, at: [3.16, 7.35, 11.39], lines: [{ t: 'Šta je usporava' }],
+        steps: [['Teške slike', 'Fotografija od 5 MB na mobitelu'], ['Previše dodataka', 'Svaki plugin, nova sekunda'], ['Slab hosting', 'Najjeftinije postaje najskuplje']] },
+      { type: 'statement', from: 15.39, lines: [{ t: 'Svaka sekunda' }, { t: 'košta' }, { t: 'kupca.', g: 1 }], sub: 'Gradimo brze stranice. Od nule.' },
+      CTA(20.0)
+    ]
+  }),
+  r33_teretana_januar: build({
+    seed: 163, vo: 'vo/r33.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/aCq3zVlDAPESJP3mADW0/9ZoOxUEBWa8xzRq52Snz/content.mp3?Expires=1797879600&KeyName=assets-cdn-key-1&Signature=wGu9GbNr-31DKzz6l72LL2_ic4M=', voLen: 22.05, tempo: 1.15,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Sarajevo · Teretane', lines: [{ t: 'Januar dolazi.' }, { t: 'Teretana' }, { t: 'spremna?', g: 1 }], sub: 'Najveći mjesec za nove članove.' },
+      { type: 'chips', from: 5.76, at: [7.52, 8.72, 10.16, 11.24, 12.52], lines: [{ t: 'Šta novi' }, { t: 'članovi traže?' }],
+        chips: ['Online upis', 'Raspored treninga', 'Video prostora', 'Plaćanje karticom', 'Brz odgovor u DM'] },
+      { type: 'statement', from: 14.4, lines: [{ t: 'Novogodišnja' }, { t: 'odluka traje' }, { t: 'kratko.', g: 1 }], sub: 'Budite prvi izbor.' },
+      CTA(18.46)
+    ]
+  }),
+  // r34: vo/r34.mp3 is the voUrl take with every pause >0.24 s shortened to 0.24 s (keeps the reel under 22 s).
+  r34_pet_jezika: build({
+    seed: 167, vo: 'vo/r34.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/wMGuGDMOieVPT80LRzCZ/ZCsTYuZ3QJ8H8Qz6u9JN/content.mp3?Expires=1797879600&KeyName=assets-cdn-key-1&Signature=3rbdPbNPDuHbqNDTUeZDSyHUvdg=', voLen: 23.09, tempo: 1.15,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'AI video · Iza kulisa', lines: [{ t: 'Jedna reklama.' }, { t: 'Pet jezika.', g: 1 }], sub: 'Za turiste iz cijelog svijeta.' },
+      { type: 'steps', from: 4.22, at: [5.33, 7.93, 10.77, 13.1], lines: [{ t: 'Kako to radimo' }],
+        steps: [['Scenarij', 'Prilagođen svakom tržištu'], ['AI glas', 'Prirodan na svakom jeziku'], ['Titlovi', 'Za gledanje bez zvuka'], ['Formati', 'Reels, TikTok i YouTube']] },
+      { type: 'statement', from: 15.92, lines: [{ t: 'Bez novog' }, { t: 'snimanja.', g: 1 }], sub: 'Gost vas razumije na svom jeziku.' },
+      CTA(19.55)
+    ]
+  }),
+  r35_istaknute_price: build({
+    seed: 173, vo: 'vo/r35.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/xOX2YKSFvayTDBsEOTsq/Pd4dUK67SUrdafneoy7q/content.mp3?Expires=1797879600&KeyName=assets-cdn-key-1&Signature=1gNeLXm943_1q1UwaxQf4CL9ESw=', voLen: 19.72, tempo: 1.1,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Instagram provjera', lines: [{ t: 'Vaše istaknute' }, { t: 'priče su' }, { t: 'prazne?', g: 1 }], sub: 'Tako gubite kupce prije prve poruke.' },
+      { type: 'chips', from: 4.8, at: [6.16, 7.0, 8.12, 9.12, 10.28], lines: [{ t: 'Šta tu' }, { t: 'mora biti?' }],
+        chips: ['Usluge', 'Vaši radovi', 'Recenzije', 'Kako naručiti', 'Lokacija'] },
+      { type: 'statement', from: 11.44, lines: [{ t: 'Istaknute priče' }, { t: 'su vaša mala' }, { t: 'web stranica.', g: 1 }], sub: 'Iskoristite ih.' },
+      CTA(15.92)
+    ]
+  }),
+  r36_aplikacija_ili_web: build({
+    seed: 179, vo: 'vo/r36.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/z4ljWdBmtMmmeWeRubJe/yf3OWocu6MxSiqmdpkcp/content.mp3?Expires=1797879600&KeyName=assets-cdn-key-1&Signature=a5Ux2GboqgDJ4JvB8IYgCJAc8-w=', voLen: 22.44, tempo: 1.15,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Od ideje do aplikacije', lines: [{ t: 'Treba vam' }, { t: 'aplikacija?' }, { t: 'Možda ne.', g: 1 }], sub: 'Iskren savjet prije prvog koraka.' },
+      { type: 'chips', from: 5.28, at: [6.8, 8.8, 10.48], lines: [{ t: 'Aplikacija' }, { t: 'ima smisla kad:' }],
+        chips: ['Kupci dolaze svaki dan', 'Trebaju obavijesti', 'Rad bez interneta'] },
+      { type: 'statement', from: 13.04, lines: [{ t: 'Inače?' }, { t: 'Brza stranica' }, { t: 'je dovoljna.', g: 1 }], sub: 'Gradimo ono što vam zaista treba.' },
+      CTA(18.64)
+    ]
+  }),
+  r37_lijepo_nije_dovoljno: build({
+    seed: 181, vo: 'vo/r37.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/0YmU5YOfyhRHUVxcSZif/2oUEIcbEn0kd178Ol1xy/content.mp3?Expires=1797879600&KeyName=assets-cdn-key-1&Signature=jhtmPtYZvflQQapBOcMlsCB1SJs=', voLen: 21.32, tempo: 1.1,
+    scenes: [
+      { type: 'hook', from: 0, tag: 'Aethera manifest', lines: [{ t: 'Lijepo' }, { t: 'nije' }, { t: 'dovoljno.', g: 1 }], sub: 'Vaša stranica mora raditi.' },
+      { type: 'versus', from: 4.16, left: 'SAMO LIJEPO', right: 'RADI', at: [4.37, 5.84, 7.36, 8.64, 10.56, 11.44],
+        rows: [['Animacije', 'Brzina'], ['Moderan font', 'Jasna poruka'], ['Lajkovi', 'Upiti i prodaja']] },
+      { type: 'statement', from: 13.84, lines: [{ t: 'Dizajn koji' }, { t: 'prodaje.', g: 1 }], sub: 'Svaki projekat od nule.' },
+      CTA(17.68)
+    ]
   })
 };
