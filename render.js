@@ -12,7 +12,7 @@ const REELS = require('./reels.js');
   const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--allow-file-access-from-files'] });
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   await page.addInitScript(r => { window.REEL = r; }, reel);
-  await page.goto('file://' + path.resolve('engine.html'));
+  await page.goto('file://' + path.resolve(reel.engine || 'engine.html'));
   await page.waitForFunction(() => window.READY === true);
   const total = await page.evaluate(() => window.TOTAL);
   const frames = Math.round(total * fps);
@@ -31,7 +31,10 @@ const REELS = require('./reels.js');
   let acc = 0; const cuts = [];
   reel.scenes.forEach((s, i) => { acc += s.dur; if (i < reel.scenes.length - 1) cuts.push(acc.toFixed(2)); });
   const ctaStart = total - reel.scenes[reel.scenes.length - 1].dur;
-  execFileSync('python3', ['gen_audio.py', `out/${key}.wav`, String(total), cuts.join(','), String(ctaStart), String(reel.seed)]);
+  // promo engine: soft pops on every on-screen item cue
+  const pops = [];
+  if (reel.engine) { let st = 0; reel.scenes.forEach(s => { (s.at || []).forEach(a => pops.push((st + a).toFixed(2))); if (s.cue != null) pops.push((st + s.cue).toFixed(2)); st += s.dur; }); }
+  execFileSync('python3', ['gen_audio.py', `out/${key}.wav`, String(total), cuts.join(','), String(ctaStart), String(reel.seed), pops.join(',')]);
   const ms = Math.round(reel.offset * 1000);
   const fc = reel.vo
     ? `[2:a]atempo=${reel.tempo},adelay=${ms}|${ms},highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,volume=1.0[v];` +

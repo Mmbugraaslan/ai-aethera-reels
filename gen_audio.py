@@ -75,6 +75,14 @@ for i, m in enumerate([72, 76, 79, 84, 79, 76]):
     L = int(0.4 * SR); tt = np.arange(L) / SR
     add(np.sin(2 * np.pi * f(m) * tt) * np.exp(-tt * 7), cta + 0.25 + i * 0.16, 0.12, pan=(-.5 + i * .2))
 
+# pops on item cues (promo engine)
+pops = [float(p) for p in sys.argv[6].split(',') if p] if len(sys.argv) > 6 else []
+for p in pops:
+    L = int(0.18 * SR); tt = np.arange(L) / SR
+    blip = np.sin(2 * np.pi * (900 + 700 * np.exp(-tt * 40)) * tt) * np.exp(-tt * 28)
+    click = hp(rs.randn(L), 3000) * np.exp(-tt * 120) * 0.6
+    add(blip + click, p, 0.16, pan=rs.uniform(-.3, .3))
+
 # fade + normalise peak; loudness done by ffmpeg
 fo = int(0.6 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
 mix /= np.max(np.abs(mix)) + 1e-9
