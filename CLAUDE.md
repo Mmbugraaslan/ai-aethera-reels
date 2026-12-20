@@ -59,7 +59,8 @@ Blender render'ı ile `animate_city.py` aynı anda çalışmasın (2 çekirdekte
 - Paylaşım: `metadata.instagram = {type: "reel", shouldShareToFeed: true}`; videoyu `upload_asset` ile raw GitHub linkinden yükleyip asset id ile ekle.
   Bir videoyu yeniden render ettiysen `main` yerine commit SHA'lı raw linki kullan (raw önbelleği eski dosyayı verebilir).
 - **Onay kuralı:** yeni paketi önce `saveToDraft: true` ile taslak kaydet, videoları kullanıcıya gönder.
-  Kullanıcı sohbette açıkça onay verince taslakları `edit_post` ile `mode: customScheduled` + `dueAt` olarak zamanla. Onay yoksa zamanlama.
+  Kullanıcı sohbette açıkça onay verince taslakları `edit_post` ile `mode: customScheduled` + `dueAt` + `saveToDraft: false` olarak zamanla
+  (`saveToDraft: false` olmadan paylaşım taslak kalır ve yayınlanmaz; dönen `status` "scheduled" olmalı). Onay yoksa zamanlama.
 
 ## Konu havuzu (dönüşümlü)
 Saraybosna işletmelerine özel örnek reklamlar (kafe, restoran, klinik, berber, emlak, otel/turizm) · "Sitenizin 3 hatası" tarzı ipuçları ·
