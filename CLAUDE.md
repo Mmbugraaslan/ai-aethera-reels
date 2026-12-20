@@ -9,6 +9,9 @@ Kullanıcıyla **Türkçe** konuş. Videolardaki yazı ve seslendirme **Boşnak�
 - Hizmetler: web siteleri, uygulamalar, yazılım, AI video, sosyal medya yönetimi, video/foto edit.
 - Takipçi satışı gibi hizmetleri asla videoda anma.
 - Görsel dil: #050505 zemin, Space Grotesk + Inter, iridescent gradyan, dönen ağ küre.
+- **Tercih edilen tarz: 3D şehir filmleri (Buğra'nın talebi, 20.12.2026).** Başçarşı / Tokyo videoları gibi Blender'da kodla kurulan
+  şehir sahneleri (Mostar, İstanbul, Ankara yapıldı), üstünde Boşnakça anlatıcı ve reklam katmanı. Su, yağmur, güneş, rüzgar hissedilmeli.
+  Yeni paketlerde önce bu tarzı kullan; üretim hattı aşağıda "3D şehir filmleri" bölümünde.
 - **Hareketsiz video yok (Buğra'nın talebi, 19.12.2026).** Sadece yazı slaytı yapma. Her sahnede pazarlayan, hareketli bir ürün demosu olsun:
   telefonda yüklenen site, hız göstergesi, düşen bildirimler, profil/öne çıkanlar, uygulama blokları, DM sohbeti gibi.
   Yeni reel'ler `engine: 'promo.html'` ile yapılır (`engine.html` sadece eski r01–r31 için).
@@ -34,6 +37,21 @@ Kullanıcıyla **Türkçe** konuş. Videolardaki yazı ve seslendirme **Boşnak�
 5. Kontrol: `node snap.js <key> <t1> <t2> ...` ile kareleri al ve bak (taşan/üst üste binen yazı olmasın).
 6. Render: `node render-all.js` → `videos/rNN_slug.mp4` (1080x1920, 30fps, -14 LUFS).
 7. `captions.json`'a açıklama + slot ekle, commit + push. `https://raw.githubusercontent.com/Mmbugraaslan/ai-aethera-reels/main/videos/<key>.mp4` 200 dönmeli.
+
+## 3D şehir filmleri (`cNN_sehir`)
+Kaynak: `pro_real/city/` (README'si adım adım komutları verir). Özet:
+1. Sahne: `pro_real/city/scenes/<sehir>.py` (`build(cfg)` + `SHOTS`). Yeni şehir için birini kopyala; `citylib.py` içindeki
+   hazır parçaları kullan (ev, kubbe, minare, ağaç, tente, bayrak, su/kaya materyali, gökyüzü: golden / dusk / rain / windy).
+   PRO_REAL skill'inin `scripts/` klasörüne kopyalayıp çalıştır, `pip install bpy`. Önce `--scale 0.4 --samples 16` ile kareye bak.
+2. Render: `render_city.py` her çekim için görüntü + derinlik/sınıf geçişi + gökyüzü plakası verir; `b=(truck, pedestal, dolly)` olan
+   çekimlerde hareketin sonundaki ikinci bakış noktasını da alır. CPU'da şehir başına yaklaşık 1 saat, `nohup` ile arka planda.
+3. Seslendirme aynı kural (Nikola, `eleven_v4`, tek take), ama `tempo: 1.0`, `off: 1.2`, `tail: 1.5` (ses hızlandırılmaz, başta 1.2 sn sadece görüntü).
+4. Hareket: `animate_city.py --spec specs/<key>.json --out <repo>/bg/<key>`. Spec'teki çekim süreleri reel'in sahne kesimleriyle aynı olmalı
+   (toplam = `off + voLen + tail`). Efektler spec'te: `water`, `rain`, `wind`, `leaves`, `sun`, `shafts`, `haze`, `cloud_shadow`, `birds`, `dust`, `sky`.
+5. Reel: `reels.js` içinde `engine: 'promo.html'`, `bg: 'bg/<key>'`, `amb: 'river:0.9,birds:0.5,...'` (ortam sesi: river, rain, wind, birds, gulls; `quiet:1` müziği kısar).
+   Sahne tipleri: `title` (şehir adı + satırlar), `statement` (`small`, `lineAt`), `steps` + `cards` widget'ı, `CTA`. Yazılar üst üçte birde, kartlar `wtop: 1010`.
+6. Render sonrası dosyayı ~20 MB'a indir (README'deki ffmpeg komutu), sonra normal akış: captions.json, commit, push, Buffer taslağı.
+Blender render'ı ile `animate_city.py` aynı anda çalışmasın (2 çekirdekte ikisi de çok yavaşlar).
 
 ## Buffer
 - Organizasyon `6b11bae421b6f48256e917ce`, kanal ai.aethera `6b11bb1d8541f09ecb34aca5` (Instagram business), saat dilimi Europe/Sarajevo.

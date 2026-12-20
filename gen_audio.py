@@ -83,6 +83,63 @@ for p in pops:
     click = hp(rs.randn(L), 3000) * np.exp(-tt * 120) * 0.6
     add(blip + click, p, 0.16, pan=rs.uniform(-.3, .3))
 
+# ambience for the 3D city films: "river:0.5,wind:0.4,rain:0.6,birds:0.3,gulls:0.3,quiet:1"
+amb = dict(kv.split(':') for kv in sys.argv[7].split(',') if ':' in kv) if len(sys.argv) > 7 else {}
+amb = {k: float(v) for k, v in amb.items()}
+if amb.get('quiet'):            # cinematic bed: keep the pad, pull the beat back
+    mix *= 0.55
+def bp(x, lo, hi):
+    b, a = butter(2, [lo / (SR / 2), hi / (SR / 2)], 'band'); return lfilter(b, a, x)
+def slow(rate, depth, ph=0.0):
+    return 1 - depth + depth * (0.5 + 0.5 * np.sin(2 * np.pi * rate * t + ph))
+def stereo(sig, gain, width=0.25):
+    d = int(0.011 * SR)
+    mix[:, 0] += sig * gain * (1 + width); mix[:, 1] += np.roll(sig, d) * gain * (1 - width)
+if amb.get('river'):
+    nz = rs.randn(n)
+    body = bp(nz, 250, 1400) * slow(0.31, 0.35) + 0.6 * bp(rs.randn(n), 1500, 5200) * slow(0.53, 0.5, 1.3)
+    rumble = lp(rs.randn(n), 140) * 2.2
+    sig = body + rumble
+    stereo(sig / (np.abs(sig).max() + 1e-9), 0.30 * amb['river'])
+if amb.get('rain'):
+    hiss = hp(rs.randn(n), 2600) * slow(0.17, 0.2) + 0.5 * bp(rs.randn(n), 700, 2400)
+    drops = np.zeros(n)
+    for _ in range(int(total * 55)):
+        i = rs.randint(0, n - 400); L = rs.randint(60, 260)
+        drops[i:i + L] += rs.randn(L) * np.exp(-np.arange(L) / (L * 0.25)) * rs.uniform(0.3, 1.0)
+    sig = hiss / (np.abs(hiss).max() + 1e-9) + 0.5 * hp(drops, 1800) / (np.abs(drops).max() + 1e-9)
+    stereo(sig, 0.26 * amb['rain'], 0.15)
+if amb.get('wind'):
+    nz = rs.randn(n)
+    gust = np.clip(0.45 + 0.4 * np.sin(2 * np.pi * 0.13 * t + 1.0) + 0.25 * np.sin(2 * np.pi * 0.37 * t), 0.08, 1.2)
+    sig = np.zeros(n)
+    for lo, hi, g, r in ((90, 420, 1.0, 0.11), (300, 900, 0.75, 0.19), (700, 1900, 0.35, 0.29)):
+        sig += bp(nz, lo, hi) * g * slow(r, 0.6, lo)
+    sig *= gust
+    stereo(sig / (np.abs(sig).max() + 1e-9), 0.36 * amb['wind'], 0.4)
+def chirp(f0, f1, dur, vib=0.0, harm=0.0):
+    L = int(dur * SR); tt = np.arange(L) / SR
+    f_ = f0 + (f1 - f0) * (tt / dur) + vib * np.sin(2 * np.pi * 28 * tt)
+    ph = 2 * np.pi * np.cumsum(f_) / SR
+    env = np.sin(np.pi * tt / dur) ** 1.5
+    return (np.sin(ph) + harm * np.sin(2 * ph) + harm * 0.5 * np.sin(3 * ph)) * env
+if amb.get('birds'):             # swallows / sparrows: short rising chips in little runs
+    tb = 0.6
+    while tb < total - 1.0:
+        f0 = rs.uniform(3200, 5200)
+        for k in range(rs.randint(2, 6)):
+            add(chirp(f0, f0 * rs.uniform(1.15, 1.5), rs.uniform(0.04, 0.09), vib=120), tb + k * rs.uniform(0.08, 0.14),
+                0.05 * amb['birds'], pan=rs.uniform(-.7, .7))
+        tb += rs.uniform(0.9, 2.4)
+if amb.get('gulls'):             # gull: falling, nasal cry, 2-4 calls
+    tb = 1.0
+    while tb < total - 1.5:
+        for k in range(rs.randint(2, 5)):
+            f0 = rs.uniform(1500, 2100)
+            add(chirp(f0, f0 * 0.62, rs.uniform(0.22, 0.4), vib=40, harm=0.6), tb + k * 0.42,
+                0.055 * amb['gulls'], pan=rs.uniform(-.8, .8))
+        tb += rs.uniform(3.0, 5.5)
+
 # fade + normalise peak; loudness done by ffmpeg
 fo = int(0.6 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
 mix /= np.max(np.abs(mix)) + 1e-9

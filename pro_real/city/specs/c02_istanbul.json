@@ -1,0 +1,392 @@
+{
+ "renders": "../renders/istanbul",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "xfade": 0.35,
+ "grain": 0.03,
+ "grade": {
+  "contrast": 1.1,
+  "sat": 0.9,
+  "gain": [
+   0.9,
+   0.98,
+   1.13
+  ]
+ },
+ "shots": [
+  {
+   "tag": "off",
+   "shot": "street",
+   "dur": 5.92,
+   "move": {
+    "dolly": [
+     0,
+     7.0
+    ],
+    "pedestal": [
+     0,
+     0.25
+    ],
+    "truck": [
+     0,
+     -0.3
+    ],
+    "zoom": [
+     1.05,
+     1.05
+    ]
+   },
+   "fx": {
+    "rain": {
+     "count": 2400,
+     "wind": [
+      1.6,
+      0.3
+     ],
+     "fall": 9.5,
+     "alpha": 0.42,
+     "ripples": 300,
+     "ripple_gain": 0.8,
+     "depth": [
+      1.0,
+      38.0
+     ],
+     "shutter": 0.02
+    },
+    "haze": {
+     "vis": 150,
+     "amount": 0.95,
+     "color": [
+      0.42,
+      0.47,
+      0.56
+     ],
+     "patch": 0.7,
+     "low": {
+      "z0": 0.0,
+      "h": 3.0,
+      "amount": 0.18,
+      "from": 14
+     }
+    },
+    "wind": {
+     "dir": [
+      1,
+      0.3
+     ],
+     "leaf": 0.04,
+     "cloth": 0.09,
+     "speed": 2.8
+    },
+    "sky": {
+     "speed": 20,
+     "zoom": 1.12
+    },
+    "bloom": 0.75,
+    "birds": {
+     "count": 7,
+     "depth": [
+      40,
+      110
+     ],
+     "speed": 7.5,
+     "span": 0.9,
+     "flap": 0.8,
+     "color": [
+      0.72,
+      0.75,
+      0.8
+     ],
+     "alpha": 0.85,
+     "high": 0.9,
+     "lift": 0.35,
+     "flock": [
+      2,
+      30,
+      80
+     ],
+     "flock_r": [
+      10,
+      5,
+      10
+     ]
+    }
+   }
+  },
+  {
+   "tag": "off",
+   "tag2": "on",
+   "shot": "shops",
+   "dur": 4.4,
+   "mix": [
+    0.775,
+    0.83
+   ],
+   "move": {
+    "truck": [
+     0,
+     0.3
+    ],
+    "dolly": [
+     0,
+     0.45
+    ],
+    "zoom": [
+     1.06,
+     1.1
+    ]
+   },
+   "fx": {
+    "rain": {
+     "count": 2400,
+     "wind": [
+      1.6,
+      0.3
+     ],
+     "fall": 9.5,
+     "alpha": 0.42,
+     "ripples": 300,
+     "ripple_gain": 0.8,
+     "depth": [
+      1.0,
+      38.0
+     ],
+     "shutter": 0.02
+    },
+    "haze": {
+     "vis": 150,
+     "amount": 0.95,
+     "color": [
+      0.42,
+      0.47,
+      0.56
+     ],
+     "patch": 0.7,
+     "low": {
+      "z0": 0.0,
+      "h": 3.0,
+      "amount": 0.18,
+      "from": 14
+     }
+    },
+    "wind": {
+     "dir": [
+      1,
+      0.3
+     ],
+     "leaf": 0.04,
+     "cloth": 0.09,
+     "speed": 2.8
+    },
+    "sky": {
+     "speed": 20,
+     "zoom": 1.12
+    },
+    "bloom": 0.75
+   }
+  },
+  {
+   "tag": "off",
+   "shot": "tower",
+   "dur": 6.0,
+   "move": {
+    "dolly": [
+     0,
+     4.0
+    ],
+    "truck": [
+     0,
+     0.2
+    ],
+    "pedestal": [
+     0,
+     0.3
+    ],
+    "zoom": [
+     1.05,
+     1.05
+    ]
+   },
+   "fx": {
+    "rain": {
+     "count": 2400,
+     "wind": [
+      1.6,
+      0.3
+     ],
+     "fall": 9.5,
+     "alpha": 0.42,
+     "ripples": 300,
+     "ripple_gain": 0.8,
+     "depth": [
+      1.0,
+      38.0
+     ],
+     "shutter": 0.02
+    },
+    "haze": {
+     "vis": 150,
+     "amount": 0.95,
+     "color": [
+      0.42,
+      0.47,
+      0.56
+     ],
+     "patch": 0.7,
+     "low": {
+      "z0": 0.0,
+      "h": 3.0,
+      "amount": 0.18,
+      "from": 14
+     }
+    },
+    "wind": {
+     "dir": [
+      1,
+      0.3
+     ],
+     "leaf": 0.04,
+     "cloth": 0.09,
+     "speed": 2.8
+    },
+    "sky": {
+     "speed": 20,
+     "zoom": 1.12
+    },
+    "bloom": 0.75,
+    "birds": {
+     "count": 9,
+     "depth": [
+      40,
+      110
+     ],
+     "speed": 7.5,
+     "span": 0.9,
+     "flap": 0.8,
+     "color": [
+      0.72,
+      0.75,
+      0.8
+     ],
+     "alpha": 0.85,
+     "high": 0.9,
+     "lift": 0.35,
+     "flock": [
+      -3,
+      34,
+      60
+     ],
+     "flock_r": [
+      9,
+      5,
+      8
+     ],
+     "t0": 10.32
+    }
+   }
+  },
+  {
+   "tag": "off",
+   "shot": "street",
+   "dur": 5.29,
+   "move": {
+    "dolly": [
+     6.5,
+     3.0
+    ],
+    "pedestal": [
+     0.25,
+     0.1
+    ],
+    "truck": [
+     -0.3,
+     -0.1
+    ],
+    "zoom": [
+     1.05,
+     1.05
+    ]
+   },
+   "fx": {
+    "rain": {
+     "count": 2400,
+     "wind": [
+      1.6,
+      0.3
+     ],
+     "fall": 9.5,
+     "alpha": 0.42,
+     "ripples": 300,
+     "ripple_gain": 0.8,
+     "depth": [
+      1.0,
+      38.0
+     ],
+     "shutter": 0.02
+    },
+    "haze": {
+     "vis": 150,
+     "amount": 0.95,
+     "color": [
+      0.42,
+      0.47,
+      0.56
+     ],
+     "patch": 0.7,
+     "low": {
+      "z0": 0.0,
+      "h": 3.0,
+      "amount": 0.18,
+      "from": 14
+     }
+    },
+    "wind": {
+     "dir": [
+      1,
+      0.3
+     ],
+     "leaf": 0.04,
+     "cloth": 0.09,
+     "speed": 2.8
+    },
+    "sky": {
+     "speed": 20,
+     "zoom": 1.12
+    },
+    "bloom": 0.75,
+    "birds": {
+     "count": 7,
+     "depth": [
+      40,
+      110
+     ],
+     "speed": 7.5,
+     "span": 0.9,
+     "flap": 0.8,
+     "color": [
+      0.72,
+      0.75,
+      0.8
+     ],
+     "alpha": 0.85,
+     "high": 0.9,
+     "lift": 0.35,
+     "flock": [
+      -6,
+      28,
+      70
+     ],
+     "flock_r": [
+      10,
+      5,
+      10
+     ],
+     "t0": 16.3
+    }
+   }
+  }
+ ]
+}

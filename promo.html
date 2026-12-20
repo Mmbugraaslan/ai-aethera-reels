@@ -33,6 +33,27 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 .capw{position:absolute;left:0;right:0;top:470px;height:90px}
 .cap{position:absolute;left:50%;top:0;transform:translateX(-50%);white-space:nowrap;font-family:'SG';font-weight:700;font-size:52px;padding:14px 40px;border-radius:999px;background:rgba(79,172,254,.16);border:2px solid rgba(126,231,255,.55);box-shadow:0 0 40px rgba(79,172,254,.35);opacity:0}
 .wa{position:absolute;left:0;right:0;top:680px;height:820px;display:flex;justify-content:center;align-items:flex-start;perspective:1800px}
+#bgimg{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
+#scrim{position:absolute;inset:0;display:none;background:linear-gradient(180deg,rgba(5,5,8,.7) 0,rgba(5,5,8,.3) 300px,rgba(5,5,8,0) 580px,rgba(5,5,8,0) 1240px,rgba(5,5,8,.26) 1580px,rgba(5,5,8,.6) 1920px)}
+body.hasbg #bg{display:none}
+body.hasbg #bgimg,body.hasbg #scrim{display:block}
+body.hasbg .card{background:linear-gradient(135deg,rgba(14,16,24,.82),rgba(14,16,24,.66));border-color:rgba(255,255,255,.2);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+body.hasbg .cap{background:rgba(12,16,26,.72)}
+body.hasbg .cards{width:880px}
+body.hasbg .card{padding:26px 28px;margin-bottom:18px}
+body.hasbg .ct b{font-size:46px}
+body.hasbg .logo{font-size:130px}
+body.hasbg .h1,body.hasbg .h2,body.hasbg .h0{text-shadow:0 4px 30px rgba(0,0,0,.55)}
+body.hasbg .sub{color:rgba(244,246,248,.86);text-shadow:0 2px 14px rgba(0,0,0,.7)}
+body.hasbg .kick{text-shadow:0 2px 12px rgba(0,0,0,.8)}
+body.hasbg .grad{text-shadow:none;background-image:linear-gradient(90deg,#c4f4ff,#8fd2ff,#e2bcff,#ffe2b4,#c4f4ff)}
+body.hasbg .ta::before{content:'';position:absolute;inset:-50px -40px;background:radial-gradient(ellipse at center,rgba(5,5,8,.5),rgba(5,5,8,.28) 45%,rgba(5,5,8,0) 72%);z-index:-1}
+.h0{font-family:'SG';font-weight:700;font-size:176px;line-height:.95;letter-spacing:-.05em}
+.lt{position:absolute;left:70px;bottom:520px;text-align:left}
+.lt .kick{margin-bottom:14px}
+.lt .ltl{font-family:'SG';font-weight:700;font-size:64px;line-height:1.05;letter-spacing:-.03em;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.lt .bar{width:0;height:6px;border-radius:4px;margin-bottom:22px;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--pur),var(--org))}
+.toasts{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;mix-blend-mode:overlay}
 #hud{position:absolute;left:0;right:0;top:96px;display:flex;justify-content:center;gap:16px;font-family:'SG';font-weight:700;font-size:34px;letter-spacing:.08em;color:rgba(244,246,248,.85)}
 #hud b{font-size:44px;line-height:34px}
@@ -182,6 +203,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 </head>
 <body data-width="1080" data-height="1920">
 <canvas id="bg" width="1080" height="1920"></canvas>
+<img id="bgimg">
+<div id="scrim"></div>
 <div id="cam"><div id="stage"></div></div>
 <div id="flash"></div>
 <div id="hud"><b>Æ</b> AETHERA AI</div>
@@ -276,7 +299,13 @@ const LIST=['steps','chips','versus'];
 
 function textHTML(s){
   if(s.type==='versus'||s.type==='cta')return'';
-  const big=!LIST.includes(s.type);let h='';
+  const big=!LIST.includes(s.type)&&!s.small;let h='';
+  if(s.type==='title'){
+    if(s.tag)h+=`<div class="kick">${s.tag}</div>`;
+    h+=`<div class="h0">${s.title.split('').map(c=>`<span class="wd grad">${c}</span>`).join('')}</div>`;
+    if(s.lines)h+=`<div class="h2" style="font-size:60px;margin-top:26px;letter-spacing:-.02em">${s.lines.map(l=>`<div class="ln tl">${l.t}</div>`).join('')}</div>`;
+    return h;
+  }
   if(s.tag)h+=`<div class="kick">${s.tag}</div>`;
   if(s.lines)h+=`<div class="${big?'h1':'h2'}">${s.lines.map(l=>`<div class="ln">${l.t.split(' ').map(w=>`<span class="wd${l.g?' grad':''}">${w}</span>`).join(' ')}</div>`).join('')}</div>`;
   if(s.sub)h+=`<div class="sub">${s.sub}</div>`;
@@ -439,7 +468,7 @@ W.split={html:(w,s)=>`<div style="display:flex;gap:90px;align-items:flex-start">
 // ---- DM chat (CTA)
 W.chat={html:(w)=>phone(`<div class="dmh"><div class="dav">Æ</div><div><b>ai.aethera</b><span>● Aktivan sada</span></div></div>
   <div class="bub me" style="top:190px">${w.me}</div><div class="dots" style="top:350px"><i></i><i></i><i></i></div><div class="bub them" style="top:350px">${w.them}</div>
-  <div class="inp"><span class="it ph">Poruka…</span>${ic('send',30,'#4facfe')}</div>`,'','--pw:520px;--ph:640px'),
+  <div class="inp"><span class="it ph">Poruka…</span>${ic('send',30,'#4facfe')}</div>`,'',`--pw:${REEL.bg?470:520}px;--ph:${REEL.bg?520:640}px`),
  anim(w,s,root,S){const it=root.querySelector('.it'),o={n:0};const t0=S+1.0;
   tl.fromTo(root.querySelector('.phone'),{opacity:0,y:200,rotationX:35},{opacity:1,y:0,rotationX:0,duration:.6,ease:'expo.out'},S+.35);
   tl.fromTo(o,{n:0},{n:w.me.length,duration:.8,ease:'none',immediateRender:false,onUpdate:()=>{const k=Math.round(o.n);it.textContent=k?w.me.slice(0,k):'Poruka…';it.classList.toggle('ph',!k)}},t0);
@@ -450,19 +479,25 @@ W.chat={html:(w)=>phone(`<div class="dmh"><div class="dav">Æ</div><div><b>ai.ae
   tl.fromTo(root.querySelector('.bub.them'),{opacity:0,y:40,scale:.8},{opacity:1,y:0,scale:1,duration:.4,ease:'back.out(2)'},t0+1.95);
  }};
 
+// ---- floating toasts (results popping over the footage)
+W.toasts={html:(w)=>`<div class="toasts" style="top:${w.top||0}px">${w.items.map(x=>`<div class="toast" style="width:${w.width||700}px"><div class="ta2" style="background:${x.c||'#3ddc97'}">${ic(x.ic||'check',38,'#fff',2.6)}</div><div><b>${x.t}</b><span>${x.b}</span></div></div>`).join('')}</div>`,
+ anim(w,s,root,S){const at=w.selfAt||s.at||w.items.map((_,i)=>.4+i*.7);
+  root.querySelectorAll('.toast').forEach((x,i)=>{tl.fromTo(x,{opacity:0,y:70,scale:.85},{opacity:1,y:0,scale:1,duration:.5,ease:'back.out(1.8)'},S+at[i]);
+   TICKS.push(t=>{if(t>S+at[i]+.5)x.style.translate=`0 ${5*Math.sin((t-S)*1.8+i)}px`})});
+ }};
 // ---------- build scenes ----------
 SC.forEach((s,idx)=>{
   const el=document.createElement('div');el.className='scene';
   let inner='';
   if(s.type==='cta'){
     inner=`<div class="ta" style="top:240px"><div class="logo grad">Æ</div><div class="h2" style="margin-top:10px">${s.lines.map(l=>`<div class="ln">${l.t.split(' ').map(w=>`<span class="wd${l.g?' grad':''}">${w}</span>`).join(' ')}</div>`).join('')}</div><div class="cpill"><span>${s.button}</span><div class="tap" style="left:60%;top:10px"></div></div></div>
-    <div class="wa" style="top:860px">${W.chat.html(s.w||{me:'Zdravo! Trebamo novu web stranicu.',them:'Super! Recite nam šta želite izgraditi.'})}</div>`;
+    <div class="wa" style="top:${REEL.bg?1010:860}px">${W.chat.html(s.w||{me:'Zdravo! Trebamo novu web stranicu.',them:'Super! Recite nam šta želite izgraditi.'})}</div>`;
   }else if(s.type==='versus'){
     inner=`<div class="vs"><div class="vh"><span style="color:rgba(244,246,248,.45)">${s.left}</span><span style="color:var(--cyan)">${s.right}</span></div>${s.rows.map(r=>`<div class="vr"><div class="vc l"><span>${r[0]}</span><i class="stk"></i></div><div class="vc r">${r[1]}</div></div>`).join('')}</div>
     <div class="wa" style="top:800px">${W[s.w.kind].html(s.w,s)}</div>`;
   }else{
     const list=LIST.includes(s.type);
-    inner=`<div class="ta">${textHTML(s)}</div>${s.caps?`<div class="capw">${s.caps.map(c=>`<div class="cap">${c}</div>`).join('')}</div>`:''}
+    inner=`<div class="ta"${s.ttop?` style="top:${s.ttop}px"`:''}>${textHTML(s)}</div>${s.lower?`<div class="lt"><div class="bar"></div><div class="kick">${s.lower[0]}</div><div class="ltl">${s.lower[1]}</div></div>`:''}${s.caps?`<div class="capw">${s.caps.map(c=>`<div class="cap">${c}</div>`).join('')}</div>`:''}
     ${s.w?`<div class="wa" style="top:${s.wtop||(list?(s.caps?590:540):720)}px">${W[s.w.kind].html(s.w,s)}</div>`:''}`;
   }
   el.innerHTML=`<div class="drift">${inner}</div>`;stage.appendChild(el);s.el=el;
@@ -471,19 +506,27 @@ SC.forEach((s,idx)=>{
 SC.forEach((s,idx)=>{
   const el=s.el,S=s.start,D=s.dur,last=idx===SC.length-1;
   tl.set(el,{visibility:'visible'},S);if(!last)tl.set(el,{visibility:'hidden'},S+D);
-  tl.fromTo(el,{opacity:0,scale:1.22,filter:'blur(18px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:.42,ease:'expo.out'},S);
+  tl.fromTo(el,{opacity:0,scale:REEL.bg?1.06:1.22,filter:'blur(18px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:.42,ease:'expo.out'},S);
   if(!last)tl.to(el,{opacity:0,y:-160,scale:.93,filter:'blur(14px)',duration:.28,ease:'power2.in'},S+D-.28);
   tl.fromTo(el.querySelector('.drift'),{scale:1},{scale:1.045,duration:D,ease:'none'},S);
-  tl.fromTo('#flash',{opacity:0},{keyframes:[{opacity:idx?.5:.3,duration:.05},{opacity:0,duration:.3}],immediateRender:false},S);
+  if(!REEL.bg)tl.fromTo('#flash',{opacity:0},{keyframes:[{opacity:idx?.5:.3,duration:.05},{opacity:0,duration:.3}],immediateRender:false},S);
   tl.fromTo(BG,{energy:1},{energy:0,duration:.9,ease:'power2.out',immediateRender:idx===0},S);
-  tl.fromTo('#cam',{x:0,y:0},{keyframes:[{x:-16,y:10},{x:12,y:-8},{x:-6,y:4},{x:0,y:0}],duration:.3,immediateRender:false},S+.02);
+  if(!REEL.bg)tl.fromTo('#cam',{x:0,y:0},{keyframes:[{x:-16,y:10},{x:12,y:-8},{x:-6,y:4},{x:0,y:0}],duration:.3,immediateRender:false},S+.02);
+  const T0=S+(s.textAt!=null?s.textAt:.06);
   // words
-  const ws=el.querySelectorAll('.ta .wd');
-  if(ws.length)tl.fromTo(ws,{opacity:0,y:90,scale:1.6,filter:'blur(16px)'},{opacity:1,y:0,scale:1,filter:'blur(0px)',duration:.5,ease:'expo.out',stagger:.07},S+.06);
+  const ws=[...el.querySelectorAll('.ta .wd')].filter(w=>{if(!s.lineAt)return true;const ln=w.closest('.ln');const i=[...el.querySelectorAll('.ta .ln')].indexOf(ln);return i<=0||s.lineAt[i]==null});
+  if(ws.length)tl.fromTo(ws,{opacity:0,y:90,scale:1.6,filter:'blur(16px)'},{opacity:1,y:0,scale:1,filter:'blur(0px)',duration:.5,ease:'expo.out',stagger:.07},T0);
   const gw=el.querySelectorAll('.ta .grad');
-  if(gw.length)tl.fromTo(gw,{scale:1},{keyframes:[{scale:1.12,duration:.15},{scale:1,duration:.3}],immediateRender:false},S+.1+ws.length*.07);
-  const kk=el.querySelector('.kick');if(kk)tl.fromTo(kk,{opacity:0,letterSpacing:'.8em'},{opacity:1,letterSpacing:'.32em',duration:.5,ease:'expo.out'},S);
-  const sb=el.querySelector('.ta .sub');if(sb)tl.fromTo(sb,{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:'power3.out'},S+.15+ws.length*.07);
+  if(gw.length&&s.type!=='title')tl.fromTo(gw,{scale:1},{keyframes:[{scale:1.12,duration:.15},{scale:1,duration:.3}],immediateRender:false},T0+.04+ws.length*.07);
+  // title scene: letters pop, lines come in on their voice cues
+  el.querySelectorAll('.tl').forEach((ln,i)=>{const a=S+(s.at?s.at[i]:.8+i*.6);tl.fromTo(ln,{opacity:0,y:40,filter:'blur(10px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.5,ease:'expo.out'},a)});
+  // statement lines on cues (lineAt = one time per line)
+  if(s.lineAt){el.querySelectorAll('.ta .ln').forEach((ln,i)=>{if(i===0||s.lineAt[i]==null)return;tl.fromTo(ln,{opacity:0,y:50},{opacity:1,y:0,duration:.45,ease:'expo.out',immediateRender:true},S+s.lineAt[i]);
+    tl.set(ln.querySelectorAll('.wd'),{opacity:1,y:0,scale:1,filter:'none'},S+s.lineAt[i])})}
+  const lt=el.querySelector('.lt');if(lt){tl.fromTo(lt.querySelector('.bar'),{width:0},{width:150,duration:.6,ease:'expo.out'},S+.3);
+    tl.fromTo([lt.querySelector('.kick'),lt.querySelector('.ltl')],{opacity:0,x:-40},{opacity:1,x:0,duration:.5,stagger:.12,ease:'expo.out'},S+.4)}
+  const kk=el.querySelector('.ta .kick');if(kk)tl.fromTo(kk,{opacity:0,letterSpacing:'.8em'},{opacity:1,letterSpacing:'.32em',duration:.5,ease:'expo.out'},T0-.06);
+  const sb=el.querySelector('.ta .sub');if(sb)tl.fromTo(sb,{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:'power3.out'},T0+.09+ws.length*.07);
   // captions
   if(s.caps){const cs=el.querySelectorAll('.cap');cs.forEach((c,i)=>{const a=S+s.at[i];tl.fromTo(c,{opacity:0,y:40,scale:.85,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,duration:.38,ease:'back.out(1.8)'},a);if(i<cs.length-1)tl.to(c,{opacity:0,y:-40,duration:.2},S+s.at[i+1]-.05)})}
   // widget entrance (phones) + float
@@ -509,14 +552,19 @@ SC.forEach((s,idx)=>{
 tl.to({},{duration:.01},TOTAL);
 window.__tl=tl;
 
+const BGI=document.getElementById('bgimg');
+if(REEL.bg)document.body.classList.add('hasbg');
+function loadBG(t){const n=Math.min(REEL.bg.frames-1,Math.max(0,Math.round(t*REEL.bg.fps)));const src=`${REEL.bg.dir}/f_${String(n).padStart(5,'0')}.jpg`;
+  if(BGI.dataset.src===src)return Promise.resolve();BGI.dataset.src=src;return new Promise(r=>{BGI.onload=()=>BGI.decode().then(r,r);BGI.onerror=r;BGI.src=src})}
 window.renderAt=function(t){
   tl.seek(t,false);
-  drawBG(t);
+  if(!REEL.bg)drawBG(t);
   TICKS.forEach(f=>f(t));
   document.querySelectorAll('.grad').forEach(e=>e.style.backgroundPosition=`${(t*22)%300}% 0`);
   document.querySelector('#bar i').style.width=(100*t/TOTAL)+'%';
+  return REEL.bg?loadBG(t):undefined;
 };
-document.fonts.ready.then(()=>{window.READY=true;renderAt(0)});
+document.fonts.ready.then(()=>Promise.resolve(renderAt(0))).then(()=>{window.READY=true});
 </script>
 </body>
 </html>

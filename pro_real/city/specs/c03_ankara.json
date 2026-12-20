@@ -1,0 +1,398 @@
+{
+ "renders": "../renders/ankara",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "xfade": 0.35,
+ "grain": 0.026,
+ "grade": {
+  "contrast": 1.08,
+  "sat": 1.1,
+  "gain": [
+   1.04,
+   1.0,
+   0.96
+  ]
+ },
+ "shots": [
+  {
+   "tag": "a",
+   "shot": "wall",
+   "dur": 5.04,
+   "move": {
+    "dolly": [
+     0,
+     3.0
+    ],
+    "truck": [
+     0,
+     0.25
+    ],
+    "pedestal": [
+     0,
+     0.1
+    ],
+    "zoom": [
+     1.05,
+     1.05
+    ]
+   },
+   "fx": {
+    "wind": {
+     "dir": [
+      1,
+      0.25
+     ],
+     "leaf": 0.09,
+     "cloth": 0.2,
+     "speed": 3.6,
+     "max_px": 15
+    },
+    "leaves": {
+     "count": 195,
+     "dir": [
+      1,
+      0.25
+     ],
+     "speed": 9.0,
+     "depth": [
+      2.5,
+      30.0
+     ],
+     "size": 0.36
+    },
+    "sun": {
+     "size": 0.012,
+     "glow": 1.0,
+     "rays": 0.8,
+     "color": [
+      1.0,
+      0.72,
+      0.42
+     ]
+    },
+    "haze": {
+     "vis": 1100,
+     "amount": 0.75,
+     "color": [
+      0.8,
+      0.52,
+      0.4
+     ],
+     "patch": 0.5
+    },
+    "sky": {
+     "speed": 30,
+     "zoom": 1.14
+    },
+    "cloud_shadow": {
+     "amount": 0.22,
+     "vx": 22,
+     "vy": 6,
+     "scale": 0.9
+    },
+    "dust": {
+     "count": 160,
+     "alpha": 0.45,
+     "v": [
+      2.2,
+      0.6,
+      0.1
+     ]
+    },
+    "bloom": 0.3,
+    "birds": {
+     "count": 8,
+     "flock": [
+      8,
+      14,
+      70
+     ],
+     "flock_r": [
+      12,
+      4,
+      10
+     ],
+     "speed": 9,
+     "span": 0.6,
+     "flap": 1.2
+    }
+   }
+  },
+  {
+   "tag": "a",
+   "shot": "lane",
+   "dur": 4.16,
+   "move": {
+    "dolly": [
+     0,
+     3.2
+    ],
+    "truck": [
+     0,
+     0.2
+    ],
+    "zoom": [
+     1.05,
+     1.05
+    ]
+   },
+   "fx": {
+    "wind": {
+     "dir": [
+      1,
+      0.25
+     ],
+     "leaf": 0.09,
+     "cloth": 0.2,
+     "speed": 3.6,
+     "max_px": 15
+    },
+    "leaves": {
+     "count": 255,
+     "dir": [
+      1,
+      0.25
+     ],
+     "speed": 9.0,
+     "depth": [
+      2.5,
+      30.0
+     ],
+     "size": 0.36
+    },
+    "sun": {
+     "size": 0.012,
+     "glow": 1.0,
+     "rays": 0.8,
+     "color": [
+      1.0,
+      0.72,
+      0.42
+     ]
+    },
+    "haze": {
+     "vis": 1100,
+     "amount": 0.75,
+     "color": [
+      0.8,
+      0.52,
+      0.4
+     ],
+     "patch": 0.5
+    },
+    "sky": {
+     "speed": 30,
+     "zoom": 1.14
+    },
+    "cloud_shadow": {
+     "amount": 0.22,
+     "vx": 22,
+     "vy": 6,
+     "scale": 0.9
+    },
+    "dust": {
+     "count": 160,
+     "alpha": 0.45,
+     "v": [
+      2.2,
+      0.6,
+      0.1
+     ]
+    },
+    "bloom": 0.3
+   }
+  },
+  {
+   "tag": "a",
+   "shot": "skyline",
+   "dur": 5.76,
+   "move": {
+    "truck": [
+     0,
+     1.6
+    ],
+    "dolly": [
+     0,
+     6.0
+    ],
+    "zoom": [
+     1.04,
+     1.1
+    ]
+   },
+   "fx": {
+    "wind": {
+     "dir": [
+      1,
+      0.25
+     ],
+     "leaf": 0.09,
+     "cloth": 0.2,
+     "speed": 3.6,
+     "max_px": 15
+    },
+    "leaves": {
+     "count": 90,
+     "dir": [
+      1,
+      0.25
+     ],
+     "speed": 9.0,
+     "depth": [
+      2.5,
+      30.0
+     ],
+     "size": 0.36
+    },
+    "sun": {
+     "size": 0.012,
+     "glow": 1.0,
+     "rays": 0.8,
+     "color": [
+      1.0,
+      0.72,
+      0.42
+     ]
+    },
+    "haze": {
+     "vis": 1100,
+     "amount": 0.75,
+     "color": [
+      0.8,
+      0.52,
+      0.4
+     ],
+     "patch": 0.5
+    },
+    "sky": {
+     "speed": 30,
+     "zoom": 1.14
+    },
+    "cloud_shadow": {
+     "amount": 0.22,
+     "vx": 22,
+     "vy": 6,
+     "scale": 0.9
+    },
+    "dust": {
+     "count": 160,
+     "alpha": 0.45,
+     "v": [
+      2.2,
+      0.6,
+      0.1
+     ]
+    },
+    "bloom": 0.3,
+    "birds": {
+     "count": 10,
+     "flock": [
+      -4,
+      10,
+      150
+     ],
+     "flock_r": [
+      30,
+      8,
+      20
+     ],
+     "speed": 11,
+     "span": 0.8,
+     "flap": 1.1,
+     "t0": 9.2
+    }
+   }
+  },
+  {
+   "tag": "a",
+   "shot": "wall",
+   "dur": 5.22,
+   "move": {
+    "dolly": [
+     2.8,
+     0.6
+    ],
+    "truck": [
+     0.25,
+     0.05
+    ],
+    "pedestal": [
+     0.1,
+     0.0
+    ],
+    "zoom": [
+     1.05,
+     1.05
+    ]
+   },
+   "fx": {
+    "wind": {
+     "dir": [
+      1,
+      0.25
+     ],
+     "leaf": 0.09,
+     "cloth": 0.2,
+     "speed": 3.6,
+     "max_px": 15
+    },
+    "leaves": {
+     "count": 195,
+     "dir": [
+      1,
+      0.25
+     ],
+     "speed": 9.0,
+     "depth": [
+      2.5,
+      30.0
+     ],
+     "size": 0.36
+    },
+    "sun": {
+     "size": 0.012,
+     "glow": 1.0,
+     "rays": 0.8,
+     "color": [
+      1.0,
+      0.72,
+      0.42
+     ]
+    },
+    "haze": {
+     "vis": 1100,
+     "amount": 0.75,
+     "color": [
+      0.8,
+      0.52,
+      0.4
+     ],
+     "patch": 0.5
+    },
+    "sky": {
+     "speed": 30,
+     "zoom": 1.14
+    },
+    "cloud_shadow": {
+     "amount": 0.22,
+     "vx": 22,
+     "vy": 6,
+     "scale": 0.9
+    },
+    "dust": {
+     "count": 160,
+     "alpha": 0.45,
+     "v": [
+      2.2,
+      0.6,
+      0.1
+     ]
+    },
+    "bloom": 0.3
+   }
+  }
+ ]
+}

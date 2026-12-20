@@ -3,19 +3,22 @@
 // build() converts them to video time (raw / tempo + offset) and derives durations.
 const OFF = 0.15, TAIL = 1.1;
 
-function build({ seed, vo, voUrl, voLen, tempo, scenes, engine }) {
-  const T = x => x / tempo + OFF;
-  const end = T(voLen) + TAIL;
+function build({ seed, vo, voUrl, voLen, tempo, scenes, engine, off = OFF, tail = TAIL, bg, amb }) {
+  const T = x => x / tempo + off;
+  const end = T(voLen) + tail;
   const out = scenes.map((s, i) => {
     const start = i === 0 ? 0 : T(s.from);
     const next = i < scenes.length - 1 ? T(scenes[i + 1].from) : end;
     const o = { ...s, dur: +(next - start).toFixed(3) };
     if (s.at) o.at = s.at.map(a => +(T(a) - start).toFixed(3));
     if (s.cue != null) o.cue = +(T(s.cue) - start).toFixed(3);
+    if (s.textAt != null) o.textAt = +(T(s.textAt) - start).toFixed(3);
+    if (s.lineAt) o.lineAt = s.lineAt.map(a => a == null ? null : +(T(a) - start).toFixed(3));
+    if (s.w && s.w.selfAt && s.w.raw) o.w = { ...s.w, selfAt: s.w.selfAt.map(a => +(T(a) - start).toFixed(3)) };
     delete o.from;
     return o;
   });
-  return { seed, vo, voUrl, tempo, offset: OFF, scenes: out, ...(engine ? { engine } : {}) };
+  return { seed, vo, voUrl, tempo, offset: off, scenes: out, ...(engine ? { engine } : {}), ...(bg ? { bg: { dir: bg, fps: 30, frames: Math.round(end * 30) } } : {}), ...(amb ? { amb } : {}) };
 }
 
 const CTA = from => ({
@@ -387,6 +390,49 @@ module.exports = {
           { app: 'Studio M', t: 'Nova narudžba', b: 'Trpezarijski sto · hrast', ic: 'cart', c: '#3ddc97' },
           { app: 'Studio M', t: 'Novi upit', b: 'Kuhinja po mjeri, Ilidža', ic: 'msg', c: '#4facfe' }] } },
       CTA(17.68)
+    ]
+  }),
+  // c01-c03: 3D city films. Background = Blender scene animated by pro_real/city (frames in bg/<key>/), ad overlay on top.
+  c01_mostar: build({
+    seed: 191, vo: 'vo/c01.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/8hd8BYGUNCa3ZzptjmoY/SWcidssiuhHNZmZKWwgs/content.mp3?Expires=1797930000&KeyName=assets-cdn-key-1&Signature=x9QydWruVCOh0XHdpzgW62-3z50=', voLen: 17.24, tempo: 1.0, engine: 'promo.html',
+    off: 1.2, tail: 1.5, bg: 'bg/c01_mostar', amb: 'river:0.9,birds:0.5,wind:0.25,quiet:1',
+    scenes: [
+      { type: 'title', from: 0, textAt: -0.15, at: [1.05, 2.25], tag: 'Bosna i Hercegovina', title: 'Mostar', lines: [{ t: 'Stari most.' }, { t: 'Ispod njega, Neretva.' }], ttop: 230 },
+      { type: 'statement', small: true, from: 4.3, lineAt: [null, 5.86], lines: [{ t: 'Svi dođu zbog mosta.' }, { t: 'A ko dođe zbog vas?', g: 1 }], ttop: 250 },
+      { type: 'steps', from: 7.56, at: [7.68, 8.88, 10.56], lines: [{ t: 'Šta gost vidi' }, { t: 'prije dolaska?', g: 1 }], ttop: 240, wtop: 1010,
+        w: { kind: 'cards', tone: 'good', items: [
+          { ic: 'globe', t: 'Web stranica', d: 'Meni, lokacija i priča, na svakom jeziku', badge: 'check' },
+          { ic: 'cal', t: 'Online rezervacije', d: 'Sto je zauzet prije nego što gost stigne', badge: 'check' },
+          { ic: 'play', t: 'Video koji prodaje', d: 'Vaša terasa, viđena prije dolaska', badge: 'check' }] } },
+      CTA(13.6)
+    ]
+  }),
+  c02_istanbul: build({
+    seed: 193, vo: 'vo/c02.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/JMKRVQWmuJr58ev0oHhp/wB7ZoluUncnh3iGzLD45/content.mp3?Expires=1797930000&KeyName=assets-cdn-key-1&Signature=FxJszIJJeUX98cIkqzmgJh0-tss=', voLen: 18.91, tempo: 1.0, engine: 'promo.html',
+    off: 1.2, tail: 1.5, bg: 'bg/c02_istanbul', amb: 'rain:1.0,wind:0.2,gulls:0.5,quiet:1',
+    scenes: [
+      { type: 'title', from: 0, textAt: -0.15, at: [1.05, 2.5], tag: 'Turska', title: 'Istanbul', lines: [{ t: 'Kiša nad Galatom.' }, { t: 'Grad koji nikad ne staje.' }], ttop: 230 },
+      { type: 'statement', small: true, from: 4.72, lineAt: [null, 6.02, 7.4], lines: [{ t: 'Hiljade izloga.' }, { t: 'Hiljade tabli.' }, { t: 'Ko će primijetiti vašu?', g: 1 }], ttop: 250 },
+      { type: 'steps', from: 9.12, at: [9.2, 10.8, 12.56], lines: [{ t: 'Šta gradimo?' }], ttop: 240, wtop: 1010,
+        w: { kind: 'cards', tone: 'good', items: [
+          { ic: 'sparkle', t: 'Brend koji se pamti', d: 'Ime, znak i glas koji ostaju', badge: 'check' },
+          { ic: 'globe', t: 'Stranica koja prodaje', d: 'Brza i jasna, napravljena od nule', badge: 'check' },
+          { ic: 'play', t: 'Reklama koja zaustavi', d: 'AI video za Reels i TikTok', badge: 'check' }] } },
+      CTA(15.12)
+    ]
+  }),
+  c03_ankara: build({
+    seed: 197, vo: 'vo/c03.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/UFgNmTnInAv3E6FQstaV/nr3B3IDp6OSIPe8UfmOG/content.mp3?Expires=1797930000&KeyName=assets-cdn-key-1&Signature=YurtuczudtAZqJVffz2rELHjswE=', voLen: 17.48, tempo: 1.0, engine: 'promo.html',
+    off: 1.2, tail: 1.5, bg: 'bg/c03_ankara', amb: 'wind:1.0,birds:0.3,quiet:1',
+    scenes: [
+      { type: 'title', from: 0, textAt: -0.15, at: [0.98, 2.2], tag: 'Turska', title: 'Ankara', lines: [{ t: 'Ovdje vjetar nosi sve' }, { t: 'što nije čvrsto.' }], ttop: 230 },
+      { type: 'statement', small: true, from: 3.84, lineAt: [null, 5.22, 5.22], lines: [{ t: 'Tako je i s brendom.' }, { t: 'Bez temelja, nestane' }, { t: 's prvim vjetrom.', g: 1 }], ttop: 250 },
+      { type: 'steps', from: 8.0, at: [9.62, 10.76, 11.96], lines: [{ t: 'Mi gradimo temelj.' }], ttop: 240, wtop: 1010,
+        w: { kind: 'cards', tone: 'good', items: [
+          { ic: 'sparkle', t: 'Identitet', d: 'Ime, logo i boje koje se pamte', badge: 'check' },
+          { ic: 'globe', t: 'Web stranica', d: 'Brza i jasna, napravljena od nule', badge: 'check' },
+          { ic: 'play', t: 'Sadržaj koji ostaje', d: 'Video i objave s planom', badge: 'check' }] } },
+      CTA(13.76)
     ]
   })
 };

@@ -9,3 +9,4 @@ __pycache__/
 pro_real/*.log
 pro_real/renders_v2/
 pro_real/v2/
+bg/
