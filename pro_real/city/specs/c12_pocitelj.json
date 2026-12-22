@@ -1,0 +1,353 @@
+{
+ "renders": "../renders/pocitelj",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "xfade": 0.4,
+ "grain": 0.024,
+ "vignette": 0.8,
+ "grade": {
+  "contrast": 1.1,
+  "sat": 1.1,
+  "gain": [
+   1.12,
+   1.0,
+   0.86
+  ]
+ },
+ "shots": [
+  {
+   "tag": "a",
+   "shot": "wide",
+   "dur": 4.3,
+   "move": {
+    "truck": [
+     0.0,
+     0.72
+    ],
+    "pedestal": [
+     0.0,
+     0.3
+    ],
+    "dolly": [
+     0.0,
+     5.3999999999999995
+    ],
+    "zoom": [
+     1.05,
+     1.05
+    ]
+   },
+   "fx": {
+    "sky": {
+     "speed": 7
+    },
+    "wind": {
+     "dir": [
+      1,
+      0.2
+     ],
+     "leaf": 0.05
+    },
+    "bloom": 0.55,
+    "haze": {
+     "vis": 1300,
+     "amount": 0.8,
+     "color": [
+      0.95,
+      0.74,
+      0.55
+     ]
+    },
+    "water": {
+     "flow": [
+      0,
+      -1
+     ],
+     "gain": 3.0,
+     "speed": 0.9,
+     "spark": 0.3,
+     "spark_col": [
+      1,
+      0.75,
+      0.45
+     ],
+     "streaks": 0.1
+    },
+    "birds": {
+     "count": 14,
+     "flock": [
+      0,
+      0,
+      70
+     ],
+     "flock_r": [
+      30,
+      10,
+      14
+     ],
+     "speed": 8,
+     "span": 0.45,
+     "flap": 1.8
+    },
+    "dust": {
+     "count": 120,
+     "alpha": 0.3,
+     "color": [
+      255,
+      214,
+      160
+     ]
+    }
+   }
+  },
+  {
+   "tag": "a",
+   "shot": "kula",
+   "dur": 3.9,
+   "move": {
+    "truck": [
+     0.0,
+     1.4
+    ],
+    "pedestal": [
+     0.0,
+     0.4
+    ],
+    "dolly": [
+     0.0,
+     5.0
+    ],
+    "zoom": [
+     1.05,
+     1.05
+    ]
+   },
+   "fx": {
+    "sky": {
+     "speed": 7
+    },
+    "wind": {
+     "dir": [
+      1,
+      0.2
+     ],
+     "leaf": 0.05
+    },
+    "bloom": 0.55,
+    "haze": {
+     "vis": 1300,
+     "amount": 0.8,
+     "color": [
+      0.95,
+      0.74,
+      0.55
+     ]
+    },
+    "water": {
+     "flow": [
+      0,
+      -1
+     ],
+     "gain": 3.0,
+     "speed": 0.9,
+     "spark": 0.3,
+     "spark_col": [
+      1,
+      0.75,
+      0.45
+     ],
+     "streaks": 0.1
+    },
+    "birds": {
+     "count": 10,
+     "flock": [
+      30,
+      0,
+      60
+     ],
+     "flock_r": [
+      20,
+      10,
+      10
+     ],
+     "speed": 8,
+     "span": 0.45,
+     "flap": 1.8
+    },
+    "dust": {
+     "count": 160,
+     "alpha": 0.35,
+     "color": [
+      255,
+      214,
+      160
+     ]
+    }
+   }
+  },
+  {
+   "tag": "a",
+   "shot": "air",
+   "dur": 5.7,
+   "move": {
+    "truck": [
+     0.0,
+     9.0
+    ],
+    "pedestal": [
+     -0.0,
+     -2.0
+    ],
+    "dolly": [
+     0.0,
+     13.0
+    ],
+    "zoom": [
+     1.05,
+     1.05
+    ]
+   },
+   "fx": {
+    "sky": {
+     "speed": 7
+    },
+    "wind": {
+     "dir": [
+      1,
+      0.2
+     ],
+     "leaf": 0.05
+    },
+    "bloom": 0.55,
+    "haze": {
+     "vis": 1300,
+     "amount": 0.8,
+     "color": [
+      0.95,
+      0.74,
+      0.55
+     ]
+    },
+    "water": {
+     "flow": [
+      0,
+      -1
+     ],
+     "gain": 3.0,
+     "speed": 0.9,
+     "spark": 0.3,
+     "spark_col": [
+      1,
+      0.75,
+      0.45
+     ],
+     "streaks": 0.1
+    },
+    "birds": {
+     "count": 12,
+     "flock": [
+      20,
+      0,
+      70
+     ],
+     "flock_r": [
+      30,
+      10,
+      14
+     ],
+     "speed": 8,
+     "span": 0.45,
+     "flap": 1.8
+    }
+   }
+  },
+  {
+   "tag": "a",
+   "shot": "wide",
+   "dur": 5.31,
+   "move": {
+    "truck": [
+     0.54,
+     1.2
+    ],
+    "pedestal": [
+     0.225,
+     0.5
+    ],
+    "dolly": [
+     4.05,
+     9.0
+    ],
+    "zoom": [
+     1.05,
+     1.05
+    ]
+   },
+   "fx": {
+    "sky": {
+     "speed": 7
+    },
+    "wind": {
+     "dir": [
+      1,
+      0.2
+     ],
+     "leaf": 0.05
+    },
+    "bloom": 0.55,
+    "haze": {
+     "vis": 1300,
+     "amount": 0.8,
+     "color": [
+      0.95,
+      0.74,
+      0.55
+     ]
+    },
+    "water": {
+     "flow": [
+      0,
+      -1
+     ],
+     "gain": 3.0,
+     "speed": 0.9,
+     "spark": 0.3,
+     "spark_col": [
+      1,
+      0.75,
+      0.45
+     ],
+     "streaks": 0.1
+    },
+    "birds": {
+     "count": 14,
+     "flock": [
+      0,
+      0,
+      70
+     ],
+     "flock_r": [
+      30,
+      10,
+      14
+     ],
+     "speed": 8,
+     "span": 0.45,
+     "flap": 1.8
+    },
+    "dust": {
+     "count": 120,
+     "alpha": 0.3,
+     "color": [
+      255,
+      214,
+      160
+     ]
+    }
+   }
+  }
+ ]
+}

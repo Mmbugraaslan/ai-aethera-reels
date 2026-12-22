@@ -504,5 +504,61 @@ module.exports = {
           { ic: 'chat', t: 'Kampanja o kojoj se priča', d: 'Video, objave i oglasi s planom', badge: 'check' }] } },
       CTA(13.32)
     ]
+  }),
+  c09_blagaj: build({
+    seed: 239, vo: 'vo/c09.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/mLKHP7FrWKcf0Ktdfup0/Rx93WJugfABWPCOqP4fr/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bconfident%5D%20Bla_2026-12-22T20%3A21%3A27.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bconfident%255D%2520Bla_2026-12-22T20%253A21%253A27.mp3&Expires=1798146000&KeyName=assets-cdn-key-1&Signature=BDiGoz8vvoThIr1bxpw95ezteFY=', voLen: 17.01, tempo: 1.0, engine: 'promo.html',
+    off: 1.2, tail: 1.5, bg: 'bg/c09_blagaj', amb: 'river:0.8,birds:0.55,quiet:1',
+    scenes: [
+      { type: 'title', from: 0, textAt: -0.75, at: [1.06, 1.95], tag: 'Bosna i Hercegovina', title: 'Blagaj', lines: [{ t: 'Rijeka izvire' }, { t: 'ispod stijene.' }], ttop: 230 },
+      { type: 'statement', small: true, from: 3.0, lineAt: [null, 4.05, 5.68], lines: [{ t: 'Nije kopija' }, { t: 'nijedne druge rijeke.' }, { t: 'Ni vaš posao nije.', g: 1 }], ttop: 250 },
+      { type: 'steps', from: 7.2, at: [8.89, 9.87, 10.98], lines: [{ t: 'Zato radimo' }, { t: 'od nule.', g: 1 }], ttop: 240, wtop: 1010,
+        w: { kind: 'cards', tone: 'good', items: [
+          { ic: 'grid', t: 'Bez šablona', d: 'Dizajn nastaje za vaš posao', badge: 'check' },
+          { ic: 'chat', t: 'Bez cjenovnika', d: 'Ponuda prema onome što gradimo', badge: 'check' },
+          { ic: 'sparkle', t: 'Ispočetka', d: 'Svaki projekat od prazne stranice', badge: 'check' }] } },
+      CTA(13.1)
+    ]
+  }),
+  c10_konjic: build({
+    seed: 241, vo: 'vo/c10.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/Nmi6IZ3FFF6JObvYARPY/xxEWP3faqZPXpotFnetx/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bconfident%5D%20Kon_2026-12-22T20%3A21%3A31.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bconfident%255D%2520Kon_2026-12-22T20%253A21%253A31.mp3&Expires=1798146000&KeyName=assets-cdn-key-1&Signature=TZKmX0ECXA8pykNf9YHST_U7R74=', voLen: 17.24, tempo: 1.0, engine: 'promo.html',
+    off: 1.2, tail: 1.5, bg: 'bg/c10_konjic', amb: 'river:0.35,wind:0.5,quiet:1',
+    scenes: [
+      { type: 'title', from: 0, textAt: -0.75, at: [1.01, 1.6], tag: 'Bosna i Hercegovina', title: 'Konjic', lines: [{ t: 'Snijeg na' }, { t: 'Staroj ćupriji.' }], ttop: 230 },
+      { type: 'statement', small: true, from: 2.8, lineAt: [null, 5.05, 5.9], lines: [{ t: 'Most spaja dvije obale.' }, { t: 'Šta spaja vas' }, { t: 'i vaše kupce?', g: 1 }], ttop: 250 },
+      { type: 'steps', from: 7.2, at: [9.34, 10.57, 11.54], lines: [{ t: 'Mi gradimo' }, { t: 'taj most.', g: 1 }], ttop: 240, wtop: 1010,
+        w: { kind: 'cards', tone: 'good', items: [
+          { ic: 'globe', t: 'Web stranica', d: 'Kupac vas nađe i kad pada snijeg', badge: 'check' },
+          { ic: 'user', t: 'Instagram', d: 'Svaki dan vidi šta radite', badge: 'check' },
+          { ic: 'cal', t: 'Poruke i rezervacije', d: 'Jedna poruka i dogovoreno', badge: 'check' }] } },
+      CTA(13.2)
+    ]
+  }),
+  c11_neum: build({
+    seed: 251, vo: 'vo/c11.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/ja6UPo9BILFyTpiPyDA4/ZjKVj37h3k1L8r8Q0taS/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bconfident%5D%20Neu_2026-12-22T20%3A21%3A31.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bconfident%255D%2520Neu_2026-12-22T20%253A21%253A31.mp3&Expires=1798146000&KeyName=assets-cdn-key-1&Signature=5kL1bR-sNLgv-QwLs8p0SloxkPU=', voLen: 15.8, tempo: 1.0, engine: 'promo.html',
+    off: 1.2, tail: 1.5, bg: 'bg/c11_neum', amb: 'wind:1.0,gulls:0.6,quiet:1',
+    scenes: [
+      { type: 'title', from: 0, textAt: -0.75, at: [0.89, 1.3], tag: 'Bosna i Hercegovina', title: 'Neum', lines: [{ t: 'Bura' }, { t: 'nad morem.' }], ttop: 230 },
+      { type: 'statement', small: true, from: 2.2, lineAt: [null, 4.05, 4.8], lines: [{ t: 'More ne stoji mirno.' }, { t: 'Ni vaš profil' }, { t: 'ne smije.', g: 1 }], ttop: 250 },
+      { type: 'steps', from: 5.6, at: [7.15, 8.38, 9.96], lines: [{ t: 'Mi ga' }, { t: 'pokrećemo.', g: 1 }], ttop: 240, wtop: 1010,
+        w: { kind: 'cards', tone: 'good', items: [
+          { ic: 'cal', t: 'Plan objava', d: 'Svaki dan razlog da vas prate', badge: 'check' },
+          { ic: 'play', t: 'Reels koji se gleda', d: 'Talas pregleda, ne mirno more', badge: 'check' },
+          { ic: 'msg', t: 'Odgovor na svaku poruku', d: 'Nijedan upit ne ostane bez odgovora', badge: 'check' }] } },
+      CTA(11.8)
+    ]
+  }),
+  c12_pocitelj: build({
+    seed: 257, vo: 'vo/c12.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/rEMQf9yZUfgvq4odtWQI/XrDqpINFWEGBd130VTWz/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bconfident%5D%20Poc_2026-12-22T20%3A21%3A31.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bconfident%255D%2520Po%25C4%258D_2026-12-22T20%253A21%253A31.mp3&Expires=1798146000&KeyName=assets-cdn-key-1&Signature=pBiBe08hg4FoVzLUIvUih9A7q9k=', voLen: 16.51, tempo: 1.0, engine: 'promo.html',
+    off: 1.2, tail: 1.5, bg: 'bg/c12_pocitelj', amb: 'river:0.4,birds:0.7,quiet:1',
+    scenes: [
+      { type: 'title', from: 0, textAt: -0.75, at: [1.06, 1.9], tag: 'Bosna i Hercegovina', title: 'Počitelj', lines: [{ t: 'Zalazak sunca' }, { t: 'nad Neretvom.' }], ttop: 230 },
+      { type: 'statement', small: true, from: 3.1, lineAt: [null, 4.5, 5.51], lines: [{ t: 'Građen kamen' }, { t: 'po kamen.' }, { t: 'Zato i danas stoji.', g: 1 }], ttop: 250 },
+      { type: 'steps', from: 7.0, at: [9.85, 10.66, 11.59], lines: [{ t: 'I mi gradimo' }, { t: 'korak po korak.', g: 1 }], ttop: 240, wtop: 1010,
+        w: { kind: 'cards', tone: 'good', items: [
+          { ic: 'sparkle', t: 'Ideja', d: 'Slušamo šta vam treba', badge: 'check' },
+          { ic: 'grid', t: 'Dizajn', d: 'Vidite proizvod prije prve linije koda', badge: 'check' },
+          { ic: 'phone', t: 'Lansiranje', d: 'Proizvod u rukama vaših kupaca', badge: 'check' }] } },
+      CTA(12.7)
+    ]
   })
 };
