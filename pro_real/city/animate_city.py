@@ -18,7 +18,7 @@ import cv2
 import numpy as np
 
 cv2.setNumThreads(2)
-CLS = dict(static=1, water=2, foliage=3, cloth=4, emissive=5, glass=6, ground=7)
+CLS = dict(static=1, water=2, foliage=3, cloth=4, emissive=5, glass=6, ground=7, fall=9)
 
 
 def smooth(x):
@@ -127,6 +127,9 @@ class Shot:
         self._prep_water()
         self._prep_sway()
         self._prep_rain()
+        self._prep_hfog()
+        self._prep_fall()
+        self._prep_advect()
         self.parts = {}
         if not second:
             self._prep_particles()
@@ -148,7 +151,7 @@ class Shot:
         r = vd * np.array([1, 1, -1], np.float32)
         hit = np.full(len(dist), 3000.0, np.float32)
         done = np.zeros(len(dist), bool)
-        for t in np.geomspace(0.4, 900.0, 60):
+        for t in np.geomspace(0.4, 900.0, 140):
             pc = (Wp + r * t - self.loc) @ self.R
             zc = -pc[:, 2]
             u = self.cx + self.f * pc[:, 0] / np.maximum(zc, 1e-3)
@@ -161,12 +164,32 @@ class Shot:
             h = ins & ~done & (cb != CLS["water"]) & (cb != 0) & (zc >= zb) & (zc <= zb * 1.25 + 4.0)
             hit[h] = t
             done |= h | ~ins
+        # rays that slip past a thin silhouette report "no hit": open the map so those lines close
+        hm = np.full((self.h, self.w), 3000.0, np.float32)
+        hm[idx] = hit
+        ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (45, 45))
+        low = cv2.erode(np.where(wm, hm, 1e5).astype(np.float32), ker)
+        op = cv2.dilate(np.where(wm, low, 0).astype(np.float32), ker)
+        hit = np.minimum(hit, np.clip(op, 0.4, 3000.0)[idx])
         zv = (dist + hit) * (vd @ self.fwd)
         Zv = self.Z.copy()
         Zv[idx] = zv
+        # Jumps between mirrored depths tear the reflection open when the camera moves, and part of
+        # what is mirrored lies outside the frame. Smooth the virtual depth inside the water and let
+        # it meet the real surface depth at every waterline: reflections bend instead of tearing.
         q = (1.0 / Zv).astype(np.float32)
-        qm = cv2.medianBlur(q, 5)
-        Zv = np.where(wm, 1.0 / np.maximum(qm, 1e-5), Zv).astype(np.float32)
+        k = self.h / 1600.0
+        wf = wm.astype(np.float32)
+        sg = 34.0 * k
+        qb = cv2.GaussianBlur(q * wf, (0, 0), sg) / np.maximum(cv2.GaussianBlur(wf, (0, 0), sg), 1e-3)
+        self.Zmir = np.where(wm, 1.0 / np.maximum(qb, 1e-5), self.Z).astype(np.float32)
+        dt = cv2.distanceTransform(wm.astype(np.uint8), cv2.DIST_L2, 5)
+        w = np.clip(dt / (135.0 * k), 0, 1)
+        w = w * w * (3 - 2 * w)
+        qs = 1.0 / np.maximum(self.Z, 0.3)
+        # log blend, at most 25x the surface depth: gentle enough never to count as a depth edge
+        qv = np.clip(qb, qs / 25.0, qs)
+        Zv = np.where(wm, 1.0 / np.maximum(np.exp(np.log(qs) * (1 - w) + np.log(np.maximum(qv, 1e-6)) * w), 1e-5), Zv).astype(np.float32)
         self.Zv = np.clip(Zv, 0.3, 4000.0)
 
     # ---------------------------------------------------------------- water
@@ -322,8 +345,196 @@ class Shot:
             cv2.ellipse(layer, (int(U[i]), int(V[i])), (int(round(rx)), int(round(ry))), 0, 0, 360, val, 1, cv2.LINE_AA)
         return cv2.GaussianBlur(layer, (0, 0), 0.8).astype(np.float32) / 255.0
 
+    # ------------------------------------------------ fog bank (exponential height fog)
+    def _tau(self, z0, dirz, dist, d0, H, base):
+        k = dist * dirz / H
+        k = np.where(np.abs(k) < 1e-3, 1e-3, k)
+        return d0 * np.exp(-np.clip((z0 - base) / H, -3, 30)) * dist * (1 - np.exp(-np.clip(k, -12, 60))) / k
+
+    def _prep_hfog(self):
+        fx = self.fx.get("hfog")
+        self.fog = None
+        if not fx:
+            return
+        dc = np.stack([(self.u - self.cx) / self.f, -(self.v - self.cy) / self.f, -np.ones_like(self.u)], -1)
+        ln = np.linalg.norm(dc, axis=-1)
+        dw = (dc / ln[..., None]) @ self.R.T
+        dist = np.where(self.sky, 9000.0, self.Z * ln).astype(np.float32)
+        H, d0, base = fx.get("h", 25.0), fx.get("d", 0.004), fx.get("z0", 0.0)
+        tau = self._tau(self.loc[2], dw[..., 2], dist, d0, H, base)
+        wm = self.cls == CLS["water"]
+        if wm.any() and self.water_z is not None:         # the mirrored part of the path
+            d2 = np.clip(getattr(self, 'Zmir', self.Zv) * ln - dist, 0, 6000).astype(np.float32)
+            d2 = np.where(wm, np.exp(cv2.GaussianBlur(np.log(d2 + 1), (0, 0), 5)) - 1, d2)
+            t2 = self._tau(self.water_z, -dw[..., 2], d2, d0, H, base)
+            tau = np.where(wm, tau + t2 * fx.get("mirror", 0.9), tau)
+        s = np.clip(dw @ self.sun, 0, 1)
+        col = np.array(fx.get("color", (0.72, 0.76, 0.8)), np.float32)
+        sc = np.array(fx.get("sun_color", col), np.float32)
+        k = (s ** fx.get("sun_pow", 6.0))[..., None].astype(np.float32)
+        smp = []
+        for q, r in enumerate(fx.get("layers", (35.0, 110.0, 320.0))):
+            dd = np.minimum(dist, r)
+            smp.append(((self.loc[0] + dw[..., 0] * dd).astype(np.float32), (self.loc[1] + dw[..., 1] * dd).astype(np.float32),
+                        (self.loc[2] + dw[..., 2] * dd).astype(np.float32), r))
+        self.fog = dict(tau=tau.astype(np.float32), col=(col * (1 - k) + sc * k).astype(np.float32), smp=smp, fx=fx)
+
+    def apply_fog(self, src, T):
+        g = self.fog
+        fx = g["fx"]
+        n = 0.0
+        for i, (x, y, z, r) in enumerate(g["smp"]):
+            sc = fx.get("scale", 420.0) / r
+            n = n + sample_tile(NOISE[2 if i else 0], (x * sc + fx.get("vx", 1.5) * sc * T + 91 * i),
+                                (y * sc * 0.8 + z * sc * 2.2 + fx.get("vy", 0.4) * sc * T))
+        n = np.clip((n / len(g["smp"]) - 0.5) * fx.get("contrast", 2.6) + 0.5, 0, 1)
+        p = fx.get("patch", 0.7)
+        F = 1 - np.exp(-g["tau"] * (1 - p + 2 * p * n))
+        F = np.minimum(F, fx.get("max", 0.985))[..., None]
+        return src * (1 - F) + g["col"] * F
+
+    # ------------------------------------------------------------- falling water
+    def _prep_fall(self):
+        fx = self.fx.get("fall")
+        self.fall = None
+        m = self.cls == CLS["fall"]
+        if not fx or m.sum() < 50:
+            return
+        P = self.P
+        idx = np.where(m)
+        a = (P[..., 0] + 0.6 * P[..., 1])[idx]
+        th = np.sqrt(2 * np.clip(fx["top"] - P[..., 2][idx] + 0.6, 0.02, None) / 9.81) * fx.get("slow", 1.0)
+        fe = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.5)[idx]
+        self.fall = dict(idx=idx, a=a.astype(np.float32), th=th.astype(np.float32), fe=np.clip(fe * 1.3 - .3, 0, 1), fx=fx,
+                         z=P[..., 2][idx].astype(np.float32))
+
+    def apply_fall(self, src, T):
+        g, fx = self.fall, self.fall["fx"]
+        a, q = g["a"], g["th"] - T
+
+        def tx(tex, fa, fq, o):
+            m = len(a)
+            w = 4096
+            h = (m + w - 1) // w
+            mx, my = np.zeros(h * w, np.float32), np.zeros(h * w, np.float32)
+            mx[:m], my[:m] = np.mod(a * fa + o, 512), np.mod(q * fq + o * 3, 512)
+            return cv2.remap(tex, mx.reshape(h, w), my.reshape(h, w), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP).ravel()[:m]
+        n = 0.42 * tx(NOISE[1], 16.0, 46.0, 7) + 0.33 * tx(NOISE[1], 44.0, 110.0, 131) + 0.25 * tx(NOISE[0], 5.0, 30.0, 47)
+        n = np.clip((n - 0.5) * fx.get("contrast", 4.2) + 0.5, 0, 1)
+        px = src[g["idx"]]
+        lum = np.array(fx.get("white", (0.95, 0.97, 0.98)), np.float32)
+        k = (g["fe"] * fx.get("amount", 0.75))[:, None]
+        tgt = px * (0.84 + 0.55 * n)[:, None]
+        w = np.clip(n * 1.5 - 0.62, 0, 1)[:, None]
+        tgt = tgt * (1 - w * 0.7) + lum * w * 0.7
+        src[g["idx"]] = px * (1 - k) + tgt * k
+        return src
+
+    # ------------------------------------------------------ flow map: foam and strands really travel
+    def _prep_advect(self):
+        """fx.advect = [{cls, v: (x, y, z) m/s, period, [near]}]: the surface texture is carried along
+        the projected flow in two overlapping phases, so it moves without ever stretching away."""
+        self.adv = []
+        for e in self.fx.get("advect", []):
+            m = self.cls == CLS[e["cls"]]
+            if m.sum() < 50:
+                continue
+            v = np.array(e["v"], np.float32)
+            vc = v @ self.R
+            Z = np.maximum(self.Z, 0.5)
+            x, y = (self.u - self.cx) / self.f, -(self.v - self.cy) / self.f
+            du = self.f * (vc[0] + x * vc[2]) / Z
+            dv = -self.f * (vc[1] + y * vc[2]) / Z
+            cap = e.get("cap", 60.0) * self.h / 1600.0 / e.get("period", 0.8)
+            k = np.minimum(1.0, cap / np.maximum(np.hypot(du, dv), 1e-3))
+            fe = cv2.GaussianBlur(cv2.erode(m.astype(np.float32), np.ones((3, 3), np.uint8)), (0, 0), 1.5)
+            n = sample_tile(NOISE[0], self.P[..., 0] * 9, self.P[..., 1] * 9 + self.P[..., 2] * 5)
+            self.adv.append((m, (du * k).astype(np.float32), (dv * k).astype(np.float32), fe[..., None], n, e.get("period", 0.8)))
+
+    def apply_advect(self, src, T):
+        for m, du, dv, fe, n, per in self.adv:
+            acc, wsum = 0.0, 0.0
+            mf = m.astype(np.float32)
+            for ph in (0.0, 0.5):
+                a = np.mod(T / per + ph + n * 0.9, 1.0)
+                s = (a - 0.5) * per
+                mu, mvv = self.u - du * s, self.v - dv * s
+                c = cv2.remap(src, mu, mvv, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+                ok = cv2.remap(mf, mu, mvv, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+                w = (1 - np.abs(2 * a - 1)) * np.clip(ok * 4 - 3, 0, 1) + 1e-4 * (ph == 0)
+                acc = acc + np.where(ok[..., None] > .75, c, src) * w[..., None]
+                wsum = wsum + w
+            src = src * (1 - fe) + acc / wsum[..., None] * fe
+        return src
+
+    # ------------------------------------------------- soft puffs: spray, chimney smoke, breath of fog
+    def _prep_puffs(self):
+        fx = self.fx.get("puffs")
+        if not fx:
+            return
+        rs = np.random.RandomState(31)
+        sprites = []
+        for i in range(6):
+            yy, xx = np.mgrid[-1:1:96j, -1:1:96j].astype(np.float32)
+            r = np.sqrt(xx * xx + yy * yy)
+            n = NOISE[0][i * 60:i * 60 + 96, i * 37:i * 37 + 96]
+            n = (n - n.min()) / (n.max() - n.min())
+            sprites.append((np.clip(1 - r, 0, 1) ** 1.2 * np.clip(n * 1.7 - 0.15, 0, 1.2)).astype(np.float32))
+        em = []
+        for e in fx:
+            n = e.get("n", 14)
+            em.append(dict(e=e, ph=(np.arange(n) + rs.uniform(0, 0.9, n)) / n, jit=rs.uniform(-1, 1, (n, 3)).astype(np.float32),
+                           k=rs.randint(0, 6, n), sz=rs.uniform(0.7, 1.35, n), rot=rs.uniform(0, 360, n)))
+        self.puffs = (sprites, em)
+
+    def draw_puffs(self, out, Zo, T):
+        if not getattr(self, "puffs", None):
+            return
+        q = 4
+        H, W = out.shape[0] // q, out.shape[1] // q
+        Zs = cv2.resize(Zo, (W, H), interpolation=cv2.INTER_NEAREST)
+        c = self._cam
+        Ct = self.loc + self.R @ np.array([c["tx"], c["ty"], -c["d"]], np.float32)
+        sprites, em = self.puffs
+        acc = np.zeros((H, W), np.float32)
+        colr = np.zeros((H, W, 3), np.float32)
+        for g in em:
+            e = g["e"]
+            life = e.get("life", 5.0)
+            age = np.mod(T / life + g["ph"], 1.0)
+            v = np.array(e.get("v", (0.4, 0, 0.8)), np.float32)
+            sp = np.array(e.get("spread", (0.3, 0.3, 0.1)), np.float32)
+            P = np.array(e["p"], np.float32) + g["jit"] * sp + v * (age * life)[:, None]
+            P[:, 0] += 0.25 * np.sin(T * 0.7 + g["ph"] * 20) * age
+            pc = (P - Ct) @ self.R
+            U, V, zz = self.proj(pc[:, 0], pc[:, 1], -pc[:, 2])
+            s0, s1 = e.get("size", (0.4, 2.0))
+            rad = (s0 + (s1 - s0) * age ** 0.7) * g["sz"] * self.f * c["sc"] / np.maximum(zz, 0.5) / q
+            al = e.get("a", 0.3) * np.clip(age * 6, 0, 1) * (1 - age) ** 1.3
+            col = np.array(e.get("color", (0.85, 0.88, 0.9)), np.float32)
+            for i in np.argsort(-zz):
+                if zz[i] < 0.6 or rad[i] < 1.5 or rad[i] > 900:
+                    continue
+                r = int(rad[i]) + 1
+                x0, y0 = int(U[i] / q) - r, int(V[i] / q) - r
+                X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(W, x0 + 2 * r), min(H, y0 + 2 * r)
+                if X1 <= X0 or Y1 <= Y0:
+                    continue
+                M = cv2.getRotationMatrix2D((48, 48), g["rot"][i] + age[i] * 40, r / 48.0)
+                M[0, 2] += r - 48 - (X0 - x0)
+                M[1, 2] += r - 48 - (Y0 - y0)
+                spz = cv2.warpAffine(sprites[g["k"][i]], M, (X1 - X0, Y1 - Y0), flags=cv2.INTER_LINEAR)
+                soft = max(0.4, rad[i] * q * zz[i] / (self.f * c["sc"]) * 0.6)
+                a = spz * al[i] * np.clip((Zs[Y0:Y1, X0:X1] - zz[i]) / soft + 0.5, 0, 1)
+                acc[Y0:Y1, X0:X1] = acc[Y0:Y1, X0:X1] * (1 - a) + a
+                colr[Y0:Y1, X0:X1] = colr[Y0:Y1, X0:X1] * (1 - a[..., None]) + col * a[..., None]
+        A = cv2.resize(cv2.GaussianBlur(acc, (0, 0), 0.8), (out.shape[1], out.shape[0]), interpolation=cv2.INTER_LINEAR)
+        K = cv2.resize(cv2.GaussianBlur(colr, (0, 0), 0.8), (out.shape[1], out.shape[0]), interpolation=cv2.INTER_LINEAR)
+        out[:] = out * (1 - A[..., None]) + K
+
     # ------------------------------------------------------------- particles
     def _prep_particles(self):
+        self._prep_puffs()
         self.parts = {}
         rs = np.random.RandomState(12)
         RT = self.R.T
@@ -507,6 +718,10 @@ class Shot:
             src[..., 0] += warm[..., 0] * (~self.sky)
             src[..., 2] -= warm[..., 0] * 0.6 * (~self.sky)
 
+        if self.adv:
+            src = self.apply_advect(src, T)
+        if self.fall is not None:
+            src = self.apply_fall(src, T)
         # --- haze / mist drifting through the depth
         hz = fx.get("haze")
         if hz:
@@ -522,6 +737,9 @@ class Shot:
                 F = np.clip(F + hgt * n * lm.get("amount", 0.35) * np.clip(self.Z / lm.get("from", 25.0), 0, 1) * (~self.sky), 0, 0.92)
             col = np.array(hz.get("color", self.haze_col), np.float32)
             src = src * (1 - F[..., None]) + col * F[..., None]
+
+        if self.fog is not None:
+            src = self.apply_fog(src, T)
 
         # --- the sun itself (in frame): disc, glow that bleeds over the skyline, moving rays
         sn = fx.get("sun")
@@ -617,6 +835,7 @@ class Shot:
 
     def particles(self, out, Zo, T):
         H, W = out.shape[:2]
+        self.draw_puffs(out, Zo, T)
 
         def visible(U, V, zz, pad=0):
             ok = (zz > 0.4) & (U >= pad) & (U < W - pad) & (V >= pad) & (V < H - pad)
@@ -656,12 +875,31 @@ class Shot:
             x = x + 0.25 * np.sin(T * 1.3 + P["ph"])
             U, V, zz = self.proj(x, y, z)
             ok, ui, vi = visible(U, V, zz)
-            layer = np.zeros((H, W), np.uint8)
-            rad = np.clip(0.03 * self.f * self._cam["sc"] / zz, 0.8, 7)
-            for i in np.where(ok)[0]:
-                cv2.circle(layer, (int(U[i] * 4), int(V[i] * 4)), int(rad[i] * 4), int(255 * min(1, 0.35 + 3 / zz[i])), -1, cv2.LINE_AA, 2)
-            lay = cv2.GaussianBlur(layer, (0, 0), 1.0).astype(np.float32) / 255.0 * P["a"]
-            out[:] = out * (1 - lay[..., None] * 0.85) + lay[..., None] * 0.95
+            fxs = self.fx["snow"]
+            focus = fxs.get("focus", 9.0)
+            size = fxs.get("size", 0.011) * (0.6 + 0.8 * ((P["ph"] * 7.3) % 1.0))
+            core = size * self.f * self._cam["sc"] / zz
+            coc = np.clip(np.abs(1 / zz - 1 / focus) * fxs.get("aperture", 16.0) * H / 1920.0, 0, 22)
+            vel = P["v"] * fxs.get("shutter", 0.02)
+            U2, V2, _ = self.proj(x - vel[0], y - vel[1], z - vel[2])
+            lum = cv2.GaussianBlur(cv2.resize(out, (W // 16, H // 16), interpolation=cv2.INTER_AREA), (0, 0), 6)
+            lum = cv2.resize(lum, (W, H), interpolation=cv2.INTER_LINEAR)
+            fl = np.array(fxs.get("color", (0.55, 0.6, 0.68)), np.float32) + lum * fxs.get("pickup", 0.8)
+            for lo_, hi_, sg in ((0, 1.6, 0.7), (1.6, 5, 2.0), (5, 99, 5.0)):
+                sel = ok & (coc >= lo_) & (coc < hi_)
+                if not sel.any():
+                    continue
+                layer = np.zeros((H, W), np.uint8)
+                for i in np.where(sel)[0]:
+                    R = max(0.7, core[i] + coc[i] * 0.55)
+                    al = min(1.0, (core[i] / R) ** 2 * 1.5 + 0.05) * min(1.0, core[i] / 0.7 + 0.25)
+                    p0, p1 = (int(U[i] * 8), int(V[i] * 8)), (int(U2[i] * 8), int(V2[i] * 8))
+                    if R < 1.6:
+                        cv2.line(layer, p0, p1, int(255 * al), max(1, int(round(R * 1.6))), cv2.LINE_AA, 3)
+                    else:
+                        cv2.circle(layer, p0, int(R * 8), int(255 * al), -1, cv2.LINE_AA, 3)
+                lay = (cv2.GaussianBlur(layer, (0, 0), sg).astype(np.float32) / 255.0 * P["a"])[..., None]
+                out[:] = out * (1 - lay) + np.clip(fl, 0, 1) * lay
 
         P = self.parts.get("dust")
         if P is not None:
@@ -776,7 +1014,7 @@ def main():
     class Pair:
         def __init__(self, sd):
             self.a = Shot(base, sd, (W, H), fps)
-            self.b = Shot(base, sd, (W, H), fps, second=True) if self.a.off_b else None
+            self.b = Shot(base, sd, (W, H), fps, second=True) if self.a.off_b and not sd.get('single') else None
 
         def frame(self, t, T):
             img, Zo, va, cl = self.a.frame(t, T)

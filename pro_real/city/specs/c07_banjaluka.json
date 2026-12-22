@@ -1,0 +1,337 @@
+{
+ "renders": "../renders/banjaluka",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "xfade": 0.4,
+ "grain": 0.024,
+ "vignette": 0.8,
+ "grade": {
+  "contrast": 1.1,
+  "sat": 1.08,
+  "gain": [
+   1.02,
+   1.0,
+   1.0
+  ]
+ },
+ "shots": [
+  {
+   "tag": "a",
+   "shot": "wide",
+   "dur": 4.08,
+   "move": {
+    "truck": [
+     0.0,
+     0.9099999999999999
+    ],
+    "pedestal": [
+     0.0,
+     0.26
+    ],
+    "dolly": [
+     0.0,
+     4.55
+    ],
+    "zoom": [
+     1.05,
+     1.05
+    ]
+   },
+   "fx": {
+    "rain": {
+     "count": 5600,
+     "depth": [
+      1.6,
+      60
+     ],
+     "wind": [
+      1.6,
+      0.3
+     ],
+     "fall": 9.5,
+     "shutter": 0.022,
+     "alpha": 0.23,
+     "ripples": 560,
+     "ripple_far": 60,
+     "ripple_gain": 0.8
+    },
+    "bloom": 0.5,
+    "sky": {
+     "speed": 10
+    },
+    "wind": {
+     "dir": [
+      1,
+      0.3
+     ],
+     "leaf": 0.07,
+     "max_px": 11
+    },
+    "haze": {
+     "vis": 420,
+     "amount": 0.85,
+     "color": [
+      0.42,
+      0.47,
+      0.54
+     ],
+     "patch": 0.7,
+     "vx": 9
+    },
+    "water": {
+     "flow": [
+      1,
+      0.02
+     ],
+     "gain": 5.5,
+     "speed": 1.2,
+     "spark": 0.1,
+     "spark_col": [
+      1,
+      0.8,
+      0.5
+     ],
+     "streaks": 0.16
+    },
+    "hfog": {
+     "d": 0.0022,
+     "h": 30,
+     "z0": 0,
+     "color": [
+      0.42,
+      0.47,
+      0.54
+     ],
+     "patch": 0.8,
+     "vx": 3
+    }
+   }
+  },
+  {
+   "tag": "a",
+   "shot": "court",
+   "dur": 3.74,
+   "move": {
+    "truck": [
+     0.0,
+     0.9
+    ],
+    "pedestal": [
+     0.0,
+     0.1
+    ],
+    "dolly": [
+     0.0,
+     4.0
+    ],
+    "zoom": [
+     1.05,
+     1.05
+    ]
+   },
+   "fx": {
+    "rain": {
+     "count": 5600,
+     "depth": [
+      1.6,
+      60
+     ],
+     "wind": [
+      1.6,
+      0.3
+     ],
+     "fall": 9.5,
+     "shutter": 0.022,
+     "alpha": 0.23,
+     "ripples": 560,
+     "ripple_far": 60,
+     "ripple_gain": 0.8
+    },
+    "bloom": 0.5,
+    "sky": {
+     "speed": 10
+    },
+    "wind": {
+     "dir": [
+      1,
+      0.3
+     ],
+     "leaf": 0.07,
+     "max_px": 11
+    },
+    "haze": {
+     "vis": 420,
+     "amount": 0.85,
+     "color": [
+      0.42,
+      0.47,
+      0.54
+     ],
+     "patch": 0.7,
+     "vx": 9
+    }
+   }
+  },
+  {
+   "tag": "a",
+   "shot": "walk",
+   "dur": 7.24,
+   "move": {
+    "truck": [
+     0.0,
+     0.028000000000000004
+    ],
+    "pedestal": [
+     0.0,
+     0.014000000000000002
+    ],
+    "dolly": [
+     0.0,
+     0.77
+    ],
+    "zoom": [
+     1.04,
+     1.13
+    ]
+   },
+   "fx": {
+    "rain": {
+     "count": 5600,
+     "depth": [
+      1.6,
+      60
+     ],
+     "wind": [
+      1.6,
+      0.3
+     ],
+     "fall": 9.5,
+     "shutter": 0.022,
+     "alpha": 0.23,
+     "ripples": 560,
+     "ripple_far": 60,
+     "ripple_gain": 0.8
+    },
+    "bloom": 0.5,
+    "sky": {
+     "speed": 10
+    },
+    "wind": {
+     "dir": [
+      1,
+      0.3
+     ],
+     "leaf": 0.07,
+     "max_px": 11
+    },
+    "haze": {
+     "vis": 420,
+     "amount": 0.85,
+     "color": [
+      0.42,
+      0.47,
+      0.54
+     ],
+     "patch": 0.7,
+     "vx": 9
+    }
+   },
+   "single": true
+  },
+  {
+   "tag": "a",
+   "shot": "wide",
+   "dur": 5.35,
+   "move": {
+    "truck": [
+     0.63,
+     1.4
+    ],
+    "pedestal": [
+     0.18000000000000002,
+     0.4
+    ],
+    "dolly": [
+     3.15,
+     7.0
+    ],
+    "zoom": [
+     1.05,
+     1.05
+    ]
+   },
+   "fx": {
+    "rain": {
+     "count": 5600,
+     "depth": [
+      1.6,
+      60
+     ],
+     "wind": [
+      1.6,
+      0.3
+     ],
+     "fall": 9.5,
+     "shutter": 0.022,
+     "alpha": 0.23,
+     "ripples": 560,
+     "ripple_far": 60,
+     "ripple_gain": 0.8
+    },
+    "bloom": 0.5,
+    "sky": {
+     "speed": 10
+    },
+    "wind": {
+     "dir": [
+      1,
+      0.3
+     ],
+     "leaf": 0.07,
+     "max_px": 11
+    },
+    "haze": {
+     "vis": 420,
+     "amount": 0.85,
+     "color": [
+      0.42,
+      0.47,
+      0.54
+     ],
+     "patch": 0.7,
+     "vx": 9
+    },
+    "water": {
+     "flow": [
+      1,
+      0.02
+     ],
+     "gain": 5.5,
+     "speed": 1.2,
+     "spark": 0.1,
+     "spark_col": [
+      1,
+      0.8,
+      0.5
+     ],
+     "streaks": 0.16
+    },
+    "hfog": {
+     "d": 0.0022,
+     "h": 30,
+     "z0": 0,
+     "color": [
+      0.42,
+      0.47,
+      0.54
+     ],
+     "patch": 0.8,
+     "vx": 3
+    }
+   }
+  }
+ ]
+}

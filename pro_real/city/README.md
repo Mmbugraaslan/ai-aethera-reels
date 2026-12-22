@@ -1,4 +1,4 @@
-# City films (c01_mostar, c02_istanbul, c03_ankara)
+# City films (c01-c08)
 
 3D city scenes built in Blender from code (no downloaded models, textures or HDRIs), turned into
 moving footage and used as the background of an ad reel with voiceover.
@@ -41,3 +41,13 @@ Ankara: one tag `a`, 900x1600, 48 samples.
 - Do not run a Blender render and the animator at the same time on 2 cores: both crawl.
 - Two-viewpoint shots (`b`) cost a second render but remove the smearing behind near objects.
 - A shot can fade between two renders of the same camera (`tag2`, `mix`): day to dusk, sign off to on.
+
+## Realism layer (c04-c08: Sarajevo, Jajce, Visegrad, Banja Luka, Travnik)
+- `real.py`: branching trees with real leaves, spruces, willows, instanced forests, recessed windows, oriented roof
+  tiles, rock and slope materials, physical sky, settled snow, falling water. New scenes import this, not citylib's blob trees.
+- `pro_real_ext.vmath` in the PRO_REAL skill must return the "Value" output for DISTANCE and LENGTH too (one-line patch):
+  `return n.outputs["Value"] if op in ("DOT_PRODUCT", "DISTANCE", "LENGTH") else n.outputs[0]`
+- `mkspecs.py` writes the five specs (run it in `scripts/`, after the renders, so chimney smoke finds the chimneys).
+- Render: `python3 render_city.py --scene jajce --out ../renders/jajce --tag a --res 900x1600 --samples 40`, then the same with `--sky-only`.
+  About 5 min per still on 2 cores, 6 stills per city.
+- Shots past thin near objects (twigs, lamp posts): add a 4th value in the plan (`("quay", 0, .11, 1)`) for a short single-view move, otherwise they smear.

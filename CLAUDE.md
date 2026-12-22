@@ -53,6 +53,14 @@ Kaynak: `pro_real/city/` (README'si adım adım komutları verir). Özet:
 6. Render sonrası dosyayı ~20 MB'a indir (README'deki ffmpeg komutu), sonra normal akış: captions.json, commit, push, Buffer taslağı.
 Blender render'ı ile `animate_city.py` aynı anda çalışmasın (2 çekirdekte ikisi de çok yavaşlar).
 
+### Gerçekçi katman (`real.py`, 22.12.2026, c04–c08: Sarajevo, Jajce, Višegrad, Banja Luka, Travnik)
+Buğra "tamamen gerçekçi" istiyor: yeni şehirleri HER ZAMAN `real.py` ile kur, eski `citylib` ağaç/ev/pencere parçalarını (top ağaç, yapıştırma pencere) kullanma.
+- `real.py`: dallı-yapraklı ağaçlar (`broad_tree`, `willow_tree`, `conifer`), instancing ile orman (`forest`, `scatter_xy`), gömme pencereli duvar (`wall`, `window_fill`, `rhouse`),
+  eğimi takip eden kiremit (`tile_material`), kaya/yamaç (`cliff_material`, `slope_material`), fiziksel gökyüzü (`phys_sky`), kar (`snowify`, `hip_roof(snow=..)`), şelale (`fall_material`).
+- `animate_city.py` yeni efektler: `hfog` (vadi sisi), `fall` (akan şelale), `advect` (köpüğün akıntıyla taşınması), `puffs` (su zerresi, baca dumanı), odak derinlikli `snow`.
+- Hava koşulu gerçekçiliği taşır: her filme tek bir hava seç (kar, sis, yağmur, su zerresi, rüzgar) ve reklam mesajını ona bağla.
+- CPU'da 900x1600 / 40 örnek ≈ kare başına 5 dk (şehir başına 6 kare). Spec'ler `mkspecs.py` ile üretilir (süreler reel kesimleriyle aynı).
+
 ## Buffer
 - Organizasyon `6b11bae421b6f48256e917ce`, kanal ai.aethera `6b11bb1d8541f09ecb34aca5` (Instagram business), saat dilimi Europe/Sarajevo.
 - Slotlar: her gün **12:30** ve **19:30**. Ücretsiz plan: sırada en fazla 10 paylaşım — önce `list_posts` ile say.

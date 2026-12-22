@@ -34,7 +34,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 .cap{position:absolute;left:50%;top:0;transform:translateX(-50%);white-space:nowrap;font-family:'SG';font-weight:700;font-size:52px;padding:14px 40px;border-radius:999px;background:rgba(79,172,254,.16);border:2px solid rgba(126,231,255,.55);box-shadow:0 0 40px rgba(79,172,254,.35);opacity:0}
 .wa{position:absolute;left:0;right:0;top:680px;height:820px;display:flex;justify-content:center;align-items:flex-start;perspective:1800px}
 #bgimg{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
-#scrim{position:absolute;inset:0;display:none;background:linear-gradient(180deg,rgba(5,5,8,.7) 0,rgba(5,5,8,.3) 300px,rgba(5,5,8,0) 580px,rgba(5,5,8,0) 1240px,rgba(5,5,8,.26) 1580px,rgba(5,5,8,.6) 1920px)}
+#scrim{position:absolute;inset:0;display:none;background:linear-gradient(180deg,rgba(5,5,8,.5) 0,rgba(5,5,8,.26) 320px,rgba(5,5,8,0) 640px,rgba(5,5,8,0) 1400px,rgba(5,5,8,.34) 1920px)}
 body.hasbg #bg{display:none}
 body.hasbg #bgimg,body.hasbg #scrim{display:block}
 body.hasbg .card{background:linear-gradient(135deg,rgba(14,16,24,.82),rgba(14,16,24,.66));border-color:rgba(255,255,255,.2);box-shadow:0 20px 60px rgba(0,0,0,.45)}
@@ -46,8 +46,8 @@ body.hasbg .logo{font-size:130px}
 body.hasbg .h1,body.hasbg .h2,body.hasbg .h0{text-shadow:0 4px 30px rgba(0,0,0,.55)}
 body.hasbg .sub{color:rgba(244,246,248,.86);text-shadow:0 2px 14px rgba(0,0,0,.7)}
 body.hasbg .kick{text-shadow:0 2px 12px rgba(0,0,0,.8)}
-body.hasbg .grad{text-shadow:none;background-image:linear-gradient(90deg,#c4f4ff,#8fd2ff,#e2bcff,#ffe2b4,#c4f4ff)}
-body.hasbg .ta::before{content:'';position:absolute;inset:-50px -40px;background:radial-gradient(ellipse at center,rgba(5,5,8,.5),rgba(5,5,8,.28) 45%,rgba(5,5,8,0) 72%);z-index:-1}
+body.hasbg .grad{text-shadow:none;padding-bottom:.18em;margin-bottom:-.18em;background-image:linear-gradient(90deg,#c4f4ff,#8fd2ff,#e2bcff,#ffe2b4,#c4f4ff)}
+body.hasbg .ta::before{content:'';position:absolute;inset:-50px -40px;background:radial-gradient(ellipse at center,rgba(5,5,8,.36),rgba(5,5,8,.2) 45%,rgba(5,5,8,0) 72%);z-index:-1}
 .h0{font-family:'SG';font-weight:700;font-size:176px;line-height:.95;letter-spacing:-.05em}
 .lt{position:absolute;left:70px;bottom:520px;text-align:left}
 .lt .kick{margin-bottom:14px}
@@ -210,6 +210,7 @@ body.hasbg .ta::before{content:'';position:absolute;inset:-50px -40px;background
 <div id="hud"><b>Æ</b> AETHERA AI</div>
 <div id="bar"><i></i></div>
 <div id="wm">@ai.aethera</div>
+<script>if(window.REEL&&window.REEL.bg){const w=document.getElementById("wm");w.style.bottom="auto";w.style.top="168px";w.style.color="rgba(244,246,248,.6)";w.style.textShadow="0 1px 8px rgba(0,0,0,.5)"}</script>
 <script src="node_modules/gsap/dist/gsap.min.js"></script>
 <script>
 const REEL = window.REEL;
@@ -220,6 +221,9 @@ const TICKS=[];
 
 // ---------- icons (24x24 stroke) ----------
 const IP={
+ phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18.5h3"/>',
+ shield:'<path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+ chart:'<path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/>',
  img:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/>',
  puzzle:'<path d="M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3h7z"/>',
  server:'<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
@@ -302,7 +306,7 @@ function textHTML(s){
   const big=!LIST.includes(s.type)&&!s.small;let h='';
   if(s.type==='title'){
     if(s.tag)h+=`<div class="kick">${s.tag}</div>`;
-    h+=`<div class="h0">${s.title.split('').map(c=>`<span class="wd grad">${c}</span>`).join('')}</div>`;
+    h+=`<div class="h0">${s.title.split('').map(c=>`<span class="wd grad"${c===' '?' style="width:.26em"':''}>${c===' '?'&nbsp;':c}</span>`).join('')}</div>`;
     if(s.lines)h+=`<div class="h2" style="font-size:60px;margin-top:26px;letter-spacing:-.02em">${s.lines.map(l=>`<div class="ln tl">${l.t}</div>`).join('')}</div>`;
     return h;
   }
@@ -468,7 +472,7 @@ W.split={html:(w,s)=>`<div style="display:flex;gap:90px;align-items:flex-start">
 // ---- DM chat (CTA)
 W.chat={html:(w)=>phone(`<div class="dmh"><div class="dav">Æ</div><div><b>ai.aethera</b><span>● Aktivan sada</span></div></div>
   <div class="bub me" style="top:190px">${w.me}</div><div class="dots" style="top:350px"><i></i><i></i><i></i></div><div class="bub them" style="top:350px">${w.them}</div>
-  <div class="inp"><span class="it ph">Poruka…</span>${ic('send',30,'#4facfe')}</div>`,'',`--pw:${REEL.bg?470:520}px;--ph:${REEL.bg?520:640}px`),
+  <div class="inp"><span class="it ph">Poruka…</span>${ic('send',30,'#4facfe')}</div>`,'',`--pw:${REEL.bg?470:520}px;--ph:${REEL.bg?600:640}px`),
  anim(w,s,root,S){const it=root.querySelector('.it'),o={n:0};const t0=S+1.0;
   tl.fromTo(root.querySelector('.phone'),{opacity:0,y:200,rotationX:35},{opacity:1,y:0,rotationX:0,duration:.6,ease:'expo.out'},S+.35);
   tl.fromTo(o,{n:0},{n:w.me.length,duration:.8,ease:'none',immediateRender:false,onUpdate:()=>{const k=Math.round(o.n);it.textContent=k?w.me.slice(0,k):'Poruka…';it.classList.toggle('ph',!k)}},t0);
@@ -491,7 +495,7 @@ SC.forEach((s,idx)=>{
   let inner='';
   if(s.type==='cta'){
     inner=`<div class="ta" style="top:240px"><div class="logo grad">Æ</div><div class="h2" style="margin-top:10px">${s.lines.map(l=>`<div class="ln">${l.t.split(' ').map(w=>`<span class="wd${l.g?' grad':''}">${w}</span>`).join(' ')}</div>`).join('')}</div><div class="cpill"><span>${s.button}</span><div class="tap" style="left:60%;top:10px"></div></div></div>
-    <div class="wa" style="top:${REEL.bg?1010:860}px">${W.chat.html(s.w||{me:'Zdravo! Trebamo novu web stranicu.',them:'Super! Recite nam šta želite izgraditi.'})}</div>`;
+    <div class="wa" style="top:${REEL.bg?965:860}px">${W.chat.html(s.w||{me:'Zdravo! Trebamo novu web stranicu.',them:'Super! Recite nam šta želite izgraditi.'})}</div>`;
   }else if(s.type==='versus'){
     inner=`<div class="vs"><div class="vh"><span style="color:rgba(244,246,248,.45)">${s.left}</span><span style="color:var(--cyan)">${s.right}</span></div>${s.rows.map(r=>`<div class="vr"><div class="vc l"><span>${r[0]}</span><i class="stk"></i></div><div class="vc r">${r[1]}</div></div>`).join('')}</div>
     <div class="wa" style="top:800px">${W[s.w.kind].html(s.w,s)}</div>`;

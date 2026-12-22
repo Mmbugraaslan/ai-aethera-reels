@@ -659,6 +659,8 @@ def aux_materials(M):
         for sl in ob.material_slots:
             if not sl.material:
                 continue
+            if sl.material.name.startswith("AUX_"):      # shared mesh, already swapped
+                continue
             base = sl.material.name.split("__")[0]
             cid = by_name.get(base, ob.get("aux_cls", 1))
             sl.material = aux(cid)

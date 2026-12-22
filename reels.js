@@ -392,7 +392,7 @@ module.exports = {
       CTA(17.68)
     ]
   }),
-  // c01-c03: 3D city films. Background = Blender scene animated by pro_real/city (frames in bg/<key>/), ad overlay on top.
+  // c01-c08: 3D city films. Background = Blender scene animated by pro_real/city (frames in bg/<key>/), ad overlay on top.
   c01_mostar: build({
     seed: 191, vo: 'vo/c01.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/8hd8BYGUNCa3ZzptjmoY/SWcidssiuhHNZmZKWwgs/content.mp3?Expires=1797930000&KeyName=assets-cdn-key-1&Signature=x9QydWruVCOh0XHdpzgW62-3z50=', voLen: 17.24, tempo: 1.0, engine: 'promo.html',
     off: 1.2, tail: 1.5, bg: 'bg/c01_mostar', amb: 'river:0.9,birds:0.5,wind:0.25,quiet:1',
@@ -433,6 +433,76 @@ module.exports = {
           { ic: 'globe', t: 'Web stranica', d: 'Brza i jasna, napravljena od nule', badge: 'check' },
           { ic: 'play', t: 'Sadržaj koji ostaje', d: 'Video i objave s planom', badge: 'check' }] } },
       CTA(13.76)
+    ]
+  }),
+  c04_sarajevo: build({
+    seed: 211, vo: 'vo/c04.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/NVFMRyweuRdTn9ABy0OS/1FrIdmhI9qbmTxKkmhyr/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bconfident%5D%20Sar_2026-12-22T08%3A27%3A06.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bconfident%255D%2520Sar_2026-12-22T08%253A27%253A06.mp3&Expires=1798102800&KeyName=assets-cdn-key-1&Signature=W-ebS-YCbKqjyyxCeIZVI0p7yE4=', voLen: 17.71, tempo: 1.0, engine: 'promo.html',
+    off: 1.2, tail: 1.5, bg: 'bg/c04_sarajevo', amb: 'river:0.35,wind:0.55,quiet:1',
+    scenes: [
+      { type: 'title', from: 0, textAt: -0.75, at: [1.05, 1.9], tag: 'Bosna i Hercegovina', title: 'Sarajevo', lines: [{ t: 'Snijeg pada' }, { t: 'na Vijećnicu.' }], ttop: 230 },
+      { type: 'statement', small: true, from: 3.2, lineAt: [null, 4.75, 5.6], lines: [{ t: 'Grad utihne.' }, { t: 'Ali vaši kupci' }, { t: 'su na telefonu.', g: 1 }], ttop: 250 },
+      { type: 'steps', from: 7.0, at: [7.1, 9.78, 11.78], lines: [{ t: 'Radite li' }, { t: 'i kad sniježi?', g: 1 }], ttop: 240, wtop: 1010,
+        w: { kind: 'cards', tone: 'good', items: [
+          { ic: 'globe', t: 'Web stranica', d: 'Otvorena i kad je radnja zatvorena', badge: 'check' },
+          { ic: 'phone', t: 'Aplikacija', d: 'Prima narudžbe, dan i noć', badge: 'check' },
+          { ic: 'play', t: 'Video', d: 'Podsjeća kupce da ste tu', badge: 'check' }] } },
+      CTA(13.82)
+    ]
+  }),
+  c05_jajce: build({
+    seed: 223, vo: 'vo/c05.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/dQyaqo64sUsX4PNXqZTc/NcFVnWQe5j2df2nEE8IF/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bconfident%5D%20Jaj_2026-12-22T08%3A27%3A06.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bconfident%255D%2520Jaj_2026-12-22T08%253A27%253A06.mp3&Expires=1798102800&KeyName=assets-cdn-key-1&Signature=e8d-8Il-x4ZFtnFt_8jcZYv4-w0=', voLen: 15.07, tempo: 1.0, engine: 'promo.html',
+    off: 1.2, tail: 1.5, bg: 'bg/c05_jajce', amb: 'river:1.0,birds:0.35,quiet:1',
+    scenes: [
+      { type: 'title', from: 0, textAt: -0.75, at: [1.0, 1.68], tag: 'Bosna i Hercegovina', title: 'Jajce', lines: [{ t: 'Vodopad' }, { t: 'usred grada.' }], ttop: 230 },
+      { type: 'statement', small: true, from: 2.88, lineAt: [null, 3.7, 4.98], lines: [{ t: 'Niko ne prođe' }, { t: 'a da ne pogleda.' }, { t: 'A vašu reklamu?', g: 1 }], ttop: 250 },
+      { type: 'steps', from: 7.22, at: [7.28, 8.8, 9.92], lines: [{ t: 'Reklama koju' }, { t: 'ljudi pogledaju.', g: 1 }], ttop: 240, wtop: 1010,
+        w: { kind: 'cards', tone: 'good', items: [
+          { ic: 'play', t: 'Prvi kadar', d: 'Zaustavi palac u prvoj sekundi', badge: 'check' },
+          { ic: 'sparkle', t: 'Priča', d: 'Zadrži gledaoca do kraja', badge: 'check' },
+          { ic: 'msg', t: 'Ponuda', d: 'Pretvori gledaoca u poruku', badge: 'check' }] } },
+      CTA(11.3)
+    ]
+  }),
+  c06_visegrad: build({
+    seed: 227, vo: 'vo/c06.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/u1u0J8mey5eOd49OKurr/vofLR21rlSx2w7EMJuJX/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bconfident%5D%20Vis_2026-12-22T08%3A27%3A07.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bconfident%255D%2520Vi%25C5%25A1_2026-12-22T08%253A27%253A07.mp3&Expires=1798102800&KeyName=assets-cdn-key-1&Signature=PyYPG-956OXZzI42jsWanQ83IGw=', voLen: 17.32, tempo: 1.0, engine: 'promo.html',
+    off: 1.2, tail: 1.5, bg: 'bg/c06_visegrad', amb: 'river:0.4,birds:0.6,wind:0.2,quiet:1',
+    scenes: [
+      { type: 'title', from: 0, textAt: -0.75, at: [1.05, 1.5], tag: 'Bosna i Hercegovina', title: 'Višegrad', lines: [{ t: 'Magla' }, { t: 'nad Drinom.' }], ttop: 230 },
+      { type: 'statement', small: true, from: 2.8, lineAt: [null, 4.48, 5.88], lines: [{ t: 'Stoji više od' }, { t: 'četiri stoljeća.' }, { t: 'Jer je dobro zamišljen.', g: 1 }], ttop: 250 },
+      { type: 'steps', from: 7.66, at: [9.36, 10.64, 12.08], lines: [{ t: 'Tako gradimo' }, { t: 'i softver.', g: 1 }], ttop: 240, wtop: 1010,
+        w: { kind: 'cards', tone: 'good', items: [
+          { ic: 'shield', t: 'Čvrsta osnova', d: 'Brz i siguran sistem od prvog dana', badge: 'check' },
+          { ic: 'grid', t: 'Jasna struktura', d: 'Sve na svom mjestu, bez lutanja', badge: 'check' },
+          { ic: 'chart', t: 'Prostor za rast', d: 'Raste zajedno s vašim poslom', badge: 'check' }] } },
+      CTA(13.54)
+    ]
+  }),
+  c07_banjaluka: build({
+    seed: 229, vo: 'vo/c07.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/DCTNAFu567SzXVhk2euz/8pRDygdNjLweXZ7iU0dj/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bconfident%5D%20Ban_2026-12-22T08%3A27%3A07.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bconfident%255D%2520Ban_2026-12-22T08%253A27%253A07.mp3&Expires=1798102800&KeyName=assets-cdn-key-1&Signature=u6ysDqhtTaec61OYWn2CZrtPDYQ=', voLen: 17.71, tempo: 1.0, engine: 'promo.html',
+    off: 1.2, tail: 1.5, bg: 'bg/c07_banjaluka', amb: 'rain:1.0,river:0.3,quiet:1',
+    scenes: [
+      { type: 'title', from: 0, textAt: -0.75, at: [1.2, 1.65], tag: 'Bosna i Hercegovina', title: 'Banja Luka', lines: [{ t: 'Kiša' }, { t: 'nad Vrbasom.' }], ttop: 230 },
+      { type: 'statement', small: true, from: 2.88, lineAt: [null, 3.8, 4.88], lines: [{ t: 'Po kiši niko' }, { t: 'ne gleda izloge.' }, { t: 'Svi gledaju u telefon.', g: 1 }], ttop: 250 },
+      { type: 'steps', from: 6.62, at: [8.68, 10.32, 12.0], lines: [{ t: 'Budite tamo' }, { t: 'gdje gledaju.', g: 1 }], ttop: 240, wtop: 1010,
+        w: { kind: 'cards', tone: 'good', items: [
+          { ic: 'play', t: 'Reels', d: 'Zaustavi ih dok listaju', badge: 'check' },
+          { ic: 'user', t: 'Profil', d: 'Za tri sekunde objasni ko ste', badge: 'check' },
+          { ic: 'cart', t: 'Stranica', d: 'Pretvori posjetu u kupovinu', badge: 'check' }] } },
+      CTA(13.86)
+    ]
+  }),
+  c08_travnik: build({
+    seed: 233, vo: 'vo/c08.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/u8HjJuTe4vgcG07qEmUc/Qbkq9WvjO4zYmhdmjNal/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bconfident%5D%20Tra_2026-12-22T08%3A27%3A07.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bconfident%255D%2520Tra_2026-12-22T08%253A27%253A07.mp3&Expires=1798102800&KeyName=assets-cdn-key-1&Signature=jBBpFzaDu-Yka5x0dSatEja3UWM=', voLen: 17.08, tempo: 1.0, engine: 'promo.html',
+    off: 1.2, tail: 1.5, bg: 'bg/c08_travnik', amb: 'wind:0.9,river:0.35,birds:0.4,quiet:1',
+    scenes: [
+      { type: 'title', from: 0, textAt: -0.75, at: [1.0, 2.28], tag: 'Bosna i Hercegovina', title: 'Travnik', lines: [{ t: 'Vjetar, sunce' }, { t: 'i tvrđava.' }], ttop: 230 },
+      { type: 'statement', small: true, from: 3.44, lineAt: [null, 4.3, 5.8], lines: [{ t: 'Vidi se' }, { t: 'iz cijelog grada.' }, { t: 'A vaš brend?', g: 1 }], ttop: 250 },
+      { type: 'steps', from: 7.68, at: [7.72, 9.44, 11.04], lines: [{ t: 'Brend koji se' }, { t: 'vidi izdaleka.', g: 1 }], ttop: 240, wtop: 1010,
+        w: { kind: 'cards', tone: 'good', items: [
+          { ic: 'sparkle', t: 'Logo koji se pamti', d: 'Znak koji se prepozna na prvi pogled', badge: 'check' },
+          { ic: 'globe', t: 'Stranica koja se nađe', d: 'Kad vas neko traži, tu ste', badge: 'check' },
+          { ic: 'chat', t: 'Kampanja o kojoj se priča', d: 'Video, objave i oglasi s planom', badge: 'check' }] } },
+      CTA(13.32)
     ]
   })
 };

@@ -73,6 +73,7 @@ def main():
     meta.update(scene=a.scene, cfg=cfg, sun=list(info.get("sun", (0, 1, 0.3))),
                 water_z=info.get("water_z"), stats=info.get("stats"))
     meta.setdefault("shots", {})
+    meta["chimneys"] = [list(map(float, c)) for c in getattr(sys.modules.get("real"), "chimneys", [])]
 
     if a.sky_only:
         # world-only plate (same camera, same view transform): lets the animator move the clouds
@@ -90,7 +91,7 @@ def main():
     if not a.aux_only:
         L.setup_render(scene, res=(w, h), samples=a.samples, denoise=True,
                        exposure=info.get("exposure", 0.0) if a.exposure is None else a.exposure,
-                       look=info.get("look", "base"), preview=a.scale < 0.6)
+                       look=info.get("look", "base"), preview=True)
         for s in shots:
             for second in ((False, True) if shots_def[s].get("b") else (False,)):
                 if (second and a.skip_b) or (not second and a.only_b):
@@ -110,6 +111,7 @@ def main():
                 print(f"[CITY] {s}{' b' if second else ''} beauty {time.time() - t1:.1f}s -> {out}", flush=True)
 
     if not a.no_aux:
+        import gc; gc.collect()
         C.aux_materials(info["M"])
         L.setup_render(scene, res=(w, h), samples=1, denoise=False, exposure=0.0, look="none")
         scene.view_settings.view_transform = "Raw"
