@@ -3,7 +3,7 @@
 // build() converts them to video time (raw / tempo + offset) and derives durations.
 const OFF = 0.15, TAIL = 1.1;
 
-function build({ seed, vo, voUrl, voLen, tempo, scenes, engine, off = OFF, tail = TAIL, bg, amb }) {
+function build({ seed, vo, voUrl, voLen, tempo, scenes, engine, off = OFF, tail = TAIL, bg, amb, lang }) {
   const T = x => x / tempo + off;
   const end = T(voLen) + tail;
   const out = scenes.map((s, i) => {
@@ -18,8 +18,16 @@ function build({ seed, vo, voUrl, voLen, tempo, scenes, engine, off = OFF, tail 
     delete o.from;
     return o;
   });
-  return { seed, vo, voUrl, tempo, offset: off, scenes: out, ...(engine ? { engine } : {}), ...(bg ? { bg: { dir: bg, fps: 30, frames: Math.round(end * 30) } } : {}), ...(amb ? { amb } : {}) };
+  return { seed, vo, voUrl, tempo, offset: off, scenes: out, ...(engine ? { engine } : {}), ...(bg ? { bg: { dir: bg, fps: 30, frames: Math.round(end * 30) } } : {}), ...(amb ? { amb } : {}), ...(lang ? { lang } : {}) };
 }
+
+const CTA_EN = from => ({
+  type: 'cta', from,
+  lines: [{ t: 'Tell us what' }, { t: 'you want to build.', g: 1 }],
+  button: 'Send us a DM →',
+  sub: 'No price list. Every project built from zero.',
+  w: { me: 'Hi! We need a new website.', them: 'Great! Tell us what you want to build.' }
+});
 
 const CTA = from => ({
   type: 'cta', from,
@@ -559,6 +567,62 @@ module.exports = {
           { ic: 'grid', t: 'Dizajn', d: 'Vidite proizvod prije prve linije koda', badge: 'check' },
           { ic: 'phone', t: 'Lansiranje', d: 'Proizvod u rukama vaših kupaca', badge: 'check' }] } },
       CTA(12.7)
+    ]
+  }),
+  c09_blagaj_en: build({
+    seed: 263, vo: 'vo/c09en.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/RSvk6EqP2DRLoupxuvrV/vg7blndWkBO5uaJ0CTML/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bconfident%5D%20Bla_2026-12-23T09%3A16%3A38.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bconfident%255D%2520Bla_2026-12-23T09%253A16%253A38.mp3&Expires=1798192800&KeyName=assets-cdn-key-1&Signature=Ju9Inr3XOBGlkUVP7e6hPQMte7Q=', voLen: 14.99, tempo: 1.0, engine: 'promo.html', lang: 'en',
+    off: 1.2, tail: 1.5, bg: 'bg/c09_blagaj_en', amb: 'river:0.8,birds:0.55,quiet:1',
+    scenes: [
+      { type: 'title', from: 0, textAt: -0.75, at: [1.12, 2.1], tag: 'Bosnia and Herzegovina', title: 'Blagaj', lines: [{ t: 'A river rises' }, { t: 'from under the rock.' }], ttop: 230 },
+      { type: 'statement', small: true, from: 3.3, lineAt: [null, 4.16, 5.44], lines: [{ t: 'It copies' }, { t: 'no other river.' }, { t: 'Neither does your business.', g: 1 }], ttop: 250 },
+      { type: 'steps', from: 6.8, at: [8.56, 9.44, 10.56], lines: [{ t: 'So we build' }, { t: 'from zero.', g: 1 }], ttop: 240, wtop: 1010,
+        w: { kind: 'cards', tone: 'good', items: [
+          { ic: 'grid', t: 'No templates', d: 'Design made for your business', badge: 'check' },
+          { ic: 'chat', t: 'No price list', d: 'A quote based on what we build', badge: 'check' },
+          { ic: 'sparkle', t: 'From scratch', d: 'Every project starts on a blank page', badge: 'check' }] } },
+      CTA_EN(12.5)
+    ]
+  }),
+  c10_konjic_en: build({
+    seed: 269, vo: 'vo/c10en.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/Nil1oe599sDksUYQbAKi/fwG5XgFR80uoO3b7jqiU/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bconfident%5D%20Kon_2026-12-23T09%3A16%3A37.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bconfident%255D%2520Kon_2026-12-23T09%253A16%253A37.mp3&Expires=1798192800&KeyName=assets-cdn-key-1&Signature=IvLBuVMYlateGXuDsKIe9-Kdho0=', voLen: 14.45, tempo: 1.0, engine: 'promo.html', lang: 'en',
+    off: 1.2, tail: 1.5, bg: 'bg/c10_konjic_en', amb: 'river:0.35,wind:0.5,quiet:1',
+    scenes: [
+      { type: 'title', from: 0, textAt: -0.75, at: [0.96, 1.6], tag: 'Bosnia and Herzegovina', title: 'Konjic', lines: [{ t: 'Snow on the' }, { t: 'Old Bridge.' }], ttop: 230 },
+      { type: 'statement', small: true, from: 2.5, lineAt: [null, 3.52, 4.56, 5.36], lines: [{ t: 'A bridge connects' }, { t: 'two banks.' }, { t: 'What connects you' }, { t: 'to your customers?', g: 1 }], ttop: 250 },
+      { type: 'steps', from: 6.5, at: [8.32, 9.2, 10.16], lines: [{ t: 'We build' }, { t: 'that bridge.', g: 1 }], ttop: 240, wtop: 1010,
+        w: { kind: 'cards', tone: 'good', items: [
+          { ic: 'globe', t: 'Website', d: 'Customers find you, even in the snow', badge: 'check' },
+          { ic: 'user', t: 'Instagram', d: 'They see what you do, every day', badge: 'check' },
+          { ic: 'cal', t: 'Messages and bookings', d: 'One message and it is booked', badge: 'check' }] } },
+      CTA_EN(11.7)
+    ]
+  }),
+  c11_neum_en: build({
+    seed: 271, vo: 'vo/c11en.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/wAiMNTmSlHTfLFcpdaYW/wStSoP73YAa94q3ERVUT/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bconfident%5D%20Neu_2026-12-23T09%3A16%3A38.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bconfident%255D%2520Neu_2026-12-23T09%253A16%253A38.mp3&Expires=1798192800&KeyName=assets-cdn-key-1&Signature=KeMhCvhWSfqC5iZRx36rhD2HXVU=', voLen: 14.99, tempo: 1.0, engine: 'promo.html', lang: 'en',
+    off: 1.2, tail: 1.5, bg: 'bg/c11_neum_en', amb: 'wind:1.0,gulls:0.6,quiet:1',
+    scenes: [
+      { type: 'title', from: 0, textAt: -0.75, at: [0.88, 1.7], tag: 'Bosnia and Herzegovina', title: 'Neum', lines: [{ t: 'A cold wind' }, { t: 'over the sea.' }], ttop: 230 },
+      { type: 'statement', small: true, from: 2.8, lineAt: [null, null, 4.88, 5.36], lines: [{ t: 'The sea never' }, { t: 'stands still.' }, { t: 'Neither should' }, { t: 'your profile.', g: 1 }], ttop: 250 },
+      { type: 'steps', from: 6.2, at: [7.68, 8.96, 10.48], lines: [{ t: 'We keep it' }, { t: 'moving.', g: 1 }], ttop: 240, wtop: 1010,
+        w: { kind: 'cards', tone: 'good', items: [
+          { ic: 'cal', t: 'A posting plan', d: 'A reason to follow you, every day', badge: 'check' },
+          { ic: 'play', t: 'Reels people watch', d: 'A wave of views, not a calm sea', badge: 'check' },
+          { ic: 'msg', t: 'A reply to every message', d: 'No enquiry left unanswered', badge: 'check' }] } },
+      CTA_EN(12.4)
+    ]
+  }),
+  c12_pocitelj_en: build({
+    seed: 277, vo: 'vo/c12en.mp3', voUrl: 'https://elevenlabsusercontent.com/database/workspace/e46d63a0b3a249a58f63fd24335b5d98/content_generation/dZG8axZ6i7gL13EmAglm/lcdoSKoGkGyZK9nabBrK/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bconfident%5D%20Poc_2026-12-23T09%3A16%3A37.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bconfident%255D%2520Po%25C4%258D_2026-12-23T09%253A16%253A37.mp3&Expires=1798192800&KeyName=assets-cdn-key-1&Signature=bCq5CkhL6BhnISTaZY_pNyvZqY8=', voLen: 13.87, tempo: 1.0, engine: 'promo.html', lang: 'en',
+    off: 1.2, tail: 1.5, bg: 'bg/c12_pocitelj_en', amb: 'river:0.4,birds:0.7,quiet:1',
+    scenes: [
+      { type: 'title', from: 0, textAt: -0.75, at: [1.04, 1.8], tag: 'Bosnia and Herzegovina', title: 'Počitelj', lines: [{ t: 'Sunset over' }, { t: 'the Neretva.' }], ttop: 230 },
+      { type: 'statement', small: true, from: 2.8, lineAt: [null, 3.76, 4.8, 4.8], lines: [{ t: 'Built stone' }, { t: 'by stone.' }, { t: 'That is why', g: 1 }, { t: 'it still stands.', g: 1 }], ttop: 250 },
+      { type: 'steps', from: 6.6, at: [8.64, 9.52, 10.4], lines: [{ t: 'We build' }, { t: 'step by step too.', g: 1 }], ttop: 240, wtop: 1010,
+        w: { kind: 'cards', tone: 'good', items: [
+          { ic: 'sparkle', t: 'Idea', d: 'We listen to what you need', badge: 'check' },
+          { ic: 'grid', t: 'Design', d: 'See it before the first line of code', badge: 'check' },
+          { ic: 'phone', t: 'Launch', d: 'In your customers\' hands', badge: 'check' }] } },
+      CTA_EN(11.2)
     ]
   })
 };

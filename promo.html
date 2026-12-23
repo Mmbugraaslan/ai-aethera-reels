@@ -470,14 +470,14 @@ W.split={html:(w,s)=>`<div style="display:flex;gap:90px;align-items:flex-start">
   TICKS.push(t=>{if(t<S+at[1])cr.textContent='0'});
  }};
 // ---- DM chat (CTA)
-W.chat={html:(w)=>phone(`<div class="dmh"><div class="dav">Æ</div><div><b>ai.aethera</b><span>● Aktivan sada</span></div></div>
+W.chat={html:(w)=>phone(`<div class="dmh"><div class="dav">Æ</div><div><b>ai.aethera</b><span>● ${REEL.lang==='en'?'Active now':'Aktivan sada'}</span></div></div>
   <div class="bub me" style="top:190px">${w.me}</div><div class="dots" style="top:350px"><i></i><i></i><i></i></div><div class="bub them" style="top:350px">${w.them}</div>
-  <div class="inp"><span class="it ph">Poruka…</span>${ic('send',30,'#4facfe')}</div>`,'',`--pw:${REEL.bg?470:520}px;--ph:${REEL.bg?600:640}px`),
+  <div class="inp"><span class="it ph">${REEL.lang==='en'?'Message…':'Poruka…'}</span>${ic('send',30,'#4facfe')}</div>`,'',`--pw:${REEL.bg?470:520}px;--ph:${REEL.bg?600:640}px`),
  anim(w,s,root,S){const it=root.querySelector('.it'),o={n:0};const t0=S+1.0;
   tl.fromTo(root.querySelector('.phone'),{opacity:0,y:200,rotationX:35},{opacity:1,y:0,rotationX:0,duration:.6,ease:'expo.out'},S+.35);
-  tl.fromTo(o,{n:0},{n:w.me.length,duration:.8,ease:'none',immediateRender:false,onUpdate:()=>{const k=Math.round(o.n);it.textContent=k?w.me.slice(0,k):'Poruka…';it.classList.toggle('ph',!k)}},t0);
+  tl.fromTo(o,{n:0},{n:w.me.length,duration:.8,ease:'none',immediateRender:false,onUpdate:()=>{const k=Math.round(o.n);it.textContent=k?w.me.slice(0,k):(REEL.lang==='en'?'Message…':'Poruka…');it.classList.toggle('ph',!k)}},t0);
   tl.fromTo(root.querySelector('.bub.me'),{opacity:0,y:40,scale:.8},{opacity:1,y:0,scale:1,duration:.35,ease:'back.out(2)'},t0+.9);
-  tl.call(()=>{},null,t0+.9);tl.fromTo(o,{n:w.me.length},{n:0,duration:.01,immediateRender:false,onUpdate:()=>{const k=Math.round(o.n);it.textContent=k?w.me.slice(0,k):'Poruka…';it.classList.toggle('ph',!k)}},t0+.9);
+  tl.call(()=>{},null,t0+.9);tl.fromTo(o,{n:w.me.length},{n:0,duration:.01,immediateRender:false,onUpdate:()=>{const k=Math.round(o.n);it.textContent=k?w.me.slice(0,k):(REEL.lang==='en'?'Message…':'Poruka…');it.classList.toggle('ph',!k)}},t0+.9);
   const dots=root.querySelector('.dots');tl.fromTo(dots,{opacity:0},{opacity:1,duration:.2},t0+1.2).to(dots,{opacity:0,duration:.1},t0+1.9);
   dots.querySelectorAll('i').forEach((d,i)=>TICKS.push(t=>{d.style.transform=`translateY(${-6*Math.max(0,Math.sin(t*10-i*.9))}px)`}));
   tl.fromTo(root.querySelector('.bub.them'),{opacity:0,y:40,scale:.8},{opacity:1,y:0,scale:1,duration:.4,ease:'back.out(2)'},t0+1.95);
