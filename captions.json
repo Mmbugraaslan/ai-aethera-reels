@@ -270,19 +270,91 @@
     "text": "Počitelj. Zalazak sunca nad Neretvom. 🌇\n\nGrađen kamen po kamen. Zato i danas stoji.\n\nI mi gradimo korak po korak: ideja, dizajn, lansiranje. Od prvog razgovora do proizvoda u rukama vaših kupaca.\n\nKamen, kula i sunce su kod (Claude + Blender), bez kamere.\n\nRecite nam šta želite izgraditi → pišite nam u DM.\n\n🌍 EN: Built stone by stone, which is why it still stands. We build the same way: idea, design, launch. This Počitelj is built entirely in code.\n\n#aetheraai #pocitelj #neretva #hercegovina #bosnaihercegovina #aplikacija #softver #blender #3d #aivideo #bih"
   },
   "c09_blagaj_en": {
-    "slot": null,
-    "text": "Blagaj, Bosnia and Herzegovina. The spring of the Buna. 💧\n\nThis river comes out from under a cliff. It copies no other river. Neither does your business.\n\nThat is why we build from zero: no templates, no price list, every project from scratch.\n\nThe cliff, the water and the tekke are code (Claude + Blender). No camera.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #blagaj #bosnia #nottemplates #webdesign #apps #blender #3d #aivideo"
+    "slot": "2026-12-30T12:30:00+01:00",
+    "text": "Blagaj, Bosnia and Herzegovina. The spring of the Buna. 💧\n\nThis river comes out from under a cliff. It copies no other river. Neither does your business.\n\nThat is why we build from zero: no templates, no price list, every project from scratch.\n\nThe cliff, the water and the tekke are code (Claude + Blender). No camera.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #blagaj #bosnia #notemplates #webdesign #apps #blender #3d #aivideo"
   },
   "c10_konjic_en": {
-    "slot": null,
+    "slot": "2027-01-01T19:30:00+01:00",
     "text": "Konjic, Bosnia and Herzegovina. Snow on the Old Bridge. ❄️\n\nA bridge connects two banks. What connects you to your customers?\n\nWe build that bridge: website, Instagram, messages and bookings.\n\nThe snow, the bridge and the town lights are code (Claude + Blender). No camera.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #konjic #bosnia #winter #website #instagram #blender #3d #aivideo"
   },
   "c11_neum_en": {
-    "slot": null,
+    "slot": "2027-01-04T12:30:00+01:00",
     "text": "Neum, Bosnia and Herzegovina. The bura over the sea. 🌊\n\nThe sea never stands still. Neither should your profile.\n\nWe keep it moving: a posting plan, Reels people watch, and a reply to every message.\n\nThe sea, the wind and the hillside town are code (Claude + Blender). No camera.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #neum #adriatic #bosnia #instagram #socialmedia #reels #blender #3d"
   },
   "c12_pocitelj_en": {
-    "slot": null,
+    "slot": "2027-01-06T12:30:00+01:00",
     "text": "Počitelj, Bosnia and Herzegovina. Sunset over the Neretva. 🌇\n\nBuilt stone by stone. That is why it still stands.\n\nWe build the same way: idea, design, launch. From the first conversation to a product in your customers' hands.\n\nThe stone, the tower and the sun are code (Claude + Blender). No camera.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #pocitelj #neretva #bosnia #apps #software #blender #3d #aivideo"
+  },
+  "skills/cpp2_neon_dm": {
+    "slot": "2026-12-27T12:30:00+01:00",
+    "text": "The shop is closed. The sign is still talking. 💡\n\nYour website, your app, your Instagram: open all night. We build them from zero, and we switch them on.\n\nThis neon is pure code. No camera.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #neon #website #instagram #webdesign #smallbusiness #creativecoding #3d #sarajevo"
+  },
+  "skills/astra1_website": {
+    "slot": "2026-12-27T19:30:00+01:00",
+    "text": "Your website should not just sit on a screen. 🖥️\n\nWe build it from zero, block by block, so it can bring you orders.\n\nThe little courier and everything around it is animated in code.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #website #webdesign #onlineshop #smallbusiness #threejs #3danimation #sarajevo"
+  },
+  "skills/cbs2_snow_village": {
+    "slot": "2026-12-28T12:30:00+01:00",
+    "text": "Snow closes the road. The lights stay on. ❄️\n\nA website that is open all night, and bookings that wait for you in the morning.\n\nThis village is built in code with Blender. No camera.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #winter #snow #website #booking #hotel #tourism #blender #3d"
+  },
+  "skills/mel3_before_after": {
+    "slot": "2026-12-28T19:30:00+01:00",
+    "text": "Same business. A new first impression. ✨\n\nThe old website: slow, cluttered, forgotten. The new one: fast, clear, built to sell.\n\nLumen Café is an imaginary business, made for this demo.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #beforeandafter #webdesign #redesign #website #cafe #smallbusiness #motiondesign"
+  },
+  "skills/pba3_dm_mailbox": {
+    "slot": "2026-12-29T12:30:00+01:00",
+    "text": "Got an idea? Do not let it sit in your drafts. 📬\n\nSend it our way. We read every message, and we answer.\n\nAnimated in code with Blender.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #idea #startup #dm #appidea #website #blender #3danimation #sarajevo"
+  },
+  "skills/cpp1_neon_street": {
+    "slot": "2026-12-29T19:30:00+01:00",
+    "text": "Late at night. One street. A hundred signs. 🌃\n\nWhich one will your customer remember? We build the one they see first: the website, the app, the video.\n\nThe rain, the tram and the neon are pure code. No camera.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #neon #rain #branding #website #app #aivideo #creativecoding #3d"
+  },
+  "skills/ody1_three_seconds": {
+    "slot": "2026-12-30T19:30:00+01:00",
+    "text": "Three seconds. That is all you get. ⏱️\n\nIf your video does not stop the thumb, it does not exist. We write the hook, make it with AI, and cut it to hold.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #reels #hook #videomarketing #aivideo #contentcreation #socialmedia #videoediting"
+  },
+  "skills/astra2_app": {
+    "slot": "2026-12-31T12:30:00+01:00",
+    "text": "From an idea to an icon on your customer's phone. 📱\n\nWe shape the app, put it in their hands, and the bookings can arrive while you work.\n\nAnimated in code, start to finish.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #app #appdevelopment #booking #mobileapp #startup #threejs #3danimation"
+  },
+  "skills/cbs1_harbour": {
+    "slot": "2026-12-31T19:30:00+01:00",
+    "text": "Every container in this port moves on a system. 🚢\n\nThat is the kind of software we build, for ports, shops and clinics.\n\nThe harbour, the cranes and the sunrise are built in code with Blender. No camera.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #software #logistics #automation #customsoftware #business #blender #3d"
+  },
+  "skills/pba2_domino_launch": {
+    "slot": "2027-01-01T12:30:00+01:00",
+    "text": "One small push. That is all a good idea needs. 🔵\n\nWe set up every piece, so it runs on its own: website, app, automation.\n\nAnimated in code with Blender.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #automation #newyear #startup #website #app #domino #blender #3danimation"
+  },
+  "skills/cbs3_summit": {
+    "slot": "2027-01-02T12:30:00+01:00",
+    "text": "Every summit starts with one step. 🏔️\n\nEvery product starts with one conversation. We plan the route, we build it, and we take you to the top.\n\nThe mountain is built in code with Blender. No camera.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #startup #product #software #newproject #mountains #blender #3d"
+  },
+  "skills/mel1_late_orders": {
+    "slot": "2027-01-02T19:30:00+01:00",
+    "text": "It is late. Your shop is closed. But your website can still be selling. 🌙\n\nOrder. Booking. Order. That is what we build.\n\nLumen Café and its orders are an imaginary demo.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #onlineshop #ecommerce #booking #website #cafe #smallbusiness #motiondesign"
+  },
+  "skills/ody3_napkin_to_app": {
+    "slot": "2027-01-03T12:30:00+01:00",
+    "text": "You have had the idea for years. Written on a napkin. Saved in your notes. 📝\n\nWe turn it into an app people can download: screens, code and launch.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #appidea #appdevelopment #startup #founder #mobileapp #uidesign #sarajevo"
+  },
+  "skills/cpp3_chrome_ae": {
+    "slot": "2027-01-03T19:30:00+01:00",
+    "text": "Most brands look like everyone else. Yours should look like nobody else. 🪞\n\nA name, a mark, a look. Cast from zero.\n\nThis liquid chrome is pure code.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #branding #logo #logodesign #brandidentity #chrome #creativecoding #3d"
+  },
+  "skills/astra3_video": {
+    "slot": "2027-01-04T19:30:00+01:00",
+    "text": "Nobody stops for a boring video. 🎬\n\nWe make the one they stop for, then send it where your customers scroll.\n\nThe profile and its numbers are a demo.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #reels #aivideo #videomarketing #socialmedia #instagram #threejs #3danimation"
+  },
+  "skills/pba1_app_blocks": {
+    "slot": "2027-01-05T12:30:00+01:00",
+    "text": "Every great app is built block by block. 🧱\n\nNo templates. Every piece is made for you. We stack it, we test it, and we launch it.\n\nAnimated in code with Blender.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #app #appdevelopment #notemplates #software #startup #blender #3danimation"
+  },
+  "skills/ody2_followers": {
+    "slot": "2027-01-05T19:30:00+01:00",
+    "text": "Ten thousand followers. Zero messages. 📭\n\nFollowers do not pay. Clients do. We turn your profile into a place where people ask, book and buy.\n\nThe profile in this video is an imaginary demo.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #instagram #socialmedia #instagrammarketing #clients #smallbusiness #risograph"
+  },
+  "skills/mel2_no_templates": {
+    "slot": "2027-01-06T19:30:00+01:00",
+    "text": "No templates. No price lists. Every project starts from zero. ✈️\n\nWebsites. Apps. AI video. Social media.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #notemplates #website #app #aivideo #socialmedia #webdesign #motiondesign"
   }
 }
