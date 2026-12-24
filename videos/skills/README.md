@@ -1,3 +1,5 @@
+> **SUPERSEDED (24.12.2026): do not post these.** Buğra asked for a remake. The new versions are in `videos/v2/`; captions and slots are in `captions.json` under the `v2/…` keys.
+
 # Skill films (English Aethera ads, 23.12.2026)
 
 18 English ads, 3 per video skill. Voice: ElevenLabs "Anton" (Oczd9vtoEpTsh7AuR0Kt), eleven_v4. Not scheduled in Buffer.
