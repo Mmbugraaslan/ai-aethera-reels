@@ -271,7 +271,9 @@
   },
   "c09_blagaj_en": {
     "slot": "2027-01-02T19:30:00+01:00",
-    "text": "Blagaj, Bosnia and Herzegovina. The spring of the Buna. 💧\n\nThis river comes out from under a cliff. It copies no other river. Neither does your business.\n\nThat is why we build from zero: no templates, no price list, every project from scratch.\n\nThe cliff, the water and the tekke are code (Claude + Blender). No camera.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #blagaj #bosnia #notemplates #webdesign #apps #blender #3d #aivideo"
+    "text": "Blagaj, Bosnia and Herzegovina. The spring of the Buna. 💧\n\nThis river comes out from under a cliff. It copies no other river. Neither does your business.\n\nThat is why we build from zero: no templates, no price list, every project from scratch.\n\nThe cliff, the water and the tekke are code (Claude + Blender). No camera.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #blagaj #bosnia #notemplates #webdesign #apps #blender #3d #aivideo",
+    "videoUrl": "https://raw.githubusercontent.com/Mmbugraaslan/ai-aethera-reels/3e3753ab893be873a90881a589df1cf2fd881f48/videos/c09_blagaj_en.mp4",
+    "note": "Use videoUrl: the file at commit dab4ce4 has a caption line running off the screen."
   },
   "c10_konjic_en": {
     "slot": "2027-01-05T19:30:00+01:00",
@@ -279,11 +281,15 @@
   },
   "c11_neum_en": {
     "slot": "2027-01-04T19:30:00+01:00",
-    "text": "Neum, Bosnia and Herzegovina. The bura over the sea. 🌊\n\nThe sea never stands still. Neither should your profile.\n\nWe keep it moving: a posting plan, Reels people watch, and a reply to every message.\n\nThe sea, the wind and the hillside town are code (Claude + Blender). No camera.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #neum #adriatic #bosnia #instagram #socialmedia #reels #blender #3d"
+    "text": "Neum, Bosnia and Herzegovina. The bura over the sea. 🌊\n\nThe sea never stands still. Neither should your profile.\n\nWe keep it moving: a posting plan, Reels people watch, and a reply to every message.\n\nThe sea, the wind and the hillside town are code (Claude + Blender). No camera.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #neum #adriatic #bosnia #instagram #socialmedia #reels #blender #3d",
+    "videoUrl": "https://raw.githubusercontent.com/Mmbugraaslan/ai-aethera-reels/3e3753ab893be873a90881a589df1cf2fd881f48/videos/c11_neum_en.mp4",
+    "note": "Use videoUrl: the file at commit dab4ce4 has a caption line running off the screen."
   },
   "c12_pocitelj_en": {
     "slot": "2027-01-06T19:30:00+01:00",
-    "text": "Počitelj, Bosnia and Herzegovina. Sunset over the Neretva. 🌇\n\nBuilt stone by stone. That is why it still stands.\n\nWe build the same way: idea, design, launch. From the first conversation to a product in your customers' hands.\n\nThe stone, the tower and the sun are code (Claude + Blender). No camera.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #pocitelj #neretva #bosnia #apps #software #blender #3d #aivideo"
+    "text": "Počitelj, Bosnia and Herzegovina. Sunset over the Neretva. 🌇\n\nBuilt stone by stone. That is why it still stands.\n\nWe build the same way: idea, design, launch. From the first conversation to a product in your customers' hands.\n\nThe stone, the tower and the sun are code (Claude + Blender). No camera.\n\nTell us what you want to build → send us a DM.\n\n#aetheraai #pocitelj #neretva #bosnia #apps #software #blender #3d #aivideo",
+    "videoUrl": "https://raw.githubusercontent.com/Mmbugraaslan/ai-aethera-reels/3e3753ab893be873a90881a589df1cf2fd881f48/videos/c12_pocitelj_en.mp4",
+    "note": "Use videoUrl: the file at commit dab4ce4 has a caption line running off the screen."
   },
   "v2/cpp2_neon_dm": {
     "slot": "2026-12-27T12:30:00+01:00",
