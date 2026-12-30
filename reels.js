@@ -574,7 +574,7 @@ module.exports = {
     off: 1.2, tail: 1.5, bg: 'bg/c09_blagaj_en', amb: 'river:0.8,birds:0.55,quiet:1',
     scenes: [
       { type: 'title', from: 0, textAt: -0.75, at: [1.12, 2.1], tag: 'Bosnia and Herzegovina', title: 'Blagaj', lines: [{ t: 'A river rises' }, { t: 'from under the rock.' }], ttop: 230 },
-      { type: 'statement', small: true, from: 3.3, lineAt: [null, 4.16, 5.44], lines: [{ t: 'It copies' }, { t: 'no other river.' }, { t: 'Neither does your business.', g: 1 }], ttop: 250 },
+      { type: 'statement', small: true, from: 3.3, lineAt: [null, 4.16, 5.44, 5.44], lines: [{ t: 'It copies' }, { t: 'no other river.' }, { t: 'Neither does', g: 1 }, { t: 'your business.', g: 1 }], ttop: 250 },
       { type: 'steps', from: 6.8, at: [8.56, 9.44, 10.56], lines: [{ t: 'So we build' }, { t: 'from zero.', g: 1 }], ttop: 240, wtop: 1010,
         w: { kind: 'cards', tone: 'good', items: [
           { ic: 'grid', t: 'No templates', d: 'Design made for your business', badge: 'check' },
