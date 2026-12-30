@@ -1,0 +1,84 @@
+{
+ "ad": "Cem (sokak)",
+ "tohum": 3,
+ "govde": {
+  "yas": 0,
+  "kas": -0.15,
+  "kilo": -0.1,
+  "boy": 1.0
+ },
+ "hedef": {
+  "head/head-oval": 0.5,
+  "nose/nose-scale-vert-incr": 0.35,
+  "nose/nose-point-up": 0.35,
+  "nose/nose-volume-incr": 0.4,
+  "ears/*-ear-wing-incr": 0.8,
+  "ears/*-ear-scale-incr": 0.5,
+  "eyes/*-eye-scale-incr": 0.55,
+  "chin/chin-width-decr": 0.35,
+  "neck/neck-scale-vert-incr": 0.3,
+  "mouth/mouth-scale-horiz-incr": 0.25
+ },
+ "ten": {
+  "renk": "#e3ab8a",
+  "al": 0.34,
+  "dudak": "#bf6a5e",
+  "dudak_guc": 0.5
+ },
+ "goz": "#4c6b45",
+ "sac": {
+  "stil": "daginik",
+  "renk": [
+   "#6b3f22",
+   "#7a4a29",
+   "#573219"
+  ],
+  "hacim": 1.15,
+  "adet": 330
+ },
+ "kas_kil": {
+  "renk": [
+   "#4a2b18",
+   "#573420"
+  ],
+  "kalin": 1.15
+ },
+ "gozluk": {
+  "renk": "#1f2a3a",
+  "cap": 0.74,
+  "kalin": 0.0025
+ },
+ "giysi": [
+  {
+   "ad": "pantolon",
+   "tip": "pantolon",
+   "renk": "#4a566b",
+   "pay": 0.011,
+   "puruz": 0.9
+  },
+  {
+   "ad": "ust",
+   "tip": "ust",
+   "pay": 0.017,
+   "desen": {
+    "tip": "triko",
+    "renk": [
+     "#2a2d3a",
+     "#1d1f29"
+    ]
+   },
+   "kes": {
+    "kol": 0.92
+   }
+  }
+ ],
+ "ayakkabi": {
+  "renk": "#f1ede4",
+  "taban": "#e9e6df",
+  "puruz": 0.7
+ },
+ "uzun_sakal": {
+  "boy": 0.105,
+  "adet": 210
+ }
+}

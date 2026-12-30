@@ -1,0 +1,117 @@
+{
+ "ad": "Rıfat Amca",
+ "tohum": 7,
+ "govde": {
+  "yas": 0.55,
+  "kas": -0.1,
+  "kilo": 0.55,
+  "boy": 0.95
+ },
+ "hedef": {
+  "head/head-round": 0.6,
+  "head/head-fat-incr": 0.5,
+  "stomach/stomach-pregnant-incr": 0.55,
+  "nose/nose-volume-incr": 1.0,
+  "nose/nose-scale-horiz-incr": 0.7,
+  "nose/nose-scale-vert-incr": 0.6,
+  "nose/nose-hump-incr": 0.8,
+  "nose/nose-point-down": 0.6,
+  "nose/nose-scale-depth-incr": 0.9,
+  "ears/*-ear-scale-incr": 0.9,
+  "ears/*-ear-lobe-incr": 0.8,
+  "neck/neck-double-incr": 0.8,
+  "cheek/*-cheek-volume-incr": 0.7,
+  "eyes/*-eye-bag-incr": 0.8,
+  "chin/chin-width-incr": 0.4
+ },
+ "ten": {
+  "renk": "#cf8f6c",
+  "al": 0.5,
+  "dudak": "#a9574c",
+  "dudak_guc": 0.45,
+  "kirisik": 1,
+  "goz_alti_guc": 0.35
+ },
+ "goz": "#3f2a1a",
+ "sakal": {
+  "renk": "#8b857d",
+  "golge": 0.2,
+  "siklik": 0.1,
+  "guc": 0.55
+ },
+ "sac": {
+  "stil": "yan",
+  "renk": [
+   "#8f8a84",
+   "#a8a29b",
+   "#77726c"
+  ],
+  "hacim": 1.2,
+  "adet": 300
+ },
+ "kas_kil": {
+  "renk": [
+   "#6d665f",
+   "#847c74",
+   "#57514b"
+  ],
+  "kalin": 1.9,
+  "adet": 54
+ },
+ "biyik": {
+  "renk": [
+   "#8f8880",
+   "#aaa299",
+   "#746d66"
+  ],
+  "kalin": 1.25,
+  "adet": 190,
+  "en": 1.2
+ },
+ "kasket": {
+  "desen": "kot",
+  "renk": [
+   "#efe7d6",
+   "#e2d8c2"
+  ]
+ },
+ "giysi": [
+  {
+   "ad": "pantolon",
+   "tip": "pantolon",
+   "renk": "#4a4e57",
+   "pay": 0.013,
+   "puruz": 0.92
+  },
+  {
+   "ad": "gomlek",
+   "tip": "ust",
+   "pay": 0.012,
+   "desen": {
+    "tip": "ekose",
+    "renk": [
+     "#dfe6ea",
+     "#4d7ea8",
+     "#2f4a66"
+    ]
+   },
+   "kes": {
+    "kol": 0.94
+   },
+   "yaka": "#e6d9bd"
+  },
+  {
+   "ad": "yelek",
+   "tip": "yelek",
+   "pay": 0.024,
+   "renk": "#f1e9d8",
+   "bant": 0.03,
+   "puruz": 0.95
+  }
+ ],
+ "ayakkabi": {
+  "renk": "#2a1f1a",
+  "taban": "#120d0b",
+  "puruz": 0.32
+ }
+}

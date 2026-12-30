@@ -1,0 +1,74 @@
+{
+ "ad": "Kasiyer Elif",
+ "tohum": 19,
+ "govde": {
+  "cinsiyet": "female",
+  "yas": 0,
+  "kas": -0.1,
+  "kilo": 0.0,
+  "boy": 1.0
+ },
+ "hedef": {
+  "head/head-oval": 0.6,
+  "nose/nose-point-up": 0.4,
+  "nose/nose-volume-decr": 0.2,
+  "eyes/*-eye-scale-incr": 0.5,
+  "chin/chin-width-decr": 0.3
+ },
+ "ten": {
+  "renk": "#e6b08e",
+  "al": 0.4,
+  "dudak": "#c04a58",
+  "dudak_guc": 0.8,
+  "goz_alti": "#7a6ea0",
+  "goz_alti_guc": 0.2
+ },
+ "goz": "#5a3a22",
+ "sac": {
+  "stil": "topuz",
+  "renk": [
+   "#3a2418",
+   "#4a2f20",
+   "#2c1a12"
+  ],
+  "hacim": 1.1,
+  "adet": 340,
+  "topuz": 1.1
+ },
+ "kas_kil": {
+  "renk": [
+   "#3a2418",
+   "#4a2f20"
+  ],
+  "kalin": 0.8
+ },
+ "giysi": [
+  {
+   "ad": "pantolon",
+   "tip": "pantolon",
+   "renk": "#2c2f38",
+   "pay": 0.011
+  },
+  {
+   "ad": "ust",
+   "tip": "ust",
+   "renk": "#d9654a",
+   "pay": 0.012,
+   "kes": {
+    "kol": 0.5
+   }
+  },
+  {
+   "ad": "yelek",
+   "tip": "yelek",
+   "renk": "#f1e9d8",
+   "pay": 0.022,
+   "bant": 0.03
+  }
+ ],
+ "ayakkabi": {
+  "renk": "#f2efe8",
+  "taban": "#c9c2b4",
+  "puruz": 0.7
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "ad": "Nermin Teyze",
+ "tohum": 5,
+ "govde": {
+  "cinsiyet": "female",
+  "yas": 0.6,
+  "kas": -0.2,
+  "kilo": 0.6,
+  "boy": 0.93
+ },
+ "hedef": {
+  "head/head-round": 0.7,
+  "head/head-fat-incr": 0.5,
+  "nose/nose-volume-incr": 0.5,
+  "nose/nose-scale-horiz-incr": 0.4,
+  "nose/nose-point-up": 0.3,
+  "cheek/*-cheek-volume-incr": 0.8,
+  "neck/neck-double-incr": 0.6,
+  "eyes/*-eye-scale-incr": 0.4,
+  "mouth/mouth-scale-horiz-decr": 0.2
+ },
+ "ten": {
+  "renk": "#dba383",
+  "al": 0.6,
+  "dudak": "#c23b4a",
+  "dudak_guc": 0.9,
+  "kirisik": 0.6,
+  "goz_alti": "#6f8fb0",
+  "goz_alti_guc": 0.15
+ },
+ "goz": "#4a3a28",
+ "sac": {
+  "stil": "topuz",
+  "renk": [
+   "#a4492c",
+   "#b8563a",
+   "#8e3c22"
+  ],
+  "hacim": 1.2,
+  "adet": 340
+ },
+ "kas_kil": {
+  "renk": [
+   "#6b3420",
+   "#7a3f28"
+  ],
+  "kalin": 0.8
+ },
+ "gozluk": {
+  "renk": "#7a2f5a",
+  "cap": 0.7,
+  "kose": 2.1
+ },
+ "giysi": [
+  {
+   "ad": "pantolon",
+   "tip": "pantolon",
+   "renk": "#4b3a52",
+   "pay": 0.013
+  },
+  {
+   "ad": "ust",
+   "tip": "ust",
+   "pay": 0.016,
+   "desen": {
+    "tip": "nokta",
+    "renk": [
+     "#6b3f7c",
+     "#f0dcef"
+    ]
+   },
+   "kes": {
+    "kol": 0.8,
+    "etek": 0.08
+   }
+  }
+ ],
+ "ayakkabi": {
+  "renk": "#7a2f3a",
+  "taban": "#3a1c20",
+  "puruz": 0.4
+ }
+}

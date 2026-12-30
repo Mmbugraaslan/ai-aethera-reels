@@ -1,0 +1,93 @@
+{
+ "ad": "Kurye Volkan",
+ "tohum": 13,
+ "govde": {
+  "yas": 0.05,
+  "kas": 0.25,
+  "kilo": 0.05,
+  "boy": 0.99
+ },
+ "hedef": {
+  "head/head-square": 0.6,
+  "nose/nose-volume-incr": 0.5,
+  "nose/nose-point-up": 0.3,
+  "nose/nose-width3-incr": 0.4,
+  "chin/chin-width-incr": 0.5,
+  "ears/*-ear-scale-incr": 0.4,
+  "eyes/*-eye-bag-incr": 0.5
+ },
+ "ten": {
+  "renk": "#d6a07a",
+  "al": 0.35,
+  "dudak": "#a55d50",
+  "dudak_guc": 0.4,
+  "goz_alti_guc": 0.4
+ },
+ "goz": "#2e2118",
+ "sakal": {
+  "renk": "#1e1714",
+  "golge": 0.12,
+  "siklik": 0.09,
+  "guc": 0.5
+ },
+ "sac": {
+  "stil": "yan",
+  "renk": [
+   "#1e1714",
+   "#2a211d",
+   "#15100e"
+  ],
+  "hacim": 0.9,
+  "adet": 300
+ },
+ "kas_kil": {
+  "renk": [
+   "#1e1714",
+   "#2a211d"
+  ],
+  "kalin": 1.5
+ },
+ "kasket": {
+  "desen": "kot",
+  "renk": [
+   "#5b2d8c",
+   "#6a3aa0"
+  ]
+ },
+ "giysi": [
+  {
+   "ad": "pantolon",
+   "tip": "pantolon",
+   "renk": "#2c2f38",
+   "pay": 0.014
+  },
+  {
+   "ad": "ust",
+   "tip": "ust",
+   "pay": 0.015,
+   "desen": {
+    "tip": "triko",
+    "renk": [
+     "#5b2d8c",
+     "#4a2275"
+    ]
+   },
+   "kes": {
+    "kol": 0.93,
+    "etek": 0.03
+   }
+  },
+  {
+   "ad": "yelek",
+   "tip": "yelek",
+   "renk": "#f0a52b",
+   "pay": 0.025,
+   "bant": 0.03
+  }
+ ],
+ "ayakkabi": {
+  "renk": "#e8e4da",
+  "taban": "#8a8478",
+  "puruz": 0.7
+ }
+}

@@ -1,0 +1,107 @@
+--- a/scripts/ses.py
++++ b/scripts/ses.py
+@@ -12,7 +12,7 @@
+ def zarf(x, fps, w=2.0):
+     n = int(np.ceil(len(x)/SR*fps)); h = int(SR/fps*w/2); return np.array([np.sqrt(np.mean(x[max(0,int((i+.5)/fps*SR)-h):int((i+.5)/fps*SR)+h+1]**2)+1e-12) for i in range(n)])
+ # ---- dudak: Türkçe okunduğu gibi yazılır, ağız şekli harften çıkar ----
+-HARF = {'a':(.80,.15,0),'e':(.50,.55,0),'ı':(.30,.3,0),'i':(.24,.7,0),'o':(.50,0,.85),'ö':(.42,0,.9),'u':(.25,0,1),'ü':(.22,0,1),'s':(.10,.45,0),'z':(.12,.45,0),'ş':(.15,0,.55),'ç':(.15,0,.45),'c':(.15,0,.4),'j':(.15,0,.5)}
++HARF = {'a':(.80,.15,0),'e':(.50,.55,0),'ı':(.30,.3,0),'i':(.24,.7,0),'o':(.50,0,.85),'ö':(.42,0,.9),'u':(.25,0,1),'ü':(.22,0,1),'y':(.2,.65,0),'w':(.2,0,.95),'s':(.10,.45,0),'z':(.12,.45,0),'ş':(.15,0,.55),'ç':(.15,0,.45),'c':(.15,0,.4),'j':(.15,0,.5)}
+ def temiz(m): return re.sub(r'\[[^\]]*\]', '', m).strip()
+ def dudak(x, metin, fps, parca=None, atla=0):
+     e = zarf(x, fps); g = np.clip(e/(np.percentile(e,93)+1e-9),0,1); ak = np.where(g > .10)[0]; n = len(g); ak = ak[ak >= atla*fps]; o = {k: np.zeros(n) for k in ('cene','genis','buz','kapali','ust')}
+@@ -43,9 +43,9 @@
+     def kapat():
+         if g: L.append(dict(b=round(b0+g[0][1],3), s=round(b0+g[-1][2],3), metin=' '.join(k[0] for k in g), renk=renk, vurgu=vurgu)); g.clear()
+     for k in kz:
+-        if g and (len(g) >= n or len(' '.join(q[0] for q in g)+k[0]) > 20): kapat()
++        if g and (len(g) >= n or len(' '.join(q[0] for q in g)+k[0]) > (20 if n<4 else 90)): kapat()
+         g.append(k)
+-        if k[0][-1] in '.!?…,': kapat()
++        if k[0][-1] in ('.!?…,' if n<4 else '.!?…'): kapat()
+     kapat()
+     for i, a in enumerate(L): a['s'] = L[i+1]['b'] if i+1 < len(L) else round(son+.12,3)
+     return L
+@@ -73,7 +73,7 @@
+         tmp = kok/f'is/vo_{i:02d}.wav'; wav(tmp, x)
+         if hz != 1 or r.get('perde'): p = r.get('perde',1); subprocess.run(['ffmpeg','-v','error','-y','-i',str(tmp),'-af',f'asetrate={int(SR*p)},aresample={SR},atempo={hz/p:.4f}','-c:a','pcm_s24le',str(tmp)+'.t.wav'],check=True); Path(str(tmp)+'.t.wav').replace(tmp); x = oku(tmp)
+         t += r.get('once',.18); b = t; t += len(x)/SR; o, kz = dudak(x, m, fps, r.get('parca'), r.get('atla',0)); S.append(dict(b=round(b,3), s=round(t,3), kim=r['kim'], kel=[[k,round(b+q,3),round(b+w,3)] for k,q,w in kz])); t += r.get('sonra',0)
+-        if r.get('altyazi',True): A += altyazi(kz, b, t-r.get('sonra',0), F.get('renk',{}).get(r['kim'],'#ffffff'), r.get('vurgu',False))
++        if r.get('altyazi',True): A += altyazi(kz, b, t-r.get('sonra',0), F.get('renk',{}).get(r['kim'],'#ffffff'), r.get('vurgu',False), F.get('altN',3))
+         d = D.setdefault(r['kim'], {}); i0 = int(round(b*fps))
+         for k, v in o.items(): d.setdefault(k, {}).update({i0+j: round(float(q),3) for j, q in enumerate(v) if q > .004})
+     A.sort(key=lambda a: a['b'])
+@@ -144,10 +144,28 @@
+     x = np.zeros(int(.9*SR))
+     for i in range(16): t = T(.2); f = rng.uniform(2200,6500); n = np.sin(2*np.pi*f*t)*np.exp(-t*34)*.13; j = int((i*.022+rng.uniform(0,.02))*SR); x[j:j+len(n)] += n
+     return x+E_pad(E_tik()*1.3,.9)
++def E_oda(d=5.):
++    x = suz(gur(d),60,500)*.05; k = int(.15*SR); x[:k] *= np.linspace(0,1,k); x[-k:] *= np.linspace(1,0,k); return x
++def E_kus(d=5.):
++    x = suz(gur(d),80,900)*.045; q = .3
++    while q < d-.5:
++        for i in range(rng.integers(2,5)):
++            t = T(.09); f = rng.uniform(3000,4600); m = np.sin(2*np.pi*np.cumsum(f+900*np.sin(t*60))/SR)*np.sin(np.pi*t/.09)**2*.035; j = int((q+i*.12)*SR); m = m[:max(0,len(x)-j)]; x[j:j+len(m)] += m
++        q += rng.uniform(.7,1.6)
++    k = int(.15*SR); x[:k] *= np.linspace(0,1,k); x[-k:] *= np.linspace(1,0,k); return x
++def E_zil():
++    x = np.zeros(int(1.2*SR))
++    for i,(f,g) in enumerate(((2350,.16),(2790,.13),(2350,.09))): t = T(.8); n = (np.sin(2*np.pi*f*t)+.4*np.sin(2*np.pi*f*2.76*t))*np.exp(-t*7)*g; j = int(i*.11*SR); x[j:j+len(n)] += n[:len(x)-j]
++    return x
++def E_hata(): t = T(.42); x = np.sin(2*np.pi*(392*(t<.17)+294*(t>=.17))*t); return suz(np.tanh(x*2)*np.minimum(1,t/.005)*np.exp(-np.maximum(0,t-.17)*9)*(1-.9*((t>.14)&(t<.17))),80,2400)*.26
++def E_yukseldi(): 
++    x = np.zeros(int(2.2*SR))
++    for i,f in enumerate((523,659,784,1047,1319,1568)): t = T(1.5); n = (np.sin(2*np.pi*f*t)+.25*np.sin(4*np.pi*f*t))*np.exp(-t*3.6)*.12; j = int(i*.055*SR); x[j:j+len(n)] += n[:len(x)-j]
++    return x
+ HICAZ = [0,1,4,5,7,8,10,12]
+-def muzik(d, bpm=104, kok=146.83, tohum=3):
++def muzik(d, bpm=104, kok=146.83, tohum=3, gam=None):
+     """Kamu spotu ciddiyetinde ama hafif gülünç: pizzicato bas + bağlama, hicaz."""
+-    r = np.random.default_rng(tohum); v = 60/bpm; x = np.zeros(int((d+3)*SR)); f = lambda k, o=0: kok*2**((HICAZ[k%7]+12*(k//7))/12+o)
++    r = np.random.default_rng(tohum); v = 60/bpm; x = np.zeros(int((d+3)*SR)); G_ = gam or HICAZ; f = lambda k, o=0: kok*2**((G_[k%7]+12*(k//7))/12+o)
+     ezgi = [0,None,2,1,0,None,4,3, 2,None,3,2,1,0,1,None, 4,None,5,4,3,2,3,None, 2,1,2,3,1,None,0,None]; bas = [0,4,0,3]; i = 0; t = 0
+     while t < d:
+         j = int(t*SR); k = ezgi[i%32]
+--- a/scripts/motor/film.js
++++ b/scripts/motor/film.js
+@@ -4,7 +4,7 @@
+ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
+ import {Insan} from './insan.js'
+ const F=await (await fetch('/film.json')).json(),[W,H]=F.piksel,U=W/1080
+-await Promise.all(['900 80px Montserrat','800 80px Montserrat','700 80px Montserrat'].map(f=>document.fonts.load(f,'ŞĞİçöü')))
++await Promise.all(['900 80px Montserrat','800 80px Montserrat','700 80px Montserrat','700 80px SG','500 80px SG','600 40px Inter','500 40px Inter','700 40px Inter'].map(f=>document.fonts.load(f,'ŞĞİçöü')))
+ const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});r.setPixelRatio(1);r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.outputColorSpace=T.SRGBColorSpace
+ const pm=new T.PMREMGenerator(r),cevre=pm.fromScene(new RoomEnvironment(),.04).texture
+ const yuk=new GLTFLoader(),kisi={};for(const [k,y] of Object.entries(F.karakterler))kisi[k]=new Insan(await yuk.loadAsync('/dosya/'+y),k)
+@@ -17,7 +17,19 @@
+ const kontur=(s,X,Y,b,dolgu,kal=.17,f='900',ak='center')=>{x.font=`${f} ${b*U}px Montserrat`;x.textAlign=ak;x.textBaseline='middle';x.lineJoin='round';x.lineWidth=b*kal*2*U;x.strokeStyle='#0b0b0c';x.strokeText(s,X*U,Y*U);x.fillStyle=dolgu;x.fillText(s,X*U,Y*U)}
+ const kutuY=(X,Y,w,h,k,dolgu)=>{x.beginPath();x.roundRect(X*U,Y*U,w*U,h*U,k*U);x.fillStyle=dolgu;x.fill()}
+ const zip=(t,s=.22)=>{if(t<=0)return 0;const u=Math.min(1,t/s),c=2.2;return 1+(c+1)*(u-1)**3+c*(u-1)**2}
++const bol=(m,max)=>{const L=[];let c='';for(const k of m.split(' ')){const n=c?c+' '+k:k;if(x.measureText(n).width>max&&c){L.push(c);c=k}else c=n}if(c)L.push(c);return L}
++const yum=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)}
++const iris=(a,b,y0,y1,f=0)=>{const g=x.createLinearGradient(a*U,y0*U,b*U,y1*U),R=['#4facfe','#7ee7ff','#b9a2ff','#ff9ecb','#ffc371'];R.forEach((c,i)=>g.addColorStop((i/(R.length-1)),c));return g}
++function yaziA(t,o){
++  if(o.karart){x.fillStyle=`rgba(5,5,5,${o.karart})`;x.fillRect(0,0,W,H)}
++  if(!o.logo){x.save();x.globalAlpha=.78;x.font=`600 ${27*U}px Inter`;x.textAlign='right';x.textBaseline='middle';x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=9*U;x.fillText('@ai.aethera',1016*U,236*U);x.restore()}
++  if(o.super)for(const [m,b,yy,px,ag] of o.super){const u=t-b;if(u<0)continue;const q=1-(1-Math.min(1,u/.42))**3;x.save();x.beginPath();x.rect(0,(yy-px*.72)*U,W,px*1.44*U);x.clip();x.font=`${ag} ${px*U}px SG`;x.textAlign='left';x.textBaseline='middle';x.fillStyle='#0b0c10';x.fillText(m,84*U,(yy+px*1.3*(1-q))*U);x.restore()}
++  const s=F.altyazi.find(s=>t>=s.b&&t<s.s);if(s&&!o.logo){const px=46,Y=o.altY||1372;x.save();x.font=`600 ${px*U}px Inter`;const L=bol(s.metin,700*U),w=Math.max(...L.map(l=>x.measureText(l).width))/U+56,h=L.length*60+34;x.globalAlpha=Math.min(1,(t-s.b)/.07);x.beginPath();x.roundRect((540-w/2)*U,(Y-h/2)*U,w*U,h*U,20*U);x.fillStyle='rgba(12,12,15,.86)';x.fill();x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';L.forEach((l,i)=>x.fillText(l,540*U,(Y+(i-(L.length-1)/2)*60+2)*U));x.restore()}
++  if(o.not){x.save();x.globalAlpha=.62*yum((t-(o.super?.[1]?.[1]||0)-.3)/.4);x.font=`500 ${25*U}px Inter`;x.textAlign='left';x.textBaseline='middle';x.fillStyle='#0b0c10';x.fillText(o.not,88*U,566*U);x.restore()}
++  if(o.logo!=null){const u=t-o.logo;x.fillStyle='#050505';x.fillRect(0,0,W,H);const a=yum(u/.35),z=.9+.1*(1-(1-Math.min(1,u/.7))**3);x.save();x.translate(540*U,820*U);x.scale(z,z);x.translate(-540*U,-820*U);x.globalAlpha=a;const g=x.createRadialGradient(540*U,800*U,0,540*U,800*U,560*U);g.addColorStop(0,'rgba(95,130,255,.20)');g.addColorStop(1,'rgba(5,5,5,0)');x.fillStyle=g;x.fillRect(0,0,W,H);x.textAlign='center';x.textBaseline='middle';x.font=`700 ${300*U}px SG`;x.fillStyle=iris(330+40*Math.sin(u*1.3),760+40*Math.sin(u*1.3),640,900);x.fillText('Æ',540*U,760*U);x.font=`700 ${78*U}px SG`;x.fillStyle='#fff';x.letterSpacing=`${8*U}px`;x.fillText('AETHERA AI',544*U,968*U);x.letterSpacing='0px';x.restore();x.save();x.globalAlpha=yum((u-.45)/.35);x.textAlign='center';x.textBaseline='middle';x.font=`500 ${40*U}px Inter`;x.fillStyle='rgba(244,246,248,.72)';x.fillText('Tell us what you want to build.',540*U,1076*U);x.restore();const k=yum((u-.75)/.3);if(k>0){x.save();x.globalAlpha=k;const pz=(1+.018*Math.sin(u*4.4))*(.92+.08*k);x.translate(540*U,1206*U);x.scale(pz,pz);x.beginPath();x.roundRect(-190*U,-50*U,380*U,100*U,50*U);x.fillStyle='#fff';x.fill();x.font=`700 ${42*U}px Inter`;x.fillStyle='#0b0c10';x.textAlign='center';x.textBaseline='middle';x.fillText('Send us a DM',0,2*U);x.restore();x.save();x.globalAlpha=k*.8;x.textAlign='center';x.textBaseline='middle';x.font=`600 ${34*U}px Inter`;x.fillStyle='#fff';x.fillText('@ai.aethera',540*U,1316*U);x.restore()}}
++}
+ function yazi(t,o){
++  if(F.stil==='aethera')return yaziA(t,o)
+   // sabit üst başlık
+   if(F.baslik&&!o.basliksiz){const [a,...l]=F.baslik;x.font=`800 ${34*U}px Montserrat`;const w=x.measureText(a).width/U+48;kutuY(540-w/2,112,w,56,12,'#ffd21f');x.fillStyle='#17130a';x.textAlign='center';x.textBaseline='middle';x.fillText(a,540*U,141*U);l.forEach((s,i)=>kontur(s,540,222+i*74,64,'#fff',.13,'900'))}
+   // altyazı: 1–3 kelime, konuşana göre renk
+--- a/scripts/motor/cek.mjs
++++ b/scripts/motor/cek.mjs
+@@ -4,8 +4,8 @@
+ import {existsSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs';import {dirname,join,resolve,extname} from 'node:path';import {fileURLToPath} from 'node:url';import {chromium} from 'playwright-core'
+ const B=dirname(fileURLToPath(import.meta.url)),a=process.argv.slice(2),al=(k,d)=>{const i=a.indexOf(k);return i<0?d:a[i+1]},kok=resolve(a[0]),F=JSON.parse(readFileSync(join(kok,'film.json')))
+ const o=+al('--olcek',1),z=JSON.parse(readFileSync(join(kok,'is/zaman.json')));Object.assign(F,z);F.fps||=24;F.hizli=a.includes('--hizli');if(a.includes('--yazisiz')){F.baslik=null;F.altyazi=[];F.yazisiz=1}F.piksel=[1080,1920].map(v=>2*Math.round(v*o/2))
+-const tur={'.js':'text/javascript','.json':'application/json','.html':'text/html','.glb':'model/gltf-binary','.ttf':'font/ttf'}
+-const html=`<meta charset=utf8><style>@font-face{font-family:Montserrat;src:url(/font/Montserrat.ttf);font-weight:100 900}</style><script type="importmap">{"imports":{"three":"/nm/three/build/three.module.js","three/addons/":"/nm/three/examples/jsm/","motor/":"/motor/"}}</script><script type="module" src="/motor/film.js"></script>`
++const tur={'.js':'text/javascript','.json':'application/json','.html':'text/html','.glb':'model/gltf-binary','.ttf':'font/ttf','.woff2':'font/woff2'}
++const html=`<meta charset=utf8><style>`+'@font-face{font-family:Montserrat;src:url(/font/Montserrat.ttf);font-weight:100 900}'+['500','700'].map(w=>`@font-face{font-family:SG;src:url(/font/space-grotesk-latin-${w}-normal.woff2);font-weight:${w}}`).join('')+['500','600','700'].map(w=>`@font-face{font-family:Inter;src:url(/font/inter-latin-${w}-normal.woff2);font-weight:${w}}`).join('')+`</style><script type="importmap">{"imports":{"three":"/nm/three/build/three.module.js","three/addons/":"/nm/three/examples/jsm/","motor/":"/motor/"}}</script><script type="module" src="/motor/film.js"></script>`
+ const s=createServer((q,r)=>{const p=decodeURIComponent(new URL(q.url,'http://x').pathname);if(p==='/')return r.writeHead(200,{'content-type':'text/html'}).end(html);if(p==='/film.json')return r.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify(F))
+   const f=p.startsWith('/nm/')?join(B,'node_modules',p.slice(4)):p.startsWith('/motor/')?join(B,p.slice(7)):p.startsWith('/font/')?join(B,'../../assets/font',p.slice(6)):p.startsWith('/dosya/')?resolve(kok,p.slice(7)):'';if(!f||!existsSync(f))return r.writeHead(404).end();r.writeHead(200,{'content-type':tur[extname(f)]||'application/octet-stream'}).end(readFileSync(f))})
+ s.listen(0,'127.0.0.1');await once(s,'listening')

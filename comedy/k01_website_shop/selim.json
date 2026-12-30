@@ -1,0 +1,85 @@
+{
+ "ad": "Garson Selim",
+ "tohum": 11,
+ "govde": {
+  "yas": 0.1,
+  "kas": -0.1,
+  "kilo": -0.35,
+  "boy": 1.02
+ },
+ "hedef": {
+  "head/head-rectangular": 0.5,
+  "head/head-scale-vert-incr": 0.35,
+  "nose/nose-scale-vert-incr": 0.5,
+  "nose/nose-point-down": 0.3,
+  "nose/nose-scale-depth-incr": 0.4,
+  "chin/chin-height-incr": 0.4,
+  "neck/neck-scale-vert-incr": 0.5,
+  "ears/*-ear-wing-incr": 0.5,
+  "eyes/*-eye-scale-incr": 0.3
+ },
+ "ten": {
+  "renk": "#d9a07c",
+  "al": 0.3,
+  "dudak": "#b0645a",
+  "dudak_guc": 0.45
+ },
+ "goz": "#3a2a1c",
+ "sac": {
+  "stil": "daginik",
+  "renk": [
+   "#1c1614",
+   "#262020",
+   "#141010"
+  ],
+  "hacim": 0.55,
+  "adet": 340
+ },
+ "kas_kil": {
+  "renk": [
+   "#1c1614",
+   "#262020"
+  ],
+  "kalin": 1.0
+ },
+ "biyik": {
+  "renk": [
+   "#1c1614",
+   "#262020"
+  ],
+  "kalin": 0.95,
+  "adet": 170,
+  "en": 1.05
+ },
+ "giysi": [
+  {
+   "ad": "pantolon",
+   "tip": "pantolon",
+   "renk": "#23252b",
+   "pay": 0.011
+  },
+  {
+   "ad": "gomlek",
+   "tip": "ust",
+   "renk": "#f4f1ea",
+   "pay": 0.011,
+   "kes": {
+    "kol": 0.94
+   },
+   "yaka": "#ffffff"
+  },
+  {
+   "ad": "yelek",
+   "tip": "yelek",
+   "renk": "#7a1f2b",
+   "pay": 0.021,
+   "bant": 0.02,
+   "dugme": "#d8b36a"
+  }
+ ],
+ "ayakkabi": {
+  "renk": "#17130f",
+  "taban": "#0c0a08",
+  "puruz": 0.25
+ }
+}
